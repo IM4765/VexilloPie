@@ -28,7 +28,6 @@
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
 
-    /* Splash Overlay: Photorealistic 3D Globe + Randomized 3D Flag Carousel + Game Name Only */
     .splash {
       position:fixed; inset:0; z-index:80; display:none;
       flex-direction:column; align-items:center; justify-content:flex-end;
@@ -44,7 +43,6 @@
       text-shadow:0 6px 28px #000c;
     }
 
-    /* Toast below status bar */
     .toast {
       position:fixed; top:max(34px, calc(env(safe-area-inset-top) + 26px)); left:50%;
       transform:translateX(-50%) translateY(-24px);
@@ -56,7 +54,6 @@
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     .toast.score-toast { pointer-events:auto; border-color:#67e3b6bb; background:#122436fa; }
 
-    /* Start / Settings Hub Screen */
     .start-screen {
       position:fixed; inset:0; z-index:55; display:none;
       flex-direction:column; align-items:center; justify-content:center;
@@ -104,7 +101,6 @@
       display:flex; justify-content:space-between; font-size:.76rem; color:var(--muted);
     }
 
-    /* Full-height Gameplay Shell down to navigation bar */
     .app {
       width:100%; max-width:680px; margin:0 auto; flex:1 1 auto;
       padding:6px 10px 4px;
@@ -114,9 +110,9 @@
       display:flex; align-items:center; justify-content:space-between; gap:8px;
     }
     .sq-btn {
-      width:36px; height:36px; border-radius:11px;
+      width:38px; height:38px; border-radius:11px;
       border:1px solid var(--line); background:#111929;
-      display:grid; place-items:center; font-size:1rem; flex-shrink:0;
+      display:grid; place-items:center; font-size:1.05rem; font-weight:800; flex-shrink:0;
     }
     .sq-btn:hover { border-color:#536a96; background:#172238; }
     .brand-col { display:flex; flex-direction:column; gap:2px; min-width:0; }
@@ -148,7 +144,6 @@
       text-transform:uppercase;
     }
 
-    /* Icon-only hint bubbles */
     .hints-bar { display:flex; gap:7px; }
     .hint-icon-btn {
       width:38px; height:34px; border-radius:999px;
@@ -171,7 +166,7 @@
       width:clamp(200px, 38vw, 256px); aspect-ratio:1; border-radius:50%; cursor:pointer;
       box-shadow:0 0 0 3px #ffffff16, 0 14px 30px #000a;
     }
-    .pie.sm { width:144px; box-shadow:0 0 0 3px #ffffff16, 0 8px 20px #0008; }
+    .pie.sm { width:140px; box-shadow:0 0 0 3px #ffffff16, 0 8px 20px #0008; }
     .verdict-mark {
       position:absolute; inset:0; display:none; place-items:center;
       font-size:4.6rem; font-weight:900; line-height:1; pointer-events:none;
@@ -191,7 +186,6 @@
     }
     .dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
 
-    /* Strict 2x2 grid for answer bullets extending cleanly toward bottom bar */
     .ans-grid {
       display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:9px;
     }
@@ -211,21 +205,30 @@
       border-radius:14px; padding:12px 14px; outline:none;
     }
 
-    .cmp-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
+    #compareSection {
+      flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+      min-height:0;
+    }
+    .cmp-grid {
+      flex:1 1 auto; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;
+      align-items:stretch;
+    }
     .cmp-card {
       background:var(--card-2); border:1px solid var(--line); border-radius:16px;
-      padding:14px; display:grid; gap:8px; justify-items:center; text-align:center;
+      padding:14px; display:grid; gap:8px; justify-items:center; align-content:center; text-align:center;
     }
 
     .round-footer {
       display:flex; justify-content:space-between; align-items:center; gap:8px;
       background:var(--card); border:1px solid var(--line); border-radius:15px;
-      padding:9px 14px; font-size:.84rem; font-weight:700; color:var(--muted);
+      padding:8px 14px; font-size:.86rem; font-weight:800; color:var(--muted);
     }
-    .foot-btn {
-      background:none; border:none; padding:3px 6px; font-weight:800; color:#dce6f7;
+    .arrow-btn {
+      background:#141d30; border:1px solid var(--line); border-radius:10px;
+      width:44px; height:32px; display:grid; place-items:center;
+      font-size:1rem; font-weight:900; color:#dce6f7;
     }
-    .foot-btn:hover { color:var(--accent); }
+    .arrow-btn:hover { border-color:var(--accent); color:var(--accent); background:#19253d; }
 
     .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:9px; }
     .atlas-card {
@@ -233,7 +236,7 @@
       padding:10px; display:flex; flex-direction:column; justify-content:space-between; gap:7px;
     }
     .atlas-card img {
-      width:100%; height:88px; object-fit:contain; background:#0b111e;
+      width:100%; height:92px; object-fit:contain; background:#0b111e;
       border:1px solid var(--line); border-radius:10px; padding:4px; cursor:pointer;
     }
     .bars { display:flex; height:8px; border-radius:6px; overflow:hidden; }
@@ -278,10 +281,16 @@
       max-width:none;
     }
     .modal-split {
-      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:14px; align-items:center; justify-items:center;
-      background:#0b111e; border:1px solid var(--line); border-radius:14px; padding:14px;
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px;
+      align-items:center; justify-items:center;
+      background:#0b111e; border:1px solid var(--line); border-radius:14px; padding:12px;
     }
-    .modal-split img { max-width:100%; max-height:200px; object-fit:contain; }
+    .flag-frame {
+      width:100%; aspect-ratio:3 / 2; max-height:164px;
+      display:grid; place-items:center; background:#080c15;
+      border:1px solid var(--line); border-radius:10px; overflow:hidden; padding:4px;
+    }
+    .flag-frame img { width:100%; height:100%; object-fit:contain; display:block; }
     .meta-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; }
     .meta-box { background:#ffffff07; border:1px solid #ffffff12; border-radius:10px; padding:8px 10px; }
     .meta-box span { display:block; font-size:.7rem; color:var(--muted); }
@@ -289,13 +298,11 @@
   </style>
 </head>
 <body>
-  <!-- SPLASH: PHOTOREALISTIC 3D GLOBE + RANDOMIZED 3D FLAG CAROUSEL + GAME NAME ONLY -->
   <div class="splash open" id="splashScreen">
     <canvas id="splashCanvas"></canvas>
     <div class="splash-title">VexilloPie</div>
   </div>
 
-  <!-- START / SETTINGS HUB -->
   <section class="start-screen" id="startScreen" aria-label="Start and Settings">
     <div class="start-card">
       <div class="start-head">
@@ -340,7 +347,7 @@
       </div>
 
       <div class="start-foot">
-        <span>v2.6 · Sequence Reset on Refresh</span>
+        <span>v2.7 · Sequence Reset on Refresh</span>
         <span id="hubMissedText">Missed: 0</span>
       </div>
     </div>
@@ -348,7 +355,6 @@
 
   <div class="toast" id="toast">New sequence started</div>
 
-  <!-- ACTIVE GAMEPLAY SHELL -->
   <div class="app" id="appRoot" style="display:none;">
     <header class="top-bar">
       <button class="sq-btn" id="menuBtn" title="Menu">☰</button>
@@ -390,7 +396,7 @@
 
       <div id="compareSection" style="display:none;">
         <div class="cmp-grid" id="cmpArena"></div>
-        <div id="cmpPostBar" style="margin-top:10px;"></div>
+        <div id="cmpPostBar"></div>
       </div>
 
       <div id="atlasSection" style="display:none;overflow-y:auto;">
@@ -415,13 +421,12 @@
     </main>
 
     <footer class="round-footer">
-      <button class="foot-btn" id="prevRoundBtn">&lt; Prev</button>
-      <span id="footerRoundLabel">Round #1</span>
-      <button class="foot-btn" id="skipRoundBtn">Skip &gt;</button>
+      <button class="arrow-btn" id="prevRoundBtn" aria-label="Previous">←</button>
+      <span id="footerRoundLabel">#1</span>
+      <button class="arrow-btn" id="skipRoundBtn" aria-label="Next">→</button>
     </footer>
   </div>
 
-  <!-- SCORECARD MODAL -->
   <div class="backdrop" id="scoreModal">
     <div class="sheet">
       <div class="top-bar">
@@ -437,7 +442,6 @@
     </div>
   </div>
 
-  <!-- DETAIL MODAL -->
   <div class="backdrop fullscreen" id="detailModal">
     <div class="sheet">
       <div class="top-bar">
@@ -446,13 +450,15 @@
           <span class="meta-tag" id="mBadge">Country</span>
         </div>
         <div style="display:flex;gap:6px;">
-          <button class="menu-btn" id="prevDetailBtn">&lt; Prev</button>
-          <button class="menu-btn" id="nextDetailBtn">Next &gt;</button>
+          <button class="arrow-btn" id="prevDetailBtn" aria-label="Previous Flag">←</button>
+          <button class="arrow-btn" id="nextDetailBtn" aria-label="Next Flag">→</button>
           <button class="sq-btn" id="closeDetailBtn">✕</button>
         </div>
       </div>
       <div class="modal-split">
-        <img id="mFlag" alt="" />
+        <div class="flag-frame">
+          <img id="mFlag" alt="" />
+        </div>
         <div class="pie sm" id="mPie" style="cursor:default;"></div>
       </div>
       <div class="color-pills" style="justify-content:flex-start;max-width:none;" id="mPills"></div>
@@ -461,7 +467,6 @@
     </div>
   </div>
 
-  <!-- 3-LINE MENU MODAL (ALL EXTRA CONTROLS & OPTIONS) -->
   <div class="backdrop" id="menuModal">
     <div class="sheet">
       <div class="top-bar">
@@ -596,8 +601,9 @@
       ['Guernsey','Territory','Europe','Saint Peter Port','English, French, Guernésiais','British pound / Guernsey pound',[['Snow White',78,'#ffffff'],['Crimson Red',14,'#e8112d'],['Golden Yellow',8,'#f9dd16']],'Flag_of_Guernsey.svg']
     ];
 
+    // Current flag of Afghanistan (reinstated August 2021): white field with black Shahada inscription
     const WORLD_197 = [
-      ['Afghanistan','Asia','Kabul','Pashto, Dari','Afghan afghani (AFN)',[['Jet Black',34,'#111111'],['Crimson Red',33,'#d32011'],['Emerald Green',33,'#007a36']]],
+      ['Afghanistan','Asia','Kabul','Pashto, Dari','Afghan afghani (AFN)',[['Snow White',88,'#ffffff'],['Jet Black',12,'#111111']]],
       ['Albania','Europe','Tirana','Albanian','Albanian lek (ALL)',[['Crimson Red',86,'#d81e05'],['Jet Black',14,'#111111']]],
       ['Algeria','Africa','Algiers','Arabic, Tamazight','Algerian dinar (DZD)',[['Emerald Green',46,'#006233'],['Snow White',44,'#ffffff'],['Crimson Red',10,'#d21034']]],
       ['Andorra','Europe','Andorra la Vella','Catalan','Euro (EUR)',[['Royal Blue',34,'#10069f'],['Golden Yellow',33,'#fedd00'],['Crimson Red',33,'#d50032']]],
@@ -746,7 +752,7 @@
       ['Samoa','Oceania','Apia','Samoan, English','Samoan tālā (WST)',[['Crimson Red',74,'#ba0c2f'],['Navy Blue',20,'#002b7f'],['Snow White',6,'#ffffff']]],
       ['San Marino','Europe','San Marino','Italian','Euro (EUR)',[['Snow White',50,'#ffffff'],['Sky Blue',50,'#5eb6e4']]],
       ['Sao Tome and Principe','Africa','São Tomé','Portuguese','São Tomé and Príncipe dobra (STN)',[['Emerald Green',44,'#12ad2b'],['Golden Yellow',44,'#ffce00'],['Crimson Red',12,'#d21034']]],
-      ['Saudi Arabia','Africa','Riyadh','Arabic','Saudi riyal (SAR)',[['Emerald Green',86,'#006c35'],['Snow White',14,'#ffffff']]],
+      ['Saudi Arabia','Asia','Riyadh','Arabic','Saudi riyal (SAR)',[['Emerald Green',86,'#006c35'],['Snow White',14,'#ffffff']]],
       ['Senegal','Africa','Dakar','French','West African CFA franc (XOF)',[['Emerald Green',34,'#00853f'],['Golden Yellow',33,'#fdef42'],['Crimson Red',33,'#e31b23']]],
       ['Serbia','Europe','Belgrade','Serbian','Serbian dinar (RSD)',[['Crimson Red',34,'#c6363c'],['Royal Blue',33,'#0c4076'],['Snow White',33,'#ffffff']]],
       ['Seychelles','Africa','Victoria','Seychellois Creole, English, French','Seychellois rupee (SCR)',[['Cobalt Blue',24,'#003f87'],['Golden Yellow',22,'#fcd647'],['Crimson Red',22,'#d62828'],['Snow White',18,'#ffffff'],['Emerald Green',14,'#007a3d']]],
@@ -764,7 +770,7 @@
       ['Suriname','Americas','Paramaribo','Dutch','Surinamese dollar (SRD)',[['Emerald Green',44,'#377e3f'],['Crimson Red',36,'#b40a2d'],['Golden Yellow',20,'#ecc81d']]],
       ['Sweden','Europe','Stockholm','Swedish','Swedish krona (SEK)',[['Cobalt Blue',68,'#006aa7'],['Golden Yellow',32,'#fecc00']]],
       ['Switzerland','Europe','Bern','German, French, Italian, Romansh','Swiss franc (CHF)',[['Crimson Red',78,'#da291c'],['Snow White',22,'#ffffff']]],
-      ['Syria','Asia','Damascus','Arabic','Syrian pound (SYP)',[['Crimson Red',34,'#ce1126'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
+      ['Syria','Africa','Damascus','Arabic','Syrian pound (SYP)',[['Crimson Red',34,'#ce1126'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
       ['Tajikistan','Asia','Dushanbe','Tajik','Tajikistani somoni (TJS)',[['Crimson Red',34,'#cc0000'],['Snow White',33,'#ffffff'],['Emerald Green',33,'#006600']]],
       ['Tanzania','Africa','Dodoma','Swahili, English','Tanzanian shilling (TZS)',[['Emerald Green',42,'#1eb53a'],['Sky Blue',42,'#00a3dd'],['Golden Yellow',16,'#fcd116']]],
       ['Thailand','Asia','Bangkok','Thai','Thai baht (THB)',[['Crimson Red',34,'#a51931'],['Snow White',32,'#ffffff'],['Navy Blue',34,'#2d2a4a']]],
@@ -797,6 +803,7 @@
 
     const EXTRA_WIKI_MAP = new Map(HISTORICAL_ORGS_AND_TERRITORIES.map(x => [x[0], x[7]]));
     const WIKI_SPECIAL_TITLES = {
+      'Afghanistan': 'Flag_of_the_Taliban.svg',
       'United States': 'Flag_of_the_United_States.svg',
       'United Kingdom': 'Flag_of_the_United_Kingdom.svg',
       'Netherlands': 'Flag_of_the_Netherlands.svg',
@@ -868,6 +875,48 @@
       'byzantine','red','cross','crescent','empire','kingdom','republic','states','united','kingdom'
     ]);
 
+    function renderFlagArtworkToCanvas(canvas, item){
+      const w = canvas.width || 300, h = canvas.height || 200;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, w, h);
+
+      if (item.name === 'Afghanistan'){
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#111111';
+        ctx.lineWidth = Math.max(2, h * 0.016);
+        ctx.strokeRect(1, 1, w - 2, h - 2);
+        ctx.fillStyle = '#111111';
+        ctx.font = `700 ${Math.round(h * 0.13)}px serif`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('لا إله إلا الله محمد رسول الله', w * 0.5, h * 0.44);
+        ctx.font = `600 ${Math.round(h * 0.085)}px sans-serif`;
+        ctx.fillText('د افغانستان اسلامي امارت', w * 0.5, h * 0.64);
+        return;
+      }
+
+      const cols = item.colors || [['Cobalt Blue',50,'#1d4ed8'],['Snow White',50,'#ffffff']];
+      let y = 0;
+      cols.forEach(c => {
+        const sh = (c[1] / 100) * h;
+        ctx.fillStyle = c[2];
+        ctx.fillRect(0, y, w, sh + 0.6);
+        y += sh;
+      });
+    }
+
+    const dataUrlCache = new Map();
+    function getOfflineFlagDataUrl(item){
+      if (dataUrlCache.has(item.name)) return dataUrlCache.get(item.name);
+      const c = document.createElement('canvas');
+      c.width = 300; c.height = 200;
+      renderFlagArtworkToCanvas(c, item);
+      const url = c.toDataURL('image/png');
+      dataUrlCache.set(item.name, url);
+      return url;
+    }
+
     function getFlagUrls(name){
       const urls = [];
       if (EXTRA_WIKI_MAP.has(name)){
@@ -891,9 +940,12 @@
       return urls;
     }
 
-    function attachFlagFallback(imgEl, urls){
-      if (!imgEl || !urls || !urls.length) return;
+    function attachFlagFallback(imgEl, item){
+      if (!imgEl || !item) return;
+      const urls = item.flagUrls || [];
+      const fallbackUrl = getOfflineFlagDataUrl(item);
       imgEl.referrerPolicy = 'no-referrer';
+      imgEl.style.opacity = '1';
       let idx = 0;
       imgEl.onerror = () => {
         idx++;
@@ -901,10 +953,10 @@
           imgEl.src = urls[idx];
         } else {
           imgEl.onerror = null;
-          imgEl.style.opacity = '.25';
+          imgEl.src = fallbackUrl;
         }
       };
-      imgEl.src = urls[0];
+      imgEl.src = urls[0] || fallbackUrl;
     }
 
     function exactShade(label, hex){
@@ -1008,7 +1060,6 @@
 
     $('hubCountPill').textContent = `${entries.length} Flags`;
 
-    // Photorealistic 3D Globe (without polar white cap) + Freshly Randomized 3D Flag Carousel
     (function initSplash3D(){
       const canvas = $('splashCanvas');
       const splash = $('splashScreen');
@@ -1019,7 +1070,7 @@
       const carouselFlags = randomizedPool.map(e => {
         const img = new Image();
         img.referrerPolicy = 'no-referrer';
-        attachFlagFallback(img, e.flagUrls);
+        attachFlagFallback(img, e);
         return { img, entry: e };
       });
 
@@ -1364,6 +1415,7 @@
 
       const distinctPool = shuf(scored.slice(Math.max(3, Math.floor(scored.length * 0.45))).map(s => s.item));
       for (const other of distinctPool){
+        if (picked.length >= 3) break;
         const k = other.name.toLowerCase();
         if (!seen.has(k)){ seen.add(k); picked.push(other); break; }
       }
@@ -1405,7 +1457,7 @@
       $('hubMissedText').textContent = `Missed: ${st.missed}`;
       $('roundTag').textContent = `#${roundNo}`;
       $('subsetTag').textContent = (st.subset === 'all' ? 'CURRENT' : st.subset).toUpperCase();
-      $('footerRoundLabel').textContent = `Round #${roundNo}`;
+      $('footerRoundLabel').textContent = `#${roundNo}`;
       const modeNames = { choice:'Choice', typing:'Type', compare:'Compare', atlas:'Atlas' };
       $('activeModeBadge').textContent = `${modeNames[st.mode] || 'Choice'} · ∞`;
     }
@@ -1443,7 +1495,7 @@
       updateHud();
       const item = currentItem();
       $('playSection').style.display = st.mode === 'choice' || st.mode === 'typing' ? 'flex' : 'none';
-      $('compareSection').style.display = st.mode === 'compare' ? 'block' : 'none';
+      $('compareSection').style.display = st.mode === 'compare' ? 'flex' : 'none';
       $('atlasSection').style.display = st.mode === 'atlas' ? 'block' : 'none';
 
       if (st.mode === 'compare'){ renderCompare(); return; }
@@ -1463,7 +1515,7 @@
         $('answerArea').innerHTML = `
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <strong>${item.name}</strong>
-            <button class="play-now-btn" style="width:auto;padding:10px 18px;font-size:.92rem;" id="nextSolvedBtn">Next &gt;</button>
+            <button class="arrow-btn" style="width:54px;height:40px;" id="nextSolvedBtn" aria-label="Next">→</button>
           </div>`;
         $('nextSolvedBtn').onclick = advanceRound;
         return;
@@ -1612,7 +1664,7 @@
         });
         $('cmpPostBar').innerHTML = '';
       } else {
-        $('cmpPostBar').innerHTML = `<button class="play-now-btn" id="cmpNextBtn">Next &gt;</button>`;
+        $('cmpPostBar').innerHTML = `<div style="display:flex;justify-content:flex-end;"><button class="arrow-btn" style="width:54px;height:40px;" id="cmpNextBtn" aria-label="Next">→</button></div>`;
         $('cmpNextBtn').onclick = () => { setupComparePair(); renderCompare(); };
       }
     }
@@ -1635,7 +1687,7 @@
         </article>`).join('');
       $('atlasGrid').querySelectorAll('[data-atlas-img]').forEach(img => {
         const it = byName.get(img.dataset.atlasImg);
-        if (it) attachFlagFallback(img, it.flagUrls);
+        if (it) attachFlagFallback(img, it);
         img.onclick = () => openDetail(it);
       });
     }
@@ -1651,9 +1703,8 @@
       if (!it) return;
       $('mTitle').textContent = it.name;
       $('mBadge').textContent = it.entityType;
-      $('mFlag').style.opacity = '1';
       $('mFlag').alt = it.name;
-      attachFlagFallback($('mFlag'), it.flagUrls);
+      attachFlagFallback($('mFlag'), it);
       $('mPie').style.background = pieCss(it);
       $('mPills').innerHTML = it.colors.map(c => `<span class="c-pill"><i class="dot" style="background:${c[2]}"></i>${c[0]} · ${c[2]} · ${c[1]}%</span>`).join('');
       $('mFacts').innerHTML = `
@@ -1742,7 +1793,6 @@
       }, { passive: true });
     })();
 
-    // Sequence always resets cleanly on every page load/refresh
     resetSequence(false);
   </script>
 </body>
