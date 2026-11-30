@@ -14,14 +14,16 @@
       --line:#24314a; --accent:#49c5f6; --mint:#67e3b6;
     }
     * { box-sizing:border-box; }
+    html, body { height:100%; }
     body {
-      margin:0; min-height:100vh;
-      padding-top:max(28px, env(safe-area-inset-top));
+      margin:0; min-height:100dvh;
+      padding-top:max(24px, env(safe-area-inset-top));
       padding-bottom:max(48px, env(safe-area-inset-bottom));
       background:radial-gradient(circle at 20% 0%,#162440 0%,#0b0f19 46%),var(--bg);
       color:var(--text);
       font:15px/1.38 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
       overscroll-behavior-y:contain;
+      display:flex; flex-direction:column;
     }
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
@@ -44,7 +46,7 @@
 
     /* Toast below status bar */
     .toast {
-      position:fixed; top:max(36px, calc(env(safe-area-inset-top) + 28px)); left:50%;
+      position:fixed; top:max(34px, calc(env(safe-area-inset-top) + 26px)); left:50%;
       transform:translateX(-50%) translateY(-24px);
       z-index:90; background:#152036f5; border:1px solid #49c5f699; color:var(--text);
       padding:8px 15px; border-radius:999px; font-size:.85rem; font-weight:700;
@@ -58,7 +60,7 @@
     .start-screen {
       position:fixed; inset:0; z-index:55; display:none;
       flex-direction:column; align-items:center; justify-content:center;
-      padding:max(36px, calc(env(safe-area-inset-top) + 28px)) 14px max(52px, env(safe-area-inset-bottom));
+      padding:max(34px, calc(env(safe-area-inset-top) + 26px)) 14px max(52px, env(safe-area-inset-bottom));
       background:radial-gradient(circle at 50% 10%,#172644 0%,#090d16 70%);
       overflow-y:auto;
     }
@@ -102,11 +104,11 @@
       display:flex; justify-content:space-between; font-size:.76rem; color:var(--muted);
     }
 
-    /* Space-efficient Gameplay Shell */
+    /* Full-height Gameplay Shell down to navigation bar */
     .app {
-      max-width:680px; margin:0 auto;
-      padding:6px 10px max(44px, env(safe-area-inset-bottom));
-      display:grid; gap:8px;
+      width:100%; max-width:680px; margin:0 auto; flex:1 1 auto;
+      padding:6px 10px 4px;
+      display:grid; grid-template-rows:auto minmax(0, 1fr) auto; gap:8px;
     }
     .top-bar {
       display:flex; align-items:center; justify-content:space-between; gap:8px;
@@ -127,12 +129,15 @@
     }
     .hud-pill {
       background:#111929; border:1px solid var(--line); border-radius:999px;
-      padding:5px 10px; font-size:.82rem; font-weight:800; display:inline-flex; gap:6px; align-items:center;
+      padding:6px 12px; font-size:.84rem; font-weight:800;
+      display:inline-flex; gap:6px; align-items:center;
     }
+    .hud-pill:hover { border-color:#49c5f6; background:#152238; }
 
     .main-card {
       background:var(--card); border:1px solid var(--line); border-radius:20px;
-      padding:12px; display:grid; gap:10px;
+      padding:14px 12px; display:flex; flex-direction:column; justify-content:space-between; gap:12px;
+      min-height:0;
     }
     .meta-row {
       display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;
@@ -153,18 +158,23 @@
     .hint-icon-btn:hover { border-color:#536a96; background:#172238; }
     .hint-icon-btn.used { border-color:var(--accent); color:var(--accent); }
 
+    #playSection {
+      flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; gap:14px;
+      min-height:0;
+    }
     .pie-zone {
-      display:grid; justify-items:center; gap:8px; position:relative;
+      flex:1 1 auto; display:flex; flex-direction:column; align-items:center; justify-content:center;
+      gap:12px; position:relative; padding:4px 0;
     }
     .pie-wrap { position:relative; display:grid; place-items:center; }
     .pie {
-      width:clamp(180px, 34vw, 224px); aspect-ratio:1; border-radius:50%; cursor:pointer;
-      box-shadow:0 0 0 3px #ffffff16, 0 12px 26px #0009;
+      width:clamp(200px, 38vw, 256px); aspect-ratio:1; border-radius:50%; cursor:pointer;
+      box-shadow:0 0 0 3px #ffffff16, 0 14px 30px #000a;
     }
     .pie.sm { width:144px; box-shadow:0 0 0 3px #ffffff16, 0 8px 20px #0008; }
     .verdict-mark {
       position:absolute; inset:0; display:none; place-items:center;
-      font-size:4.4rem; font-weight:900; line-height:1; pointer-events:none;
+      font-size:4.6rem; font-weight:900; line-height:1; pointer-events:none;
       text-shadow:0 6px 24px #000c; border-radius:50%; background:#070a1255;
     }
     .verdict-mark.show { display:grid; }
@@ -172,44 +182,45 @@
     .verdict-mark.bad { color:#ff6b81; }
 
     .color-pills {
-      display:flex; flex-wrap:wrap; justify-content:center; gap:5px; max-width:560px;
+      display:flex; flex-wrap:wrap; justify-content:center; gap:6px; max-width:580px;
     }
     .c-pill {
       background:#121b2d; border:1px solid var(--line); border-radius:999px;
-      padding:3px 9px; font-size:.74rem; font-weight:700;
-      display:inline-flex; align-items:center; gap:5px;
+      padding:4px 10px; font-size:.76rem; font-weight:700;
+      display:inline-flex; align-items:center; gap:6px;
     }
-    .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
+    .dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
 
-    /* Strict 2x2 grid for answer bullets */
+    /* Strict 2x2 grid for answer bullets extending cleanly toward bottom bar */
     .ans-grid {
-      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:9px;
     }
     .ans-card {
-      background:var(--card-2); border:1px solid var(--line); border-radius:14px;
-      padding:9px 11px; text-align:left; display:grid; gap:1px; min-width:0;
+      background:var(--card-2); border:1px solid var(--line); border-radius:15px;
+      padding:13px 12px; min-height:66px; text-align:left;
+      display:flex; flex-direction:column; justify-content:center; gap:2px; min-width:0;
       transition:.14s ease;
     }
     .ans-card:hover { border-color:#5b74a6; background:#19253d; }
-    .ans-card strong { font-size:.9rem; font-weight:800; line-height:1.2; }
-    .ans-card span { font-size:.74rem; color:var(--muted); }
+    .ans-card strong { font-size:.94rem; font-weight:800; line-height:1.22; }
+    .ans-card span { font-size:.76rem; color:var(--muted); }
 
     .type-box { display:flex; gap:8px; }
     .type-box input {
       flex:1; background:#0b111e; border:1px solid var(--line);
-      border-radius:14px; padding:10px 13px; outline:none;
+      border-radius:14px; padding:12px 14px; outline:none;
     }
 
     .cmp-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .cmp-card {
       background:var(--card-2); border:1px solid var(--line); border-radius:16px;
-      padding:12px; display:grid; gap:8px; justify-items:center; text-align:center;
+      padding:14px; display:grid; gap:8px; justify-items:center; text-align:center;
     }
 
     .round-footer {
       display:flex; justify-content:space-between; align-items:center; gap:8px;
       background:var(--card); border:1px solid var(--line); border-radius:15px;
-      padding:8px 13px; font-size:.84rem; font-weight:700; color:var(--muted);
+      padding:9px 14px; font-size:.84rem; font-weight:700; color:var(--muted);
     }
     .foot-btn {
       background:none; border:none; padding:3px 6px; font-weight:800; color:#dce6f7;
@@ -229,13 +240,14 @@
 
     .backdrop {
       position:fixed; inset:0; background:#02040ac8; display:none;
-      place-items:center; padding:max(36px, env(safe-area-inset-top)) 14px max(52px, env(safe-area-inset-bottom));
+      place-items:center; padding:max(34px, env(safe-area-inset-top)) 14px max(52px, env(safe-area-inset-bottom));
       z-index:70; overflow-y:auto;
     }
     .backdrop.open { display:grid; }
     .sheet {
       width:min(680px,100%); background:#121928; border:1px solid var(--line);
       border-radius:20px; padding:16px; display:grid; gap:12px;
+      max-height:85dvh; overflow-y:auto;
     }
     .menu-actions { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .menu-btn {
@@ -244,9 +256,23 @@
     }
     .menu-btn:hover { border-color:#536a96; background:#172238; }
 
+    .score-kpi-grid { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }
+    .score-kpi {
+      background:#0c1322; border:1px solid var(--line); border-radius:12px;
+      padding:10px; text-align:center;
+    }
+    .score-kpi span { display:block; font-size:.72rem; color:var(--muted); }
+    .score-kpi strong { font-size:1.05rem; font-weight:900; }
+    .history-list { display:grid; gap:6px; }
+    .history-row {
+      display:flex; justify-content:space-between; align-items:center; gap:8px;
+      background:#0c1322; border:1px solid var(--line); border-radius:11px;
+      padding:8px 11px; font-size:.82rem;
+    }
+
     .backdrop.fullscreen { padding:0; place-items:stretch; }
     .backdrop.fullscreen .sheet {
-      width:100%; min-height:100vh; border-radius:0; border:none;
+      width:100%; min-height:100vh; max-height:none; border-radius:0; border:none;
       align-content:start;
       padding:max(40px, calc(env(safe-area-inset-top) + 30px)) 16px max(56px, env(safe-area-inset-bottom));
       max-width:none;
@@ -314,7 +340,7 @@
       </div>
 
       <div class="start-foot">
-        <span>v2.5 · Sequence Reset on Refresh</span>
+        <span>v2.6 · Sequence Reset on Refresh</span>
         <span id="hubMissedText">Missed: 0</span>
       </div>
     </div>
@@ -333,7 +359,7 @@
         </div>
         <div class="mode-badge-pill" id="activeModeBadge">Choice · ∞</div>
       </div>
-      <div class="hud-pill">⭐ <span id="ptsNum">0</span> 🔥 <span id="streakNum">0</span></div>
+      <button class="hud-pill" id="scoreCardBtn" title="Scorecard">⭐ <span id="ptsNum">0</span> 🔥 <span id="streakNum">0</span></button>
     </header>
 
     <main class="main-card" id="mainCard">
@@ -367,7 +393,7 @@
         <div id="cmpPostBar" style="margin-top:10px;"></div>
       </div>
 
-      <div id="atlasSection" style="display:none;">
+      <div id="atlasSection" style="display:none;overflow-y:auto;">
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
           <select id="atlasSubsetFilter" style="background:#0b111e;border:1px solid var(--line);border-radius:10px;padding:7px 10px;">
             <option value="all">All Subsets</option>
@@ -393,6 +419,22 @@
       <span id="footerRoundLabel">Round #1</span>
       <button class="foot-btn" id="skipRoundBtn">Skip &gt;</button>
     </footer>
+  </div>
+
+  <!-- SCORECARD MODAL -->
+  <div class="backdrop" id="scoreModal">
+    <div class="sheet">
+      <div class="top-bar">
+        <h2 style="margin:0;">Scorecard</h2>
+        <button class="sq-btn" id="closeScoreBtn">✕</button>
+      </div>
+      <div class="score-kpi-grid" id="scoreKpis"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="field-label">Round Log</span>
+        <button class="menu-btn" style="padding:5px 10px;font-size:.76rem;" id="resetScoreBtn">Reset Score</button>
+      </div>
+      <div class="history-list" id="scoreHistoryList"></div>
+    </div>
   </div>
 
   <!-- DETAIL MODAL -->
@@ -473,24 +515,24 @@
       'Alaska':['Juneau',['US State','Americas'],[['Deep Navy',95,'#0f204b'],['Torch Gold',5,'#ffb612']]],
       'Arizona':['Phoenix',['US State','Americas'],[['Liberty Navy',34,'#002868'],['Crimson Red',28,'#bf0a30'],['Sunburst Gold',28,'#fed700'],['Copper',10,'#ce5c17']]],
       'Arkansas':['Little Rock',['US State','Americas'],[['Cardinal Red',64,'#bf0a30'],['Pure White',24,'#ffffff'],['Royal Blue',12,'#002868']]],
-      'California':['Sacramento',['US State','Americas'],[['Snow White',66,'#ffffff'],['Bear Crimson',18,'#b71234'],['Grizzly Brown',11,'#6b4423'],['Turf Green',5,'#008542']]],
+      'California':['Sacramento',['US State','Americas'],[['Snow White',66,'#ffffff'],['Crimson Red',18,'#b71234'],['Umber Brown',11,'#6b4423'],['Turf Green',5,'#008542']]],
       'Colorado':['Denver',['US State','Americas'],[['Alpine Navy',48,'#002868'],['Snow White',28,'#ffffff'],['Scarlet Red',15,'#bf0a30'],['Sunshine Gold',9,'#ffd700']]],
       'Connecticut':['Hartford',['US State','Americas'],[['Colonial Navy',74,'#002868'],['Ivory White',14,'#ffffff'],['Vineyard Gold',7,'#fcd116'],['Foliage Green',5,'#008542']]],
       'Delaware':['Dover',['US State','Americas'],[['Colonial Blue',66,'#5b92e5'],['Cream Buff',26,'#e8d3a3'],['Gilded Gold',8,'#fcd116']]],
       'Florida':['Tallahassee',['US State','Americas'],[['Ivory White',64,'#ffffff'],['Crimson Red',26,'#c8102e'],['Marigold Gold',10,'#fcd116']]],
       'Georgia':['Atlanta',['US State','Americas'],[['Scarlet Red',46,'#bf0a30'],['Pure White',32,'#ffffff'],['Navy Blue',16,'#002868'],['Gilded Gold',6,'#fcd116']]],
       'Hawaii':['Honolulu',['US State','Oceania'],[['Pure White',34,'#ffffff'],['Crimson Red',33,'#c8102e'],['Royal Blue',33,'#012169']]],
-      'Idaho':['Boise',['US State','Americas'],[['Navy Blue',76,'#002868'],['Miner Gold',14,'#fcd116'],['Crimson Red',10,'#c8102e']]],
+      'Idaho':['Boise',['US State','Americas'],[['Navy Blue',76,'#002868'],['Amber Gold',14,'#fcd116'],['Crimson Red',10,'#c8102e']]],
       'Illinois':['Springfield',['US State','Americas'],[['Pure White',78,'#ffffff'],['Earth Brown',9,'#7c4d25'],['Navy Blue',7,'#002868'],['Prairie Gold',6,'#fcd116']]],
       'Indiana':['Indianapolis',['US State','Americas'],[['Navy Blue',85,'#002868'],['Torch Gold',15,'#ffb612']]],
       'Iowa':['Des Moines',['US State','Americas'],[['Pure White',42,'#ffffff'],['Royal Blue',29,'#002868'],['Scarlet Red',29,'#bf0a30']]],
       'Kansas':['Topeka',['US State','Americas'],[['Cobalt Blue',75,'#002868'],['Sunflower Gold',15,'#fcd116'],['Meadow Green',10,'#2e7d32']]],
       'Kentucky':['Frankfort',['US State','Americas'],[['Navy Blue',78,'#002868'],['Goldenrod',12,'#fcd116'],['Pure White',10,'#ffffff']]],
-      'Louisiana':['Baton Rouge',['US State','Americas'],[['Pelican Blue',74,'#002868'],['Pure White',18,'#ffffff'],['Creole Gold',8,'#fcd116']]],
+      'Louisiana':['Baton Rouge',['US State','Americas'],[['Cobalt Blue',74,'#002868'],['Pure White',18,'#ffffff'],['Golden Yellow',8,'#fcd116']]],
       'Maine':['Augusta',['US State','Americas'],[['Pine Navy',76,'#002868'],['Harvest Gold',12,'#fcd116'],['Forest Green',12,'#2e7d32']]],
-      'Maryland':['Annapolis',['US State','Americas'],[['Calvert Gold',27,'#eaab00'],['Sable Black',27,'#111827'],['Crossland Red',23,'#9e1b32'],['Argente White',23,'#ffffff']]],
+      'Maryland':['Annapolis',['US State','Americas'],[['Amber Gold',27,'#eaab00'],['Sable Black',27,'#111827'],['Crimson Red',23,'#9e1b32'],['Snow White',23,'#ffffff']]],
       'Massachusetts':['Boston',['US State','Americas'],[['Pure White',82,'#ffffff'],['Navy Blue',11,'#002868'],['Colonial Gold',7,'#fcd116']]],
-      'Michigan':['Lansing',['US State','Americas'],[['Navy Blue',76,'#002868'],['Sky Blue',12,'#4a90e2'],['Elk Gold',12,'#fcd116']]],
+      'Michigan':['Lansing',['US State','Americas'],[['Navy Blue',76,'#002868'],['Sky Blue',12,'#4a90e2'],['Amber Gold',12,'#fcd116']]],
       'Minnesota':['Saint Paul',['US State','Americas'],[['Deep Navy',54,'#002d5d'],['Sky Blue',38,'#52c9e8'],['Snow White',8,'#ffffff']]],
       'Mississippi':['Jackson',['US State','Americas'],[['Navy Blue',52,'#002868'],['Magnolia Red',28,'#bf0a30'],['Golden Yellow',12,'#fcd116'],['Pure White',8,'#ffffff']]],
       'Missouri':['Jefferson City',['US State','Americas'],[['Scarlet Red',31,'#bf0a30'],['Pure White',35,'#ffffff'],['Navy Blue',34,'#002868']]],
@@ -498,17 +540,17 @@
       'Nebraska':['Lincoln',['US State','Americas'],[['Navy Blue',78,'#002868'],['Goldenrod',16,'#fcd116'],['Pure White',6,'#ffffff']]],
       'Nevada':['Carson City',['US State','Americas'],[['Cobalt Blue',88,'#0033a0'],['Silver Sage',7,'#c0c0c0'],['Golden Yellow',5,'#fcd116']]],
       'New Hampshire':['Concord',['US State','Americas'],[['Navy Blue',76,'#002868'],['Granite Gold',16,'#fcd116'],['Pure White',8,'#ffffff']]],
-      'New Jersey':['Trenton',['US State','Americas'],[['Jersey Buff',78,'#e5c17b'],['Navy Blue',14,'#002868'],['Pure White',8,'#ffffff']]],
-      'New Mexico':['Santa Fe',['US State','Americas'],[['Zia Gold',86,'#ffd700'],['Crimson Red',14,'#bf0a30']]],
+      'New Jersey':['Trenton',['US State','Americas'],[['Cream Buff',78,'#e5c17b'],['Navy Blue',14,'#002868'],['Pure White',8,'#ffffff']]],
+      'New Mexico':['Santa Fe',['US State','Americas'],[['Golden Yellow',86,'#ffd700'],['Crimson Red',14,'#bf0a30']]],
       'New York':['Albany',['US State','Americas'],[['Navy Blue',75,'#002868'],['Golden Yellow',15,'#fcd116'],['Pure White',10,'#ffffff']]],
       'North Carolina':['Raleigh',['US State','Americas'],[['Indigo Blue',34,'#002868'],['Cardinal Red',33,'#bf0a30'],['Pure White',30,'#ffffff'],['Golden Yellow',3,'#fcd116']]],
       'North Dakota':['Bismarck',['US State','Americas'],[['Navy Blue',74,'#002868'],['Golden Yellow',14,'#fcd116'],['Crimson Red',12,'#bf0a30']]],
       'Ohio':['Columbus',['US State','Americas'],[['Crimson Red',44,'#bf0a30'],['Pure White',34,'#ffffff'],['Navy Blue',22,'#002868']]],
       'Oklahoma':['Oklahoma City',['US State','Americas'],[['Sky Blue',76,'#5b92e5'],['Buckskin Tan',12,'#d2b48c'],['Pure White',12,'#ffffff']]],
-      'Oregon':['Salem',['US State','Americas'],[['Navy Blue',78,'#002868'],['Beaver Gold',22,'#fcd116']]],
+      'Oregon':['Salem',['US State','Americas'],[['Navy Blue',78,'#002868'],['Golden Yellow',22,'#fcd116']]],
       'Pennsylvania':['Harrisburg',['US State','Americas'],[['Navy Blue',75,'#002868'],['Golden Yellow',15,'#fcd116'],['Charcoal Black',10,'#111827']]],
-      'Rhode Island':['Providence',['US State','Americas'],[['Pure White',84,'#ffffff'],['Anchor Gold',11,'#fcd116'],['Navy Blue',5,'#002868']]],
-      'South Carolina':['Columbia',['US State','Americas'],[['Indigo Blue',88,'#003366'],['Palmetto White',12,'#ffffff']]],
+      'Rhode Island':['Providence',['US State','Americas'],[['Pure White',84,'#ffffff'],['Golden Yellow',11,'#fcd116'],['Navy Blue',5,'#002868']]],
+      'South Carolina':['Columbia',['US State','Americas'],[['Indigo Blue',88,'#003366'],['Snow White',12,'#ffffff']]],
       'South Dakota':['Pierre',['US State','Americas'],[['Sky Blue',74,'#3b82f6'],['Sun Gold',16,'#fcd116'],['Pure White',10,'#ffffff']]],
       'Tennessee':['Nashville',['US State','Americas'],[['Crimson Red',80,'#cc0000'],['Navy Blue',12,'#002868'],['Pure White',8,'#ffffff']]],
       'Texas':['Austin',['US State','Americas'],[['Indigo Blue',34,'#002868'],['Pure White',33,'#ffffff'],['Crimson Red',33,'#bf0a30']]],
@@ -517,8 +559,8 @@
       'Virginia':['Richmond',['US State','Americas'],[['Navy Blue',78,'#002868'],['Pure White',14,'#ffffff'],['Crimson Red',8,'#bf0a30']]],
       'Washington':['Olympia',['US State','Americas'],[['Evergreen',78,'#00843d'],['Golden Yellow',14,'#fcd116'],['Pure White',8,'#ffffff']]],
       'West Virginia':['Charleston',['US State','Americas'],[['Pure White',62,'#ffffff'],['Navy Blue',24,'#002868'],['Golden Yellow',14,'#fcd116']]],
-      'Wisconsin':['Madison',['US State','Americas'],[['Navy Blue',78,'#002868'],['Badger Gold',12,'#fcd116'],['Pure White',10,'#ffffff']]],
-      'Wyoming':['Cheyenne',['US State','Americas'],[['Navy Blue',62,'#002868'],['Bison Red',22,'#bf0a30'],['Pure White',16,'#ffffff']]]
+      'Wisconsin':['Madison',['US State','Americas'],[['Navy Blue',78,'#002868'],['Golden Yellow',12,'#fcd116'],['Pure White',10,'#ffffff']]],
+      'Wyoming':['Cheyenne',['US State','Americas'],[['Navy Blue',62,'#002868'],['Crimson Red',22,'#bf0a30'],['Pure White',16,'#ffffff']]]
     };
 
     const HISTORICAL_ORGS_AND_TERRITORIES = [
@@ -529,13 +571,13 @@
       ['Republic of Venice (Serenissima)','Historical Flag','Historical','Venice','Venetian, Latin','Venetian ducat',[['Crimson Red',56,'#b91c1c'],['Golden Yellow',28,'#eab308'],['Royal Blue',16,'#1e40af']],'Flag_of_the_Republic_of_Venice.svg'],
       ['Ottoman Empire (1844–1922)','Historical Flag','Historical','Constantinople','Ottoman Turkish','Ottoman lira',[['Crimson Red',84,'#e30a17'],['Snow White',16,'#ffffff']],'Flag_of_the_Ottoman_Empire.svg'],
       ['Byzantine Empire (Palaiologos)','Historical Flag','Historical','Constantinople','Greek','Byzantine hyperpyron',[['Golden Yellow',78,'#eab308'],['Crimson Red',22,'#991b1b']],'Flag_of_the_Byzantine_Empire_(Palaiologos).svg'],
-      ['United Nations','Organisation','International','New York','UN official languages','—',[['UN Blue',80,'#4b92db'],['Snow White',20,'#ffffff']],'Flag_of_the_United_Nations.svg'],
-      ['European Union','Organisation','International','Brussels / Strasbourg','EU official languages','Euro (EUR)',[['EU Blue',84,'#003399'],['Golden Yellow',16,'#ffcc00']],'Flag_of_Europe.svg'],
-      ['International Olympic Committee','Organisation','International','Lausanne','French, English','—',[['Snow White',76,'#ffffff'],['Olympic Blue',6,'#0085c7'],['Olympic Yellow',6,'#f4c300'],['Olympic Black',4,'#111111'],['Olympic Green',4,'#009f3d'],['Olympic Red',4,'#df0024']],'Olympic_flag.svg'],
-      ['NATO','Organisation','International','Brussels','English, French','—',[['NATO Navy',88,'#003366'],['Snow White',12,'#ffffff']],'Flag_of_NATO.svg'],
-      ['African Union','Organisation','International','Addis Ababa','African / UN languages','—',[['AU Green',72,'#0f9d58'],['Golden Yellow',14,'#fcd116'],['Snow White',8,'#ffffff'],['Cobalt Blue',6,'#1e3a8a']],'Flag_of_the_African_Union.svg'],
-      ['ASEAN','Organisation','International','Jakarta','English','—',[['ASEAN Blue',72,'#003399'],['Crimson Red',14,'#dc2626'],['Snow White',8,'#ffffff'],['Golden Yellow',6,'#facc15']],'Flag_of_ASEAN.svg'],
-      ['Red Cross / Red Crescent','Organisation','International','Geneva','French, English, Spanish','—',[['Snow White',78,'#ffffff'],['Red Cross Crimson',22,'#da291c']],'Flag_of_the_Red_Cross.svg'],
+      ['United Nations','Organisation','International','New York','UN official languages','—',[['Sky Blue',80,'#4b92db'],['Snow White',20,'#ffffff']],'Flag_of_the_United_Nations.svg'],
+      ['European Union','Organisation','International','Brussels / Strasbourg','EU official languages','Euro (EUR)',[['Cobalt Blue',84,'#003399'],['Golden Yellow',16,'#ffcc00']],'Flag_of_Europe.svg'],
+      ['International Olympic Committee','Organisation','International','Lausanne','French, English','—',[['Snow White',76,'#ffffff'],['Azure Blue',6,'#0085c7'],['Golden Yellow',6,'#f4c300'],['Jet Black',4,'#111111'],['Emerald Green',4,'#009f3d'],['Crimson Red',4,'#df0024']],'Olympic_flag.svg'],
+      ['NATO','Organisation','International','Brussels','English, French','—',[['Deep Navy',88,'#003366'],['Snow White',12,'#ffffff']],'Flag_of_NATO.svg'],
+      ['African Union','Organisation','International','Addis Ababa','African / UN languages','—',[['Emerald Green',72,'#0f9d58'],['Golden Yellow',14,'#fcd116'],['Snow White',8,'#ffffff'],['Cobalt Blue',6,'#1e3a8a']],'Flag_of_the_African_Union.svg'],
+      ['ASEAN','Organisation','International','Jakarta','English','—',[['Cobalt Blue',72,'#003399'],['Crimson Red',14,'#dc2626'],['Snow White',8,'#ffffff'],['Golden Yellow',6,'#facc15']],'Flag_of_ASEAN.svg'],
+      ['Red Cross / Red Crescent','Organisation','International','Geneva','French, English, Spanish','—',[['Snow White',78,'#ffffff'],['Crimson Red',22,'#da291c']],'Flag_of_the_Red_Cross.svg'],
       ['Puerto Rico','Territory','Americas','San Juan','Spanish, English','United States dollar (USD)',[['Crimson Red',42,'#ed0000'],['Snow White',34,'#ffffff'],['Royal Blue',24,'#0f47af']],'Flag_of_Puerto_Rico.svg'],
       ['Greenland','Territory','Americas','Nuuk','Kalaallisut','Danish krone (DKK)',[['Snow White',52,'#ffffff'],['Crimson Red',48,'#d00c33']],'Flag_of_Greenland.svg'],
       ['Faroe Islands','Territory','Europe','Tórshavn','Faroese, Danish','Danish krone (DKK)',[['Snow White',64,'#ffffff'],['Royal Blue',22,'#0065bd'],['Crimson Red',14,'#ed2939']],'Flag_of_the_Faroe_Islands.svg'],
@@ -818,6 +860,13 @@
     };
 
     const LAYOUT_TAGS = new Set(['Tricolour','Bicolour','Cross','Celestial','Canton','Stripes','Island','Nordic']);
+    const SPOILER_WORDS = new Set([
+      'nato','eu','un','au','asean','olympic','olympics','european','african','asian','american',
+      'bear','grizzly','pelican','creole','miner','elk','beaver','badger','bison','palmetto','zia',
+      'calvert','vineyard','foliage','prairie','sunflower','magnolia','granite','jersey','buckskin',
+      'anchor','colonial','alpine','liberty','pine','venice','prussia','soviet','weimar','ottoman',
+      'byzantine','red','cross','crescent','empire','kingdom','republic','states','united','kingdom'
+    ]);
 
     function getFlagUrls(name){
       const urls = [];
@@ -881,6 +930,16 @@
       if (hue < 70) return l < 0.5 ? 'Olive Gold' : 'Golden Yellow';
       if (hue < 165) return l < 0.35 ? 'Forest Green' : 'Emerald Green';
       return 'Royal Blue';
+    }
+
+    function isSpoilerColorName(label, item){
+      if (!label) return true;
+      const lower = label.toLowerCase();
+      const words = lower.split(/[^a-z0-9]+/).filter(w => w.length >= 2);
+      if (words.some(w => SPOILER_WORDS.has(w))) return true;
+      const entityWords = `${item?.name || ''} ${item?.region || ''} ${item?.entityType || ''}`
+        .toLowerCase().split(/[^a-z0-9]+/).filter(w => w.length >= 3);
+      return entityWords.some(ew => lower.includes(ew));
     }
 
     function normalize(raw){
@@ -1017,7 +1076,6 @@
             b = Math.round(122 + (1 - depth) * 95);
           }
 
-          // Subtle wispy clouds without solid polar white caps
           if (cloud > 0.66 && Math.abs(lat) < 1.25){
             const cAmt = Math.min(0.45, (cloud - 0.66) * 2.2);
             r = Math.round(r * (1 - cAmt) + 225 * cAmt);
@@ -1213,6 +1271,7 @@
       streak:0,
       bestStreak:0,
       missed:0,
+      history:[],
       solved:false,
       lastOk:null,
       revealedAll:false,
@@ -1246,7 +1305,6 @@
       }, interactive ? 2400 : 1600);
     }
 
-    // Never mix historical flags into current-flag sequences unless Historical Flag is chosen
     function filteredPool(){
       const valid = entries.filter(e => e.colors?.length);
       if (st.subset === 'Historical Flag'){
@@ -1278,7 +1336,6 @@
       return st.sequence[st.seqIndex % st.sequence.length];
     }
 
-    // Build 4 unique options: 1 correct + 1 or 2 close matches (by shared colors/proportions) + 1 other flag
     function buildSmartOptions(item){
       const pool = filteredPool();
       const seen = new Set([item.name.toLowerCase()]);
@@ -1293,7 +1350,7 @@
           const pctDiff = Math.abs((item.colors?.[0]?.[1] || 50) - (x.colors?.[0]?.[1] || 50));
           const sameGroup = x.entityType === item.entityType ? 1 : 0;
           const closeness = sharedHex * 10 + sameGroup * 3 - pctDiff * 0.1 + Math.random() * 2.5;
-          return { item: x, closeness, sharedHex };
+          return { item: x, closeness };
         })
         .sort((a, b) => b.closeness - a.closeness);
 
@@ -1331,9 +1388,12 @@
     }
 
     function renderColorPills(item){
+      const showPct = st.revealedAll || st.hinted.has('ratio');
       $('colorPills').innerHTML = item.colors.map(c => {
-        const pctPart = (st.revealedAll || st.hinted.has('ratio')) ? ` · ${c[1]}%` : '';
-        return `<span class="c-pill"><i class="dot" style="background:${c[2]}"></i>${c[0]} · ${c[2]}${pctPart}</span>`;
+        const spoiler = !st.revealedAll && isSpoilerColorName(c[0], item);
+        const pctPart = showPct ? ` · ${c[1]}%` : '';
+        const text = spoiler ? `${c[2]}${pctPart}` : `${c[0]} · ${c[2]}${pctPart}`;
+        return `<span class="c-pill"><i class="dot" style="background:${c[2]}"></i>${text}</span>`;
       }).join('');
     }
 
@@ -1350,10 +1410,39 @@
       $('activeModeBadge').textContent = `${modeNames[st.mode] || 'Choice'} · ∞`;
     }
 
+    function recordRound(name, ok, delta){
+      st.history.unshift({
+        round: st.seqIndex + 1,
+        name,
+        ok,
+        delta,
+        mode: st.mode
+      });
+      if (st.history.length > 40) st.history.length = 40;
+    }
+
+    function openScorecard(){
+      const total = st.history.length;
+      const right = st.history.filter(h => h.ok).length;
+      const acc = total ? Math.round((right / total) * 100) : 0;
+      $('scoreKpis').innerHTML = `
+        <div class="score-kpi"><span>Points</span><strong>${st.points}</strong></div>
+        <div class="score-kpi"><span>Streak / Best</span><strong>${st.streak} / ${st.bestStreak}</strong></div>
+        <div class="score-kpi"><span>Accuracy</span><strong>${acc}% (${right}/${total})</strong></div>`;
+      $('scoreHistoryList').innerHTML = st.history.length
+        ? st.history.map(h => `
+          <div class="history-row">
+            <span><strong>#${h.round}</strong> · ${h.name}</span>
+            <span style="color:${h.ok ? '#34f5a8' : '#ff6b81'};font-weight:800;">${h.ok ? `✓ +${h.delta}` : '✕'}</span>
+          </div>`).join('')
+        : `<div style="color:var(--muted);font-size:.84rem;">No completed rounds yet.</div>`;
+      $('scoreModal').classList.add('open');
+    }
+
     function renderPlay(){
       updateHud();
       const item = currentItem();
-      $('playSection').style.display = st.mode === 'choice' || st.mode === 'typing' ? 'block' : 'none';
+      $('playSection').style.display = st.mode === 'choice' || st.mode === 'typing' ? 'flex' : 'none';
       $('compareSection').style.display = st.mode === 'compare' ? 'block' : 'none';
       $('atlasSection').style.display = st.mode === 'atlas' ? 'block' : 'none';
 
@@ -1372,9 +1461,9 @@
 
       if (st.solved){
         $('answerArea').innerHTML = `
-          <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <strong>${item.name}</strong>
-            <button class="play-now-btn" style="width:auto;padding:8px 16px;font-size:.9rem;" id="nextSolvedBtn">Next &gt;</button>
+            <button class="play-now-btn" style="width:auto;padding:10px 18px;font-size:.92rem;" id="nextSolvedBtn">Next &gt;</button>
           </div>`;
         $('nextSolvedBtn').onclick = advanceRound;
         return;
@@ -1382,7 +1471,7 @@
 
       if (st.mode === 'typing'){
         $('answerArea').innerHTML = `
-          <div class="type-box" style="margin-top:6px;">
+          <div class="type-box">
             <input id="typeAnsInput" autocomplete="off" placeholder="…" />
             <button class="play-now-btn" style="width:auto;padding:10px 18px;font-size:.92rem;" id="submitTypeBtn">✓</button>
           </div>`;
@@ -1393,11 +1482,8 @@
 
       const options = buildSmartOptions(item);
       $('answerArea').innerHTML = `
-        <div class="ans-grid" style="margin-top:6px;">
-          ${options.map(opt => {
-            const subLabel = opt.entityType;
-            return `<button class="ans-card" data-ans="${opt.name}"><strong>${opt.name}</strong><span>${subLabel}</span></button>`;
-          }).join('')}
+        <div class="ans-grid">
+          ${options.map(opt => `<button class="ans-card" data-ans="${opt.name}"><strong>${opt.name}</strong><span>${opt.entityType}</span></button>`).join('')}
         </div>`;
       $('answerArea').querySelectorAll('[data-ans]').forEach(btn => {
         btn.onclick = () => handleGuess(btn.dataset.ans);
@@ -1421,6 +1507,7 @@
         st.streak = 0;
         st.missed++;
       }
+      recordRound(item.name, ok, delta);
       triggerFeedback(ok);
       renderPlay();
       showToast(ok ? `✓ +${delta} · ${item.name}` : `✕ ${item.name}`, true, () => {
@@ -1502,17 +1589,19 @@
           el.onclick = () => {
             const chosen = el.dataset.cmpSlot === 'A' ? a : b;
             const ok = chosen.name === target.name;
+            const delta = ok ? 100 : 0;
             st.cmpDone = true;
             st.cmpPicked = el.dataset.cmpSlot;
             st.cmpOk = ok;
             if (ok){
               st.streak++;
               st.bestStreak = Math.max(st.bestStreak, st.streak);
-              st.points += 100;
+              st.points += delta;
             } else {
               st.streak = 0;
               st.missed++;
             }
+            recordRound(target.name, ok, delta);
             triggerFeedback(ok);
             renderCompare();
             updateHud();
@@ -1601,6 +1690,14 @@
       };
     });
     $('playNowBtn').onclick = () => launchGame();
+
+    $('scoreCardBtn').onclick = openScorecard;
+    $('closeScoreBtn').onclick = () => $('scoreModal').classList.remove('open');
+    $('scoreModal').onclick = e => { if (e.target.id === 'scoreModal') $('scoreModal').classList.remove('open'); };
+    $('resetScoreBtn').onclick = () => {
+      st.points = 0; st.streak = 0; st.bestStreak = 0; st.missed = 0; st.history = [];
+      updateHud(); openScorecard();
+    };
 
     $('menuBtn').onclick = () => $('menuModal').classList.add('open');
     $('closeMenuBtn').onclick = () => $('menuModal').classList.remove('open');
