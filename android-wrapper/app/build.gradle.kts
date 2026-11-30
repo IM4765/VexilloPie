@@ -9,12 +9,12 @@ android {
     }
 
     defaultConfig {
-        resValue("string", "app_name", "My Web App")
-        applicationId = "com.example.myapp"
+        resValue("string", "app_name", "VexilloPie")
+        applicationId = "com.irol.vexillopie"
         minSdk = 30
         targetSdk = 37
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 4
+        versionName = "1.01.00"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
