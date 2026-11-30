@@ -1,0 +1,5 @@
+android-wrapper/local.properties
+android-wrapper/.gradle/
+android-wrapper/app/build/
+android-wrapper/build/
+__pycache__/
