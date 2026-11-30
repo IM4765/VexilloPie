@@ -114,24 +114,32 @@
     .top-bar {
       display:flex; align-items:center; justify-content:space-between; gap:8px;
     }
+    .nav-left { display:flex; align-items:center; gap:6px; }
     .sq-btn {
       width:38px; height:38px; border-radius:11px;
       border:1px solid var(--line); background:#111929;
       display:grid; place-items:center; color:#dce6f7; flex-shrink:0;
     }
     .sq-btn:hover { border-color:#536a96; background:#172238; }
+    .home-pill-btn {
+      height:38px; padding:0 11px; border-radius:11px;
+      border:1px solid var(--line); background:#111929;
+      display:inline-flex; align-items:center; gap:5px;
+      font-size:.78rem; font-weight:800; color:#dce6f7; flex-shrink:0;
+    }
+    .home-pill-btn:hover { border-color:var(--accent); background:#172238; }
     .brand-col { display:flex; flex-direction:column; gap:2px; min-width:0; }
     .brand-title-row { display:flex; align-items:center; gap:7px; }
-    .brand-title-row h1 { margin:0; font-size:1.2rem; font-weight:900; letter-spacing:-.02em; }
+    .brand-title-row h1 { margin:0; font-size:1.15rem; font-weight:900; letter-spacing:-.02em; }
     .mode-badge-pill {
       display:inline-flex; align-items:center; gap:5px; width:fit-content;
       background:#102b28; border:1px solid #2b6f5c; color:var(--mint);
-      border-radius:999px; padding:1px 9px; font-size:.74rem; font-weight:800;
+      border-radius:999px; padding:1px 9px; font-size:.72rem; font-weight:800;
     }
     .hud-pill {
       background:#111929; border:1px solid var(--line); border-radius:999px;
-      padding:6px 12px; font-size:.84rem; font-weight:800; color:#e6eefc;
-      display:inline-flex; gap:8px; align-items:center;
+      padding:6px 11px; font-size:.82rem; font-weight:800; color:#e6eefc;
+      display:inline-flex; gap:7px; align-items:center;
     }
     .hud-pill:hover { border-color:#49c5f6; background:#152238; }
 
@@ -370,12 +378,18 @@
 
   <div class="app" id="appRoot" style="display:none;">
     <header class="top-bar">
-      <button class="sq-btn" id="menuBtn" title="Menu">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-      </button>
+      <div class="nav-left">
+        <button class="sq-btn" id="menuBtn" title="Menu">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <button class="home-pill-btn" id="quickStartBtn" title="Start Menu">
+          <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>Start</span>
+        </button>
+      </div>
       <div class="brand-col">
         <div class="brand-title-row">
-          <img id="headerIconImg" alt="" style="width:20px;height:20px;border-radius:50%;" />
+          <img id="headerIconImg" alt="" style="width:19px;height:19px;border-radius:50%;" />
           <h1>VexilloPie</h1>
         </div>
         <div class="mode-badge-pill" id="activeModeBadge">Choice · Medium</div>
@@ -480,6 +494,7 @@
           <span class="meta-tag" id="mBadge">Country</span>
         </div>
         <div style="display:flex;gap:6px;">
+          <button class="home-pill-btn" id="detailStartBtn" title="Start Menu">Start</button>
           <button class="arrow-btn" id="prevDetailBtn" aria-label="Previous Flag">
             <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
           </button>
@@ -524,11 +539,20 @@
           <button class="diff-btn" data-menu-diff="expert">Expert</button>
         </div>
       </div>
+      <div style="display:grid;gap:6px;">
+        <span class="field-label">Mode (New Sequence)</span>
+        <div class="mode-grid" id="menuModeGrid">
+          <button class="mode-tile" data-menu-mode="choice">Multiple Choice</button>
+          <button class="mode-tile" data-menu-mode="typing">Type Answer</button>
+          <button class="mode-tile" data-menu-mode="compare">Compare</button>
+          <button class="mode-tile" data-menu-mode="atlas">Atlas</button>
+        </div>
+      </div>
       <div class="menu-actions">
-        <button class="menu-btn" id="menuModeBtn">Start</button>
-        <button class="menu-btn" id="menuAtlasBtn">Atlas</button>
+        <button class="menu-btn" id="menuModeBtn">Start Menu</button>
         <button class="menu-btn" id="menuCurrentFlagBtn">Inspect Flag</button>
-        <button class="menu-btn" id="menuResetSeqBtn">Reset Sequence</button>
+        <button class="menu-btn" id="menuResetSeqBtn">New Sequence</button>
+        <button class="menu-btn" id="closeMenuBtn2">Resume</button>
       </div>
       <label style="display:flex;justify-content:space-between;align-items:center;">
         <span>Haptic feedback</span>
@@ -566,6 +590,7 @@
       });
     })();
 
+    const RECENT_COOLDOWN = 16;
     const DIFF_CONFIG = {
       easy:   { label:'Easy',   basePts:80,  penalty:0,  hintCost:5,  streakStep:10 },
       medium: { label:'Medium', basePts:100, penalty:15, hintCost:10, streakStep:15 },
@@ -1370,7 +1395,7 @@
     }
 
     function makeTrack(){
-      return { sequence:[], seqIndex:0, points:0, streak:0, bestStreak:0, missed:0, total:0, right:0 };
+      return { sequence:[], seqIndex:0, recentNames:[], points:0, streak:0, bestStreak:0, missed:0, total:0, right:0 };
     }
 
     const st = {
@@ -1428,9 +1453,43 @@
       return matched.length ? matched : currentOnly;
     }
 
+    function markSeen(tr, names){
+      const arr = Array.isArray(names) ? names : [names];
+      arr.forEach(n => {
+        if (!n) return;
+        const idx = tr.recentNames.indexOf(n);
+        if (idx !== -1) tr.recentNames.splice(idx, 1);
+        tr.recentNames.push(n);
+      });
+      const maxKeep = Math.min(RECENT_COOLDOWN, Math.max(4, Math.floor(filteredPool().length * 0.6)));
+      while (tr.recentNames.length > maxKeep) tr.recentNames.shift();
+    }
+
+    function pickNextQuestionItem(tr, extraExclude = new Set()){
+      const pool = filteredPool();
+      const cap = Math.min(RECENT_COOLDOWN, Math.max(1, pool.length - 2));
+      const blocked = new Set([...tr.recentNames.slice(-cap), ...extraExclude]);
+      const fresh = pool.filter(x => !blocked.has(x.name));
+      const candidatePool = fresh.length ? fresh : pool.filter(x => !extraExclude.has(x.name));
+      const chosen = shuf(candidatePool.length ? candidatePool : pool)[0];
+      markSeen(tr, chosen.name);
+      return chosen;
+    }
+
     function resetSequence(announce = true){
       const tr = activeTrack();
-      tr.sequence = shuf(filteredPool());
+      const pool = shuf(filteredPool());
+      tr.recentNames = [];
+      tr.sequence = [];
+      const first = pool[0];
+      if (first){
+        tr.sequence.push(first);
+        markSeen(tr, first.name);
+      }
+      for (let i = 1; i < pool.length; i++){
+        const nextItem = pickNextQuestionItem(tr);
+        tr.sequence.push(nextItem);
+      }
       tr.seqIndex = 0;
       st.solved = false;
       st.lastOk = null;
@@ -1446,7 +1505,7 @@
 
     function currentItem(){
       const tr = activeTrack();
-      if (!tr.sequence.length) tr.sequence = shuf(filteredPool());
+      if (!tr.sequence.length) resetSequence(false);
       return tr.sequence[tr.seqIndex % tr.sequence.length];
     }
 
@@ -1455,24 +1514,37 @@
     }
 
     function buildSmartOptions(item){
+      const tr = activeTrack();
       const pool = filteredPool();
+      const cap = Math.min(RECENT_COOLDOWN, Math.max(1, pool.length - 5));
+      const blocked = new Set([item.name.toLowerCase(), ...tr.recentNames.slice(-cap).map(n => n.toLowerCase())]);
       const seen = new Set([item.name.toLowerCase()]);
       const targetHexes = new Set((item.colors || []).map(c => c[2].toLowerCase()));
       const targetSig = colorSignature(item);
 
-      const scored = pool
-        .filter(x => !seen.has(x.name.toLowerCase()))
-        .map(x => {
-          const hexes = new Set((x.colors || []).map(c => c[2].toLowerCase()));
-          let sharedHex = 0;
-          targetHexes.forEach(h => { if (hexes.has(h)) sharedHex++; });
-          const pctDiff = Math.abs((item.colors?.[0]?.[1] || 50) - (x.colors?.[0]?.[1] || 50));
-          const sameGroup = x.entityType === item.entityType ? 1 : 0;
-          const sameSig = colorSignature(x) === targetSig ? 20 : 0;
-          const closeness = sameSig + sharedHex * 10 + sameGroup * 3 - pctDiff * 0.1 + Math.random() * 2;
-          return { item: x, closeness };
-        })
-        .sort((a, b) => b.closeness - a.closeness);
+      function scoreCandidates(filterBlocked){
+        return pool
+          .filter(x => {
+            const k = x.name.toLowerCase();
+            if (seen.has(k)) return false;
+            if (filterBlocked && blocked.has(k)) return false;
+            return true;
+          })
+          .map(x => {
+            const hexes = new Set((x.colors || []).map(c => c[2].toLowerCase()));
+            let sharedHex = 0;
+            targetHexes.forEach(h => { if (hexes.has(h)) sharedHex++; });
+            const pctDiff = Math.abs((item.colors?.[0]?.[1] || 50) - (x.colors?.[0]?.[1] || 50));
+            const sameGroup = x.entityType === item.entityType ? 1 : 0;
+            const sameSig = colorSignature(x) === targetSig ? 20 : 0;
+            const closeness = sameSig + sharedHex * 10 + sameGroup * 3 - pctDiff * 0.1 + Math.random() * 2;
+            return { item: x, closeness };
+          })
+          .sort((a, b) => b.closeness - a.closeness);
+      }
+
+      let scored = scoreCandidates(true);
+      if (scored.length < 3) scored = scoreCandidates(false);
 
       const closeTarget = st.difficulty === 'easy' ? 0 : st.difficulty === 'medium' ? 1 : st.difficulty === 'hard' ? 2 : 3;
       const picked = [];
@@ -1487,6 +1559,7 @@
         const k = cand.item.name.toLowerCase();
         if (!seen.has(k)){ seen.add(k); picked.push(cand.item); }
       }
+      markSeen(tr, picked.map(p => p.name));
       return shuf([item, ...picked.slice(0, 3)]);
     }
 
@@ -1515,6 +1588,11 @@
       document.querySelectorAll('[data-menu-diff]').forEach(b => b.classList.toggle('active', b.dataset.menuDiff === st.difficulty));
     }
 
+    function syncModeButtons(){
+      document.querySelectorAll('[data-hub-mode]').forEach(b => b.classList.toggle('active', b.dataset.hubMode === st.mode));
+      document.querySelectorAll('[data-menu-mode]').forEach(b => b.classList.toggle('active', b.dataset.menuMode === st.mode));
+    }
+
     function updateHud(){
       const tr = activeTrack();
       const roundNo = tr.seqIndex + 1;
@@ -1531,6 +1609,7 @@
       $('activeModeBadge').textContent = `${modeNames[st.mode] || 'Choice'} · ${diff.label}`;
       $('hintsBar').style.display = st.mode === 'compare' || st.mode === 'atlas' ? 'none' : 'flex';
       syncDifficultyButtons();
+      syncModeButtons();
     }
 
     function openScorecard(){
@@ -1631,16 +1710,16 @@
       const tr = activeTrack();
       tr.seqIndex++;
       if (tr.seqIndex >= tr.sequence.length){
-        tr.sequence = shuf(filteredPool());
-        tr.seqIndex = 0;
-        showToast('New sequence');
+        resetSequence(true);
+      } else {
+        markSeen(tr, tr.sequence[tr.seqIndex]?.name);
+        st.solved = false;
+        st.lastOk = null;
+        st.revealedAll = false;
+        st.hinted = new Set();
+        document.querySelectorAll('[data-hint]').forEach(b => b.classList.remove('used'));
+        setupComparePair();
       }
-      st.solved = false;
-      st.lastOk = null;
-      st.revealedAll = false;
-      st.hinted = new Set();
-      document.querySelectorAll('[data-hint]').forEach(b => b.classList.remove('used'));
-      setupComparePair();
       renderPlay();
     }
 
@@ -1671,10 +1750,17 @@
     }
 
     function setupComparePair(){
-      const p = shuf(filteredPool());
-      const a = p[0];
-      const b = p.find(x => x.name !== a.name) || a;
+      const tr = st.tracks.compare;
+      const pool = filteredPool();
+      const cap = Math.min(RECENT_COOLDOWN, Math.max(2, pool.length - 4));
+      const blocked = new Set(tr.recentNames.slice(-cap));
+      let candidates = pool.filter(x => !blocked.has(x.name));
+      if (candidates.length < 2) candidates = pool;
+      const shuffled = shuf(candidates);
+      const a = shuffled[0];
+      const b = shuffled.find(x => x.name !== a.name && pieCss(x) !== pieCss(a)) || shuffled.find(x => x.name !== a.name) || a;
       const target = Math.random() < 0.5 ? a : b;
+      markSeen(tr, [a.name, b.name]);
       st.cmpPair = { a, b, target };
       st.cmpDone = false;
       st.cmpPicked = null;
@@ -1785,20 +1871,28 @@
 
     function openStartHub(announce = false){
       $('menuModal').classList.remove('open');
+      $('detailModal').classList.remove('open');
+      $('scoreModal').classList.remove('open');
       $('startScreen').classList.add('open');
       $('appRoot').style.display = 'none';
       updateHud();
       if (announce) showToast('Start');
     }
 
+    function switchModeFresh(chosenMode, announce = true){
+      st.mode = chosenMode;
+      if (st.mode !== 'atlas'){
+        resetSequence(announce);
+      }
+      renderPlay();
+    }
+
     function launchGame(chosenMode){
       if (chosenMode) st.mode = chosenMode;
       st.subset = $('hubCategorySelect').value;
-      document.querySelectorAll('[data-hub-mode]').forEach(b => b.classList.toggle('active', b.dataset.hubMode === st.mode));
       $('startScreen').classList.remove('open');
       $('appRoot').style.display = 'grid';
-      resetSequence(true);
-      renderPlay();
+      switchModeFresh(st.mode, true);
     }
 
     document.querySelectorAll('[data-hub-diff]').forEach(btn => {
@@ -1808,27 +1902,32 @@
       btn.onclick = () => { st.difficulty = btn.dataset.menuDiff; updateHud(); renderPlay(); };
     });
     document.querySelectorAll('[data-hub-mode]').forEach(btn => {
+      btn.onclick = () => { st.mode = btn.dataset.hubMode; syncModeButtons(); updateHud(); };
+    });
+    document.querySelectorAll('[data-menu-mode]').forEach(btn => {
       btn.onclick = () => {
-        st.mode = btn.dataset.hubMode;
-        document.querySelectorAll('[data-hub-mode]').forEach(b => b.classList.toggle('active', b === btn));
-        updateHud();
+        $('menuModal').classList.remove('open');
+        switchModeFresh(btn.dataset.menuMode, true);
       };
     });
     $('playNowBtn').onclick = () => launchGame();
+    $('quickStartBtn').onclick = () => openStartHub(false);
+    $('detailStartBtn').onclick = () => openStartHub(false);
 
     $('scoreCardBtn').onclick = openScorecard;
     $('closeScoreBtn').onclick = () => $('scoreModal').classList.remove('open');
     $('scoreModal').onclick = e => { if (e.target.id === 'scoreModal') $('scoreModal').classList.remove('open'); };
     $('resetModeScoreBtn').onclick = () => {
-      st.tracks[st.mode] = { ...makeTrack(), sequence: activeTrack().sequence, seqIndex: activeTrack().seqIndex };
+      const cur = activeTrack();
+      st.tracks[st.mode] = { ...makeTrack(), sequence: cur.sequence, seqIndex: cur.seqIndex, recentNames: cur.recentNames };
       updateHud(); openScorecard();
     };
 
-    $('menuBtn').onclick = () => { syncDifficultyButtons(); $('menuModal').classList.add('open'); };
+    $('menuBtn').onclick = () => { updateHud(); $('menuModal').classList.add('open'); };
     $('closeMenuBtn').onclick = () => $('menuModal').classList.remove('open');
+    $('closeMenuBtn2').onclick = () => $('menuModal').classList.remove('open');
     $('menuModal').onclick = e => { if (e.target.id === 'menuModal') $('menuModal').classList.remove('open'); };
     $('menuModeBtn').onclick = () => openStartHub(false);
-    $('menuAtlasBtn').onclick = () => { $('menuModal').classList.remove('open'); st.mode = 'atlas'; renderPlay(); };
     $('menuCurrentFlagBtn').onclick = () => { $('menuModal').classList.remove('open'); openDetail(currentItem()); };
     $('menuResetSeqBtn').onclick = () => { $('menuModal').classList.remove('open'); resetSequence(true); renderPlay(); };
     $('microToggle').onchange = () => renderPlay();
