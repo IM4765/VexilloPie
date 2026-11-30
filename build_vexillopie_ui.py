@@ -5,8 +5,6 @@ root = Path(".")
 out_html = root / "templates" / "my-app" / "index.html"
 pack_path = root / "packs" / "flags-pack.json"
 
-# (Name, Category, Region, Capital, Currency, OfficialLanguages, Ratio, Lat, Lon, ColorList, Symbol)
-# ColorList items: (ColorName, Hex, Pct)
 RAW_FLAGS = [
     ("Afghanistan", "Country", "Asia", "Kabul", "Afghani (AFN)", "Pashto, Dari", "2:3", 33.94, 67.71, [("Obsidian Black", "#000000", 34), ("Scarlet Red", "#BF0000", 33), ("Emerald Green", "#007A36", 33)], "Vertical black, red, and green bands with national emblem."),
     ("Albania", "Country", "Europe", "Tirana", "Albanian lek (ALL)", "Albanian", "5:7", 41.15, 20.17, [("Crimson Red", "#E41E20", 78), ("Obsidian Black", "#000000", 22)], "Crimson field with centered double-headed black eagle."),
@@ -208,13 +206,13 @@ RAW_FLAGS = [
     ("California", "Subnational", "North America", "Sacramento", "US dollar (USD)", "English", "2:3", 36.78, -119.42, [("Pure White", "#FFFFFF", 72), ("Crimson Red", "#B71234", 18), ("Grizzly Brown", "#6E472B", 10)], "White field with grizzly bear, red star, and bottom stripe."),
     ("Texas", "Subnational", "North America", "Austin", "US dollar (USD)", "English", "2:3", 31.97, -99.90, [("Lone Star Blue", "#002868", 38), ("Lone Star Red", "#BF0A30", 32), ("Pure White", "#FFFFFF", 30)], "Blue hoist bar with white star beside white and red stripes."),
     ("Catalonia", "Subnational", "Europe", "Barcelona", "Euro (EUR)", "Catalan, Spanish, Occitan", "2:3", 41.59, 1.52, [("Canary Yellow", "#FCDD09", 56), ("Scarlet Red", "#DA121A", 44)], "Senyera gold field with four horizontal red stripes."),
-    ("Quebec (Patriote)", "Subnational", "North America", "Quebec City", "Canadian dollar (CAD)", "French", "2:3", 52.94, -73.55, [("Emerald Green", "#009A49", 34), ("Pure White", "#FFFFFF", 33), ("Crimson Red", "#E4002B", 33)], "1837–1838 green, white, and red horizontal banner."),
+    ("Quebec (Patriote)", "Subnational", "North America", "Quebec City", "Canadian dollar (CAD)", "French", "2:3", 52.94, -73.55, [("Emerald Green", "#009A49", 34), ("Pure White", "#FFFFFF", 33), ("Crimson Red", "#E4002B", 33)], "1837-1838 green, white, and red horizontal banner."),
     ("Greenland", "Territory", "North America", "Nuuk", "Danish krone (DKK)", "Kalaallisut", "2:3", 71.71, -42.60, [("Pure White", "#FFFFFF", 50), ("Greenland Red", "#D00C33", 50)], "White and red horizontal bands with offset two-tone circle."),
     ("Faroe Islands", "Territory", "Europe", "Tórshavn", "Faroese króna; Danish krone (DKK)", "Faroese, Danish", "8:11", 61.89, -6.91, [("Pure White", "#FFFFFF", 68), ("Faroese Blue", "#0065BD", 18), ("Faroese Red", "#ED2939", 14)], "White field with blue cross and red inner cross."),
     ("Puerto Rico", "Territory", "North America", "San Juan", "US dollar (USD)", "Spanish, English", "2:3", 18.22, -66.59, [("Vermilion Red", "#ED0000", 46), ("Pure White", "#FFFFFF", 34), ("Royal Blue", "#0050A0", 20)], "Red and white stripes with blue hoist triangle and star."),
     ("Kingdom of Prussia (1892)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, [("Obsidian Black", "#000000", 54), ("Pure White", "#FFFFFF", 46)], "Black-white-black horizontal stripes with Prussian eagle."),
-    ("Gran Colombia", "Historical", "South America", "Bogotá", "Peso / Real (historical)", "Spanish", "2:3", 4.71, -74.07, [("Saffron Yellow", "#FCD116", 50), ("Sapphire Blue", "#003893", 25), ("Scarlet Red", "#CE1126", 25)], "1819–1831 yellow, blue, and red horizontal tricolour."),
-    ("German Empire (1871–1918)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, [("Obsidian Black", "#000000", 34), ("Pure White", "#FFFFFF", 33), ("Imperial Red", "#D00C33", 33)], "Black, white, and red horizontal tricolour."),
+    ("Gran Colombia", "Historical", "South America", "Bogotá", "Peso / Real (historical)", "Spanish", "2:3", 4.71, -74.07, [("Saffron Yellow", "#FCD116", 50), ("Sapphire Blue", "#003893", 25), ("Scarlet Red", "#CE1126", 25)], "1819-1831 yellow, blue, and red horizontal tricolour."),
+    ("German Empire (1871-1918)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, [("Obsidian Black", "#000000", 34), ("Pure White", "#FFFFFF", 33), ("Imperial Red", "#D00C33", 33)], "Black, white, and red horizontal tricolour."),
     ("Red Ensign", "Maritime", "Europe", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "1:2", 51.50, -0.12, [("Ensign Red", "#C8102E", 76), ("Pure White", "#FFFFFF", 12), ("Royal Navy", "#012169", 12)], "Red maritime ensign with canton flag."),
     ("White Ensign", "Maritime", "Europe", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "1:2", 50.80, -1.11, [("Pure White", "#FFFFFF", 68), ("St. George Red", "#C8102E", 20), ("Royal Navy", "#012169", 12)], "St. George cross with Union Jack in canton."),
     ("European Union", "Organization", "Europe", "Brussels (seat)", "Euro (EUR) across eurozone members", "24 official EU languages", "2:3", 50.85, 4.35, [("EU Cobalt", "#003399", 86), ("EU Gold", "#FFCC00", 14)], "Circle of twelve gold five-pointed stars on blue field."),
@@ -343,7 +341,6 @@ if pack_path.exists():
     except Exception as e:
         print("Pack load warning:", e)
 
-entries.sort(key=lambda x: x["name"].lower())
 dataset_json = json.dumps(entries, ensure_ascii=False)
 
 html = """<!DOCTYPE html>
@@ -398,22 +395,32 @@ html = """<!DOCTYPE html>
     .toast.info { border-color: rgba(56, 189, 248, 0.5); }
     .toast-close { border: none; background: transparent; color: var(--muted); font-size: 13px; cursor: pointer; padding: 0 2px; }
 
+    /* Stage column with answers anchored flush at bottom */
     .stage {
       background: var(--panel); border: 1px solid var(--border); border-radius: 15px;
-      padding: 6px 8px; display: grid; grid-template-rows: auto auto auto 1fr auto;
+      padding: 6px 8px; display: flex; flex-direction: column; justify-content: space-between;
       gap: 4px; min-height: 0; overflow: hidden;
     }
-    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
-    .chip-group { display: flex; align-items: center; gap: 4px; overflow: hidden; }
+    .meta-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-shrink: 0; }
+    .chip-group { display: flex; align-items: center; gap: 5px; overflow: hidden; }
     .chip {
       height: 22px; padding: 0 7px; border-radius: 7px; border: 1px solid var(--border);
       background: var(--panel-2); color: var(--muted); font-size: 10px; font-weight: 700;
       display: inline-flex; align-items: center; line-height: 1.1; white-space: nowrap;
     }
-    .visual-timer { height: 5px; width: 100%; border-radius: 999px; background: rgba(148, 163, 184, 0.16); overflow: hidden; }
+    .flag-flash-beacon {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
+      display: inline-block; flex-shrink: 0;
+      transition: background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+    }
+    .visual-timer {
+      height: 5px; width: 100%; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.16); overflow: hidden; flex-shrink: 0;
+    }
     .visual-timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width 0.12s linear; }
 
-    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; flex-shrink: 0; }
     .hint-btn {
       height: 28px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--panel-2); color: var(--text); font-size: 11px; font-weight: 700;
@@ -421,52 +428,62 @@ html = """<!DOCTYPE html>
     }
 
     .pie-zone {
+      flex: 1 1 auto;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 4px; min-height: 0; overflow: hidden;
     }
     .pie-svg {
-      width: min(64vw, 272px); height: min(64vw, 272px); flex-shrink: 0;
+      width: min(62vw, 254px); height: min(62vw, 254px); flex-shrink: 1;
       filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
     }
-    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-height: 48px; overflow-y: auto; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-height: 46px; overflow-y: auto; flex-shrink: 0; }
     .leg-pill {
-      height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border);
+      height: 21px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--border);
       background: var(--panel-2); font-size: 10px; font-weight: 600;
       display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
     .swatch { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); flex-shrink: 0; }
 
+    .answers-dock { margin-top: auto; flex-shrink: 0; }
     .choice-btn {
-      min-height: 66px; max-height: 75px; padding: 6px 8px; border-radius: 12px;
+      min-height: 62px; max-height: 70px; padding: 6px 8px; border-radius: 12px;
       border: 1px solid var(--border); background: var(--panel-2); color: var(--text);
       font-size: 12px; font-weight: 700; line-height: 1.2;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; cursor: pointer; overflow: visible;
+      text-align: center; cursor: pointer; overflow: hidden;
     }
     .choice-sub {
       font-size: 10px; font-weight: 500; color: var(--muted); line-height: 1.25;
-      margin-top: 3px; white-space: nowrap; overflow: visible; max-width: 100%;
+      margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
     }
     .choice-btn.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.22); }
     .choice-btn.wrong { border-color: var(--bad); background: rgba(239, 68, 68, 0.22); }
 
     .answer-card {
-      margin-top: 5px; padding: 6px 8px; border-radius: 9px;
+      margin-top: 4px; padding: 5px 8px; border-radius: 9px;
       border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.1);
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
       font-size: 11px; cursor: pointer;
     }
-    .type-row { display: flex; gap: 6px; min-height: 66px; align-items: center; }
+    .type-row { display: flex; gap: 6px; min-height: 62px; align-items: center; }
     .field-input {
-      flex: 1; height: 36px; border-radius: 10px; border: 1px solid var(--border);
+      flex: 1; height: 34px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--panel-2); color: var(--text); padding: 0 10px; font-size: 12px; outline: none;
     }
+    /* Slim search bar in Atlas */
+    .compact-search {
+      flex: 0 0 30px;
+      height: 30px; min-height: 30px; max-height: 30px;
+      border-radius: 8px; border: 1px solid var(--border);
+      background: var(--panel-2); color: var(--text);
+      padding: 0 8px; font-size: 11px; outline: none; width: 100%;
+    }
     .action-btn {
-      height: 36px; padding: 0 12px; border-radius: 10px; border: none;
+      height: 36px; padding: 0 14px; border-radius: 10px; border: none;
       background: var(--accent); color: #04101d; font-weight: 800; font-size: 12px; cursor: pointer;
     }
     .mini-btn {
-      height: 28px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border);
+      height: 26px; padding: 0 8px; border-radius: 8px; border: 1px solid var(--border);
       background: var(--panel); color: var(--text); font-size: 11px; font-weight: 700; cursor: pointer;
     }
 
@@ -477,7 +494,7 @@ html = """<!DOCTYPE html>
     }
     .round-tag { font-size: 12px; font-weight: 700; color: var(--muted); text-align: center; }
 
-    .backdrop { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.75); display: none; z-index: 40; }
+    .backdrop { position: fixed; inset: 0; background: rgba(2, 6, 14, 0.82); display: none; z-index: 40; }
     .backdrop.open { display: block; }
     .drawer {
       position: fixed; top: 0; left: 0; bottom: 0; width: min(90vw, 344px);
@@ -487,17 +504,17 @@ html = """<!DOCTYPE html>
       transform: translateX(-100%); transition: transform 0.2s ease; overflow-y: auto;
     }
     .drawer.open { transform: translateX(0); }
-    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 5px; border-bottom: 1px solid var(--border); }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; padding-bottom: 5px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
 
-    .dd-box { border: 1px solid var(--border); border-radius: 11px; background: var(--panel-2); overflow: hidden; }
+    .dd-box { border: 1px solid var(--border); border-radius: 11px; background: var(--panel-2); overflow: hidden; flex-shrink: 0; }
     .dd-trigger {
       width: 100%; padding: 8px 10px; border: none; background: transparent; color: var(--text);
       font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: space-between; cursor: pointer;
     }
-    .dd-list { display: none; max-height: 170px; overflow-y: auto; border-top: 1px solid var(--border); background: rgba(7, 13, 25, 0.55); }
+    .dd-list { display: none; max-height: 160px; overflow-y: auto; border-top: 1px solid var(--border); background: rgba(7, 13, 25, 0.55); }
     .dd-list.open { display: block; }
-    .cat-toolbar { display: flex; gap: 5px; padding: 6px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); background: rgba(14, 23, 41, 0.7); }
-    .cat-search { flex: 1; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 0 8px; font-size: 11px; outline: none; }
+    .cat-toolbar { display: flex; gap: 5px; padding: 5px; border-bottom: 1px solid rgba(148, 163, 184, 0.14); background: rgba(14, 23, 41, 0.7); }
+    .cat-search { flex: 1; height: 26px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel-2); color: var(--text); padding: 0 7px; font-size: 11px; outline: none; }
     .dd-item {
       width: 100%; padding: 7px 10px; border: none; border-bottom: 1px solid rgba(148, 163, 184, 0.08);
       background: transparent; color: var(--text); font-size: 12px; text-align: left;
@@ -519,13 +536,67 @@ html = """<!DOCTYPE html>
     .modal {
       position: fixed; inset: calc(var(--safe-top) + 8px) 10px calc(var(--safe-bot) + 8px);
       max-width: 520px; margin: 0 auto; background: var(--panel); border: 1px solid var(--border);
-      border-radius: 15px; padding: 10px; display: none; flex-direction: column; gap: 7px; z-index: 60; overflow: hidden;
+      border-radius: 15px; padding: 10px; display: none; flex-direction: column; gap: 6px; z-index: 60; overflow: hidden;
     }
     .modal.open { display: flex; }
 
+    /* Splash overlay: 3D globe + flag pie discs zooming into focus from the back */
+    .splash-overlay {
+      position: fixed; inset: 0; z-index: 80;
+      background: radial-gradient(circle at 50% 42%, #132c52 0%, #070d19 72%, #03060d 100%);
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      gap: 14px; padding: 20px; overflow: hidden;
+    }
+    .splash-overlay.open { display: flex; }
+    .splash-stage {
+      position: relative; width: min(76vw, 290px); height: min(76vw, 290px);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .splash-flag-ring {
+      position: absolute; inset: 0; pointer-events: none;
+    }
+    .splash-flag-disc {
+      position: absolute; width: 68px; height: 68px; border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      animation: flagFocusIn 2.2s cubic-bezier(0.18, 0.88, 0.25, 1) forwards;
+      opacity: 0;
+    }
+    @keyframes flagFocusIn {
+      0% {
+        opacity: 0;
+        filter: blur(8px);
+        transform: translate(var(--dx), var(--dy)) scale(0.22);
+      }
+      55% {
+        opacity: 0.92;
+        filter: blur(1px);
+      }
+      100% {
+        opacity: 0.96;
+        filter: blur(0px);
+        transform: translate(var(--tx), var(--ty)) scale(1);
+      }
+    }
+
+    /* Dedicated Start Screen after Splash */
+    .start-screen {
+      position: fixed; inset: 0; z-index: 70;
+      background: var(--bg);
+      display: none; flex-direction: column; justify-content: space-between;
+      max-width: 540px; margin: 0 auto;
+      padding: calc(var(--safe-top) + 12px) 14px calc(var(--safe-bot) + 14px);
+      gap: 10px;
+    }
+    .start-screen.open { display: flex; }
+    .start-hero {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 14px; display: flex; flex-direction: column; gap: 10px;
+    }
+
     .globe-square {
-      width: min(56vw, 220px);
-      height: min(56vw, 220px);
+      width: min(52vw, 196px);
+      height: min(52vw, 196px);
       margin: 0 auto;
       border-radius: 14px;
       border: 1px solid rgba(56, 189, 248, 0.35);
@@ -535,11 +606,11 @@ html = """<!DOCTYPE html>
       flex-shrink: 0;
       touch-action: none;
     }
-    #globeCanvas { width: 100%; height: 100%; display: block; }
+    .globe-canvas { width: 100%; height: 100%; display: block; }
     .globe-caption {
       position: absolute; left: 6px; right: 6px; bottom: 5px;
       display: flex; justify-content: space-between; gap: 6px;
-      font-size: 10px; font-weight: 700; color: #f8fafc;
+      font-size: 9.5px; font-weight: 700; color: #f8fafc;
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.95); pointer-events: none;
     }
 
@@ -554,6 +625,82 @@ html = """<!DOCTYPE html>
   </style>
 </head>
 <body>
+  <!-- Splash Screen: 3D Globe + Flag Pie Discs Zooming Into Focus From Back -->
+  <div id="splashScreen" class="splash-overlay" aria-label="Splash Screen">
+    <div class="splash-stage">
+      <div id="splashFlagRing" class="splash-flag-ring"></div>
+      <div class="globe-square" style="width:min(48vw,176px);height:min(48vw,176px);z-index:2;">
+        <canvas id="splashGlobeCanvas" class="globe-canvas"></canvas>
+        <div class="globe-caption">
+          <span id="splashGlobeName">VexilloPie</span>
+          <span id="splashGlobeCoords">0.0°N, 0.0°E</span>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;z-index:2;">
+      <div style="font-size:20px;font-weight:800;letter-spacing:0.4px;">VexilloPie</div>
+      <div style="font-size:11px;color:var(--muted);margin-top:2px;">Shuffled deck • Unlimited time default</div>
+    </div>
+    <button id="skipSplashBtn" class="mini-btn" style="z-index:2;">Skip ›</button>
+  </div>
+
+  <!-- Start Screen (shown after Splash before Round 1) -->
+  <section id="startScreen" class="start-screen" aria-label="Start Screen">
+    <div class="start-hero">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div>
+          <div style="font-size:18px;font-weight:800;">VexilloPie</div>
+          <div style="font-size:11px;color:var(--muted);">Ready with a freshly randomized deck</div>
+        </div>
+        <button id="replaySplashFromStartBtn" class="mini-btn">📺 Splash</button>
+      </div>
+
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:5px;">Mode</div>
+        <div class="grid-2x2" id="startModeRow">
+          <button class="hint-btn" data-start-mode="choice">⊞ Choice</button>
+          <button class="hint-btn" data-start-mode="type">⌨ Type</button>
+          <button class="hint-btn" data-start-mode="compare">⚖ Compare</button>
+          <button class="hint-btn" data-start-mode="blind">◐ Blind</button>
+        </div>
+      </div>
+
+      <div class="builder-grid">
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">Category</div>
+          <select id="startCatSelect" class="field-input" style="width:100%;"></select>
+        </div>
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--muted);margin-bottom:4px;">Subset</div>
+          <select id="startSubSelect" class="field-input" style="width:100%;">
+            <option value="ALL">✦ All Subsets</option>
+            <option value="Europe">🇪🇺 Europe</option>
+            <option value="Asia">🌏 Asia</option>
+            <option value="Americas">🌎 Americas</option>
+            <option value="Africa">🌍 Africa</option>
+            <option value="Oceania">🌊 Oceania</option>
+            <option value="Tricolour">▥ Tricolour</option>
+            <option value="Bicolour">▤ Bicolour</option>
+            <option value="Cross">✚ Cross</option>
+            <option value="Nordic">✝ Nordic</option>
+            <option value="Celestial">☀ Celestial</option>
+            <option value="Stripes">≡ Stripes</option>
+            <option value="Canton">⚑ Canton</option>
+            <option value="Island">🏝 Island</option>
+          </select>
+        </div>
+      </div>
+
+      <button class="toggle-row" id="startTogTimed" style="border:1px solid var(--border);border-radius:10px;background:var(--panel-2);">
+        <span>⏳ Time Mode: <strong id="startTimeLabel">Unlimited (Default)</strong></span>
+        <span id="swStartTimed" class="switch"></span>
+      </button>
+    </div>
+
+    <button id="startGameBtn" class="action-btn" style="height:44px;font-size:14px;">Start Round #1 ▶</button>
+  </section>
+
+  <!-- Main Gameplay Screen -->
   <div class="app">
     <header class="topbar">
       <div class="brand-group">
@@ -577,6 +724,7 @@ html = """<!DOCTYPE html>
     <main class="stage">
       <div class="meta-row">
         <div class="chip-group">
+          <span id="flagColorFlash" class="flag-flash-beacon" title="Target flag color indicator"></span>
           <span class="chip" id="modeChip">⊞</span>
           <span class="chip" id="catChip">🏳</span>
           <span class="chip" id="subChip">✦</span>
@@ -600,7 +748,7 @@ html = """<!DOCTYPE html>
         <div id="legend" class="legend"></div>
       </div>
 
-      <div>
+      <div class="answers-dock">
         <div id="answersZone"></div>
         <div id="postCard" class="answer-card" style="display:none;">
           <span id="postCardSummary"></span>
@@ -673,11 +821,11 @@ html = """<!DOCTYPE html>
 
     <div class="dd-box">
       <button class="dd-trigger" data-dd="ddToggles">
-        <span>⚙ Toggles</span><span>▾</span>
+        <span>⚙ Time & Options</span><span>▾</span>
       </button>
       <div id="ddToggles" class="dd-list open">
         <button class="toggle-row" id="togVisualTimer">
-          <span>⏳ Visual Clock (Unlimited default)</span>
+          <span>⏳ Timed Clock (Unlimited default)</span>
           <span id="swVisualTimer" class="switch"></span>
         </button>
         <button class="toggle-row" id="togRevealPct">
@@ -694,6 +842,10 @@ html = """<!DOCTYPE html>
     <div class="grid-2x2">
       <button id="openScorecardBtn" class="hint-btn">📊 Scorecard</button>
       <button id="openBuilderBtn" class="hint-btn">🛠 Builder</button>
+      <button id="openSplashMenuBtn" class="hint-btn">📺 Splash</button>
+      <button id="openStartMenuBtn" class="hint-btn">🏠 Start Screen</button>
+    </div>
+    <div class="grid-2x2">
       <button id="openGuidesBtn" class="hint-btn">📖 Guides</button>
       <button id="openFaqBtn" class="hint-btn">❓ FAQ</button>
     </div>
@@ -707,14 +859,14 @@ html = """<!DOCTYPE html>
     </div>
 
     <div class="globe-square" id="globeBox" title="Drag to spin • Tap to pause/resume">
-      <canvas id="globeCanvas"></canvas>
+      <canvas id="atlasGlobeCanvas" class="globe-canvas"></canvas>
       <div class="globe-caption">
         <span id="globeCountryName">Globe</span>
         <span id="globeLatLon">0.0°N, 0.0°E</span>
       </div>
     </div>
 
-    <input id="atlasSearch" class="field-input" type="search" placeholder="🔍 name, capital, currency, language, or color" />
+    <input id="atlasSearch" class="compact-search" type="search" placeholder="🔍 name, capital, currency, language, or color" />
     <div id="atlasList" class="scroll-body"></div>
   </section>
 
@@ -781,6 +933,15 @@ html = """<!DOCTYPE html>
       [[72,45],[68,85],[73,135],[60,162],[52,156],[35,139],[35,127],[22,114],[13,101],[1,104],[8,78],[24,67],[27,56],[39,44],[42,28],[55,60],[68,62]],
       [[-12,131],[-18,122],[-26,113],[-35,115],[-38,146],[-28,153],[-15,145]]
     ];
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
 
     function sanitizeHex(hex) {
       const s = String(hex || "").trim();
@@ -870,7 +1031,8 @@ html = """<!DOCTYPE html>
       };
     }
 
-    let DATASET = INITIAL_ENTRIES.map(normalizeEntry).sort((a, b) => a.name.localeCompare(b.name));
+    // Freshly randomized order on every app launch/start
+    let DATASET = shuffleArray(INITIAL_ENTRIES.map(normalizeEntry));
 
     let stats = { totalScore: 0, rounds: 0, correct: 0, wrong: 0, currentStreak: 0, bestStreak: 0 };
     try {
@@ -882,12 +1044,13 @@ html = """<!DOCTYPE html>
     const state = {
       mode: "choice", category: "ALL", subset: "ALL",
       catSort: "alpha",
-      visualTimer: false,
+      visualTimer: false, // Unlimited time by default
       revealPct: false, strictPool: true,
       score: stats.totalScore || 0, streak: 0,
       recentTargetIds: [],
       history: [], histIndex: -1,
       toastTimer: null, autoAdvanceTimer: null, visualTimerId: null, visualProgress: 100,
+      splashTimer: null, splashNextIsStartScreen: true,
       globeLat: 45.94, globeLon: 24.97, globeLabel: "Romania",
       globeColors: ["#002B7F", "#FCD116", "#CE1126"],
       rotYaw: -24.97 * Math.PI / 180, rotPitch: 24 * Math.PI / 180, targetYaw: null,
@@ -914,6 +1077,109 @@ html = """<!DOCTYPE html>
     function hideToast() {
       clearTimeout(state.toastTimer);
       $("toast").classList.remove("show");
+    }
+
+    function buildSplashFlagDiscs() {
+      const ring = $("splashFlagRing");
+      ring.innerHTML = "";
+      const sample = shuffleArray(DATASET).slice(0, 6);
+      const angles = [-90, -30, 30, 90, 150, 210];
+      sample.forEach((flag, i) => {
+        const rad = (angles[i] * Math.PI) / 180;
+        const tx = Math.round(Math.cos(rad) * 102);
+        const ty = Math.round(Math.sin(rad) * 102);
+        const dx = Math.round(tx * 2.2);
+        const dy = Math.round(ty * 2.2);
+
+        const disc = document.createElement("div");
+        disc.className = "splash-flag-disc";
+        disc.style.left = "50%";
+        disc.style.top = "50%";
+        disc.style.marginLeft = "-34px";
+        disc.style.marginTop = "-34px";
+        disc.style.setProperty("--tx", `${tx}px`);
+        disc.style.setProperty("--ty", `${ty}px`);
+        disc.style.setProperty("--dx", `${dx}px`);
+        disc.style.setProperty("--dy", `${dy}px`);
+        disc.style.animationDelay = `${i * 0.14}s`;
+
+        // Conic gradient representing flag color slices
+        let acc = 0;
+        const stops = flag.colors.map((c) => {
+          const start = acc;
+          acc += c.pct;
+          return `${sanitizeHex(c.hex)} ${start}% ${acc}%`;
+        });
+        disc.style.background = `conic-gradient(${stops.join(", ")})`;
+        ring.appendChild(disc);
+      });
+
+      const heroFlag = sample[0] || DATASET[0];
+      if (heroFlag) {
+        state.globeLat = heroFlag.lat;
+        state.globeLon = heroFlag.lon;
+        state.globeLabel = heroFlag.name;
+        state.globeColors = heroFlag.colors.map((c) => sanitizeHex(c.hex));
+        $("splashGlobeName").textContent = heroFlag.name;
+        $("splashGlobeCoords").textContent = `${Math.abs(heroFlag.lat).toFixed(1)}°${heroFlag.lat >= 0 ? "N" : "S"}, ${Math.abs(heroFlag.lon).toFixed(1)}°${heroFlag.lon >= 0 ? "E" : "W"}`;
+      }
+    }
+
+    function openSplash(goToStartAfter = true) {
+      clearTimeout(state.splashTimer);
+      state.splashNextIsStartScreen = goToStartAfter;
+      buildSplashFlagDiscs();
+      $("splashScreen").classList.add("open");
+      state.splashTimer = setTimeout(() => {
+        finishSplash();
+      }, 4200);
+    }
+
+    function finishSplash() {
+      clearTimeout(state.splashTimer);
+      $("splashScreen").classList.remove("open");
+      if (state.splashNextIsStartScreen) {
+        openStartScreen();
+      }
+    }
+
+    function syncStartScreenControls() {
+      document.querySelectorAll("[data-start-mode]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.startMode === state.mode);
+        btn.style.borderColor = btn.dataset.startMode === state.mode ? "var(--accent)" : "var(--border)";
+      });
+
+      const catSel = $("startCatSelect");
+      catSel.innerHTML = "";
+      const allCats = new Set([...Object.keys(CATEGORY_META), ...DATASET.map((d) => d.category)]);
+      Array.from(allCats).forEach((k) => {
+        const m = CATEGORY_META[k] || { icon: "🏳", label: k };
+        const opt = document.createElement("option");
+        opt.value = k;
+        opt.textContent = `${m.icon} ${m.label}`;
+        if (k === state.category) opt.selected = true;
+        catSel.appendChild(opt);
+      });
+
+      $("startSubSelect").value = state.subset;
+      $("swStartTimed").className = `switch ${state.visualTimer ? "on" : ""}`;
+      $("startTimeLabel").textContent = state.visualTimer ? "Timed Clock" : "Unlimited (Default)";
+    }
+
+    function openStartScreen() {
+      clearAutoAdvance();
+      closeAll();
+      syncStartScreenControls();
+      $("startScreen").classList.add("open");
+    }
+
+    function startFromStartScreen() {
+      state.category = $("startCatSelect").value || "ALL";
+      state.subset = $("startSubSelect").value || "ALL";
+      state.recentTargetIds = [];
+      state.history = [];
+      $("startScreen").classList.remove("open");
+      nextRound();
     }
 
     function renderCategoryOptions() {
@@ -966,7 +1232,6 @@ html = """<!DOCTYPE html>
       return DATASET;
     }
 
-    // Fair non-repeat window: up to 25 rounds on large pools, scaled fairly on smaller subsets
     function fairCooldownSize(poolLen) {
       if (poolLen <= 1) return 0;
       if (poolLen >= 38) return 25;
@@ -992,11 +1257,7 @@ html = """<!DOCTYPE html>
     function pickDistractors(pool, targetId, n) {
       const candidates = pool.filter((x) => x.id !== targetId);
       const src = candidates.length >= n ? candidates : DATASET.filter((x) => x.id !== targetId);
-      const copy = [...src];
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
+      const copy = shuffleArray(src);
       return copy.slice(0, n);
     }
 
@@ -1004,11 +1265,7 @@ html = """<!DOCTYPE html>
       const pool = filteredPool();
       const target = pickTarget(pool);
       if (!target) return null;
-      const choices = [...pickDistractors(pool, target.id, 3), target];
-      for (let i = choices.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [choices[i], choices[j]] = [choices[j], choices[i]];
-      }
+      const choices = shuffleArray([...pickDistractors(pool, target.id, 3), target]);
       return { num: state.history.length + 1, target, choices, answered: false, pickedId: null, hints: new Set() };
     }
 
@@ -1017,6 +1274,19 @@ html = """<!DOCTYPE html>
     function shouldShowPct(round) {
       return state.revealPct || !!(round && (round.answered || round.hints.has("pct")));
     }
+
+    // Flash the shown flag's colors on the indicator dot
+    setInterval(() => {
+      const round = currentRound();
+      const beacon = $("flagColorFlash");
+      if (!beacon || !round || !round.target) return;
+      const pal = round.target.colors.map((c) => sanitizeHex(c.hex));
+      const col = pal[Math.floor(Date.now() / 320) % pal.length] || "#38BDF8";
+      const pulse = 0.65 + 0.35 * Math.sin(Date.now() * 0.015);
+      beacon.style.backgroundColor = col;
+      beacon.style.boxShadow = `0 0 ${Math.round(6 + pulse * 8)}px ${col}`;
+      beacon.style.transform = `scale(${(0.92 + pulse * 0.16).toFixed(2)})`;
+    }, 80);
 
     function renderChartAndLegend(round) {
       const svg = $("pieSvg");
@@ -1149,7 +1419,7 @@ html = """<!DOCTYPE html>
 
       clearAutoAdvance();
       state.autoAdvanceTimer = setTimeout(() => {
-        const overlayOpen = !!document.querySelector(".modal.open, .drawer.open");
+        const overlayOpen = !!document.querySelector(".modal.open, .drawer.open, .start-screen.open, .splash-overlay.open");
         if (!overlayOpen && currentRound() === round) {
           nextRound();
         }
@@ -1233,7 +1503,7 @@ html = """<!DOCTYPE html>
       }
     }
 
-    function setMode(m, announce = true) {
+    function setMode(m, announce = false) {
       clearAutoAdvance();
       state.mode = m;
       state.recentTargetIds = [];
@@ -1241,12 +1511,12 @@ html = """<!DOCTYPE html>
       nextRound();
       if (announce) {
         const msg = {
-          choice: "⊞ Unlimited time • Choice mode.",
-          type: "⌨ Unlimited time • Type mode.",
-          compare: "⚖ Unlimited time • Compare mode.",
-          blind: "◐ Unlimited time • Blind mode."
+          choice: state.visualTimer ? "⊞ Timed clock • Choice mode." : "⊞ Unlimited time • Choice mode.",
+          type: state.visualTimer ? "⌨ Timed clock • Type mode." : "⌨ Unlimited time • Type mode.",
+          compare: state.visualTimer ? "⚖ Timed clock • Compare mode." : "⚖ Unlimited time • Compare mode.",
+          blind: state.visualTimer ? "◐ Timed clock • Blind mode." : "◐ Unlimited time • Blind mode."
         }[m];
-        if (msg) showToast(msg, "info", 2200);
+        if (msg) showToast(msg, "info", 1800);
       }
     }
 
@@ -1294,6 +1564,130 @@ html = """<!DOCTYPE html>
       return { x: cx + x, y: cy + (y * cP - z * sP), z: y * sP + z * cP };
     }
 
+    function renderGlobeOnCanvas(canvas, now, interactive = false) {
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.max(120, Math.floor(rect.width * dpr));
+      const h = Math.max(120, Math.floor(rect.height * dpr));
+      if (canvas.width !== w || canvas.height !== h) {
+        canvas.width = w;
+        canvas.height = h;
+      }
+
+      if (interactive && !state.isDraggingGlobe) {
+        if (state.targetYaw !== null) {
+          let diff = ((state.targetYaw - state.rotYaw + Math.PI) % (Math.PI * 2)) - Math.PI;
+          if (diff < -Math.PI) diff += Math.PI * 2;
+          if (Math.abs(diff) < 0.02) {
+            state.rotYaw = state.targetYaw;
+            state.targetYaw = null;
+          } else {
+            state.rotYaw += diff * 0.09;
+          }
+        } else if (!state.globePaused) {
+          state.rotYaw += 0.0022;
+        }
+      }
+
+      const yaw = interactive ? state.rotYaw : now * 0.0008;
+      const pitch = interactive ? state.rotPitch : 0.34;
+      const cx = w / 2;
+      const cy = h / 2;
+      const radius = Math.min(w, h) * 0.44;
+
+      ctx.clearRect(0, 0, w, h);
+
+      const sphereGrad = ctx.createRadialGradient(
+        cx - radius * 0.35, cy - radius * 0.35, radius * 0.08,
+        cx, cy, radius
+      );
+      sphereGrad.addColorStop(0, "#2563eb");
+      sphereGrad.addColorStop(0.58, "#0f294d");
+      sphereGrad.addColorStop(1, "#040b17");
+      ctx.fillStyle = sphereGrad;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.clip();
+
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
+      ctx.lineWidth = 1 * dpr;
+      for (let lat = -60; lat <= 60; lat += 30) {
+        ctx.beginPath();
+        for (let lon = -180; lon <= 180; lon += 10) {
+          const p = projectGlobe(lat, lon, cx, cy, radius, yaw, pitch);
+          if (lon === -180) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+      for (let lon = -150; lon <= 180; lon += 30) {
+        ctx.beginPath();
+        for (let lat = -80; lat <= 80; lat += 10) {
+          const p = projectGlobe(lat, lon, cx, cy, radius, yaw, pitch);
+          if (lat === -80) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.stroke();
+      }
+
+      ctx.fillStyle = "rgba(74, 222, 128, 0.28)";
+      ctx.strokeStyle = "rgba(134, 239, 172, 0.55)";
+      ctx.lineWidth = 1.2 * dpr;
+      CONTINENTS.forEach((poly) => {
+        ctx.beginPath();
+        poly.forEach(([lat, lon], i) => {
+          const p = projectGlobe(lat, lon, cx, cy, radius, yaw, pitch);
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      const pt = projectGlobe(state.globeLat, state.globeLon, cx, cy, radius, yaw, pitch);
+      if (pt.z > -radius * 0.2) {
+        const pal = state.globeColors.length ? state.globeColors : ["#FACC15"];
+        const activeHex = pal[Math.floor(now / 360) % pal.length];
+        const flashWave = 0.5 + 0.5 * Math.sin(now * 0.014);
+        const haloR = (7 + flashWave * 10) * dpr;
+
+        ctx.globalAlpha = pt.z >= 0 ? 0.35 + flashWave * 0.65 : 0.25;
+        ctx.strokeStyle = activeHex;
+        ctx.lineWidth = 2.6 * dpr;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, haloR, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.globalAlpha = pt.z >= 0 ? 0.55 + flashWave * 0.45 : 0.35;
+        ctx.fillStyle = activeHex;
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 1.6 * dpr;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, (4.5 + flashWave * 1.5) * dpr, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
+      ctx.lineWidth = 1.5 * dpr;
+      ctx.beginPath();
+      ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
     function setupGlobeInteractions() {
       const box = $("globeBox");
       if (!box) return;
@@ -1327,130 +1721,15 @@ html = """<!DOCTYPE html>
       box.addEventListener("pointercancel", () => { state.isDraggingGlobe = false; });
     }
 
-    function startGlobeAnimation() {
-      const canvas = $("globeCanvas");
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
+    function startGlobeLoops() {
       setupGlobeInteractions();
-
       function tick(now) {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        const w = Math.max(140, Math.floor(rect.width * dpr));
-        const h = Math.max(140, Math.floor(rect.height * dpr));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
+        if ($("splashScreen").classList.contains("open")) {
+          renderGlobeOnCanvas($("splashGlobeCanvas"), now, false);
         }
-
-        if (!state.isDraggingGlobe) {
-          if (state.targetYaw !== null) {
-            let diff = ((state.targetYaw - state.rotYaw + Math.PI) % (Math.PI * 2)) - Math.PI;
-            if (diff < -Math.PI) diff += Math.PI * 2;
-            if (Math.abs(diff) < 0.02) {
-              state.rotYaw = state.targetYaw;
-              state.targetYaw = null;
-            } else {
-              state.rotYaw += diff * 0.09;
-            }
-          } else if (!state.globePaused) {
-            state.rotYaw += 0.0022;
-          }
+        if ($("atlasModal").classList.contains("open")) {
+          renderGlobeOnCanvas($("atlasGlobeCanvas"), now, true);
         }
-
-        const cx = w / 2;
-        const cy = h / 2;
-        const radius = Math.min(w, h) * 0.44;
-
-        ctx.clearRect(0, 0, w, h);
-
-        const sphereGrad = ctx.createRadialGradient(
-          cx - radius * 0.35, cy - radius * 0.35, radius * 0.08,
-          cx, cy, radius
-        );
-        sphereGrad.addColorStop(0, "#2563eb");
-        sphereGrad.addColorStop(0.58, "#0f294d");
-        sphereGrad.addColorStop(1, "#040b17");
-        ctx.fillStyle = sphereGrad;
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.clip();
-
-        ctx.strokeStyle = "rgba(148, 163, 184, 0.16)";
-        ctx.lineWidth = 1 * dpr;
-        for (let lat = -60; lat <= 60; lat += 30) {
-          ctx.beginPath();
-          for (let lon = -180; lon <= 180; lon += 10) {
-            const p = projectGlobe(lat, lon, cx, cy, radius, state.rotYaw, state.rotPitch);
-            if (lon === -180) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          }
-          ctx.stroke();
-        }
-        for (let lon = -150; lon <= 180; lon += 30) {
-          ctx.beginPath();
-          for (let lat = -80; lat <= 80; lat += 10) {
-            const p = projectGlobe(lat, lon, cx, cy, radius, state.rotYaw, state.rotPitch);
-            if (lat === -80) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          }
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = "rgba(74, 222, 128, 0.28)";
-        ctx.strokeStyle = "rgba(134, 239, 172, 0.55)";
-        ctx.lineWidth = 1.2 * dpr;
-        CONTINENTS.forEach((poly) => {
-          ctx.beginPath();
-          poly.forEach(([lat, lon], i) => {
-            const p = projectGlobe(lat, lon, cx, cy, radius, state.rotYaw, state.rotPitch);
-            if (i === 0) ctx.moveTo(p.x, p.y);
-            else ctx.lineTo(p.x, p.y);
-          });
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        });
-
-        const pt = projectGlobe(state.globeLat, state.globeLon, cx, cy, radius, state.rotYaw, state.rotPitch);
-        if (pt.z > -radius * 0.2) {
-          const pal = state.globeColors.length ? state.globeColors : ["#FACC15"];
-          const colorIdx = Math.floor(now / 380) % pal.length;
-          const activeHex = pal[colorIdx];
-          const flashWave = 0.5 + 0.5 * Math.sin(now * 0.014);
-          const haloR = (7 + flashWave * 10) * dpr;
-
-          ctx.globalAlpha = pt.z >= 0 ? 0.35 + flashWave * 0.65 : 0.25;
-          ctx.strokeStyle = activeHex;
-          ctx.lineWidth = 2.6 * dpr;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, haloR, 0, Math.PI * 2);
-          ctx.stroke();
-
-          ctx.globalAlpha = pt.z >= 0 ? 0.55 + flashWave * 0.45 : 0.35;
-          ctx.fillStyle = activeHex;
-          ctx.strokeStyle = "#f8fafc";
-          ctx.lineWidth = 1.6 * dpr;
-          ctx.beginPath();
-          ctx.arc(pt.x, pt.y, (4.5 + flashWave * 1.5) * dpr, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
-          ctx.globalAlpha = 1;
-        }
-
-        ctx.restore();
-
-        ctx.strokeStyle = "rgba(56, 189, 248, 0.5)";
-        ctx.lineWidth = 1.5 * dpr;
-        ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.stroke();
-
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
@@ -1557,6 +1836,24 @@ html = """<!DOCTYPE html>
       renderAtlas(name);
     }
 
+    // Splash & Start Screen events
+    $("skipSplashBtn").addEventListener("click", finishSplash);
+    $("replaySplashFromStartBtn").addEventListener("click", () => {
+      $("startScreen").classList.remove("open");
+      openSplash(true);
+    });
+    document.querySelectorAll("[data-start-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.mode = btn.dataset.startMode;
+        syncStartScreenControls();
+      });
+    });
+    $("startTogTimed").addEventListener("click", () => {
+      state.visualTimer = !state.visualTimer;
+      syncStartScreenControls();
+    });
+    $("startGameBtn").addEventListener("click", startFromStartScreen);
+
     $("menuBtn").addEventListener("click", () => openModal("drawer"));
     $("closeDrawerBtn").addEventListener("click", closeAll);
     $("backdrop").addEventListener("click", closeAll);
@@ -1572,6 +1869,8 @@ html = """<!DOCTYPE html>
     $("closeAtlasBtn").addEventListener("click", closeAll);
     $("atlasSearch").addEventListener("input", () => renderAtlas(""));
 
+    $("openSplashMenuBtn").addEventListener("click", () => { closeAll(); openSplash(false); });
+    $("openStartMenuBtn").addEventListener("click", openStartScreen);
     $("openScorecardBtn").addEventListener("click", openScorecard);
     $("openBuilderBtn").addEventListener("click", () => openModal("builderModal"));
     $("closeBuilderBtn").addEventListener("click", closeAll);
@@ -1579,8 +1878,8 @@ html = """<!DOCTYPE html>
     $("openGuidesBtn").addEventListener("click", () => {
       $("infoTitle").textContent = "📖 Guides";
       $("infoBody").innerHTML = [
-        ["Unlimited Time & Fair Rotation", "Starts with unlimited time and avoids repeating flags within a fair window (up to 25 rounds on full pools, scaled for smaller subsets)."],
-        ["Exact Color Names & HEX", "Every color displays its hue/shade/tint name alongside its #RRGGBB HEX code."],
+        ["Splash & Start Screen", "Splash zooms flag discs into focus around the 3D globe; Start Screen defaults to Unlimited time before Round 1."],
+        ["Fresh Deck Every Start", "Shuffles shown flags on every app start and flashes the shown flag's colors on the indicator dot."],
         ["⊞ Choice, ⌨ Type, ⚖ Compare & ◐ Blind", "Pick from 4 choices, type the flag name, compare color splits, or start with blind slices."]
       ].map(([t, b]) => `<div class="card open"><div class="card-title"><span>${t}</span></div><div class="card-body">${b}</div></div>`).join("");
       openModal("infoModal");
@@ -1590,7 +1889,7 @@ html = """<!DOCTYPE html>
       $("infoTitle").textContent = "❓ FAQ";
       $("infoBody").innerHTML = [
         ["Multi-Source Policy", "Atlas details reflect cross-checked information from Wikipedia, Wikimedia Commons, CIA World Factbook, and government/UN records."],
-        ["3D Globe Controls", "Swipe/drag to rotate, tap to stop/resume, and watch the marker flash through the selected flag's colors."]
+        ["Unlimited & Timed Modes", "Starts in unlimited time by default; toggle Timed Clock anytime on the Start Screen or in Menu > Time & Options."]
       ].map(([t, b]) => `<div class="card open"><div class="card-title"><span>${t}</span></div><div class="card-body">${b}</div></div>`).join("");
       openModal("infoModal");
     });
@@ -1598,7 +1897,7 @@ html = """<!DOCTYPE html>
     $("openManualBtn").addEventListener("click", () => {
       $("infoTitle").textContent = "📘 Manual";
       $("infoBody").innerHTML = [
-        ["Menu (☰)", "Search/sort Categories in one menu section, pick mode or subset, and toggle options."],
+        ["Menu (☰)", "Search/sort Categories, pick mode or subset, toggle Timed Clock, or replay Splash / Start Screen."],
         ["Atlas (🌐)", "View Capital(s), Currency, and Official language(s) on each card and expand for verified details."]
       ].map(([t, b]) => `<div class="card open"><div class="card-title"><span>${t}</span></div><div class="card-body">${b}</div></div>`).join("");
       openModal("infoModal");
@@ -1642,7 +1941,6 @@ html = """<!DOCTYPE html>
         sources: "User-added entry (verify across Wikipedia, Wikimedia Commons, CIA World Factbook)"
       });
       DATASET.push(entry);
-      DATASET.sort((a, b) => a.name.localeCompare(b.name));
       $("bldName").value = "";
       showToast(`+ ${entry.name}`, "ok", 2000);
       openAtlasWithFocus(entry.name);
@@ -1657,8 +1955,9 @@ html = """<!DOCTYPE html>
     $("skipBtn").addEventListener("click", nextRound);
 
     renderCategoryOptions();
-    startGlobeAnimation();
-    setMode("choice", true);
+    startGlobeLoops();
+    setMode("choice", false);
+    openSplash(true);
   </script>
 </body>
 </html>
