@@ -22,6 +22,10 @@ left = (w - side) // 2
 top = (h - side) // 2
 square = base.crop((left, top, left + side, top + side))
 
+for ext in ("*.webp", "*.jpg"):
+    for old in res_dir.rglob(ext):
+        old.unlink()
+
 for folder, px in sizes.items():
     out_folder = res_dir / folder
     out_folder.mkdir(parents=True, exist_ok=True)
