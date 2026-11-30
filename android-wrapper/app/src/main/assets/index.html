@@ -16,11 +16,11 @@
     * { box-sizing:border-box; }
     body {
       margin:0; min-height:100vh;
-      padding-top:max(34px, env(safe-area-inset-top));
-      padding-bottom:max(56px, env(safe-area-inset-bottom));
+      padding-top:max(28px, env(safe-area-inset-top));
+      padding-bottom:max(48px, env(safe-area-inset-bottom));
       background:radial-gradient(circle at 20% 0%,#162440 0%,#0b0f19 46%),var(--bg);
       color:var(--text);
-      font:15px/1.4 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+      font:15px/1.38 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
       overscroll-behavior-y:contain;
     }
     button,input,select { font:inherit; color:inherit; }
@@ -29,24 +29,25 @@
     /* Splash Overlay: Photorealistic 3D Globe + Randomized 3D Flag Carousel + Game Name Only */
     .splash {
       position:fixed; inset:0; z-index:80; display:none;
-      flex-direction:column; align-items:center; justify-content:center;
-      gap:18px; overflow:hidden;
-      background:radial-gradient(circle at 50% 42%,#15223d 0%,#060911 78%);
+      flex-direction:column; align-items:center; justify-content:flex-end;
+      padding-bottom:max(44px, env(safe-area-inset-bottom));
+      overflow:hidden;
+      background:radial-gradient(circle at 50% 44%,#172848 0%,#060911 80%);
     }
     .splash.open { display:flex; }
     #splashCanvas { position:fixed; inset:0; width:100vw; height:100vh; display:block; }
     .splash-title {
-      position:relative; z-index:2; margin-top:255px;
-      font-size:clamp(1.8rem,4.5vw,2.6rem); font-weight:900; letter-spacing:-.03em;
+      position:relative; z-index:2;
+      font-size:clamp(2rem,5.5vw,2.9rem); font-weight:900; letter-spacing:-.03em;
       text-shadow:0 6px 28px #000c;
     }
 
     /* Toast below status bar */
     .toast {
-      position:fixed; top:max(42px, calc(env(safe-area-inset-top) + 34px)); left:50%;
+      position:fixed; top:max(36px, calc(env(safe-area-inset-top) + 28px)); left:50%;
       transform:translateX(-50%) translateY(-24px);
       z-index:90; background:#152036f5; border:1px solid #49c5f699; color:var(--text);
-      padding:9px 16px; border-radius:999px; font-size:.86rem; font-weight:700;
+      padding:8px 15px; border-radius:999px; font-size:.85rem; font-weight:700;
       opacity:0; pointer-events:none; transition:.2s ease; box-shadow:0 12px 30px #000a;
       max-width:92vw; text-align:center;
     }
@@ -57,34 +58,34 @@
     .start-screen {
       position:fixed; inset:0; z-index:55; display:none;
       flex-direction:column; align-items:center; justify-content:center;
-      padding:max(42px, calc(env(safe-area-inset-top) + 34px)) 16px max(60px, calc(env(safe-area-inset-bottom) + 48px));
+      padding:max(36px, calc(env(safe-area-inset-top) + 28px)) 14px max(52px, env(safe-area-inset-bottom));
       background:radial-gradient(circle at 50% 10%,#172644 0%,#090d16 70%);
       overflow-y:auto;
     }
     .start-screen.open { display:flex; }
     .start-card {
-      width:min(460px,100%); background:linear-gradient(165deg,#131d31,#0e1524);
-      border:1px solid var(--line); border-radius:24px; padding:20px;
-      display:grid; gap:14px; box-shadow:0 20px 50px #000a;
+      width:min(480px,100%); background:linear-gradient(165deg,#131d31,#0e1524);
+      border:1px solid var(--line); border-radius:24px; padding:18px;
+      display:grid; gap:12px; box-shadow:0 20px 50px #000a;
     }
     .start-head { display:flex; align-items:center; gap:14px; }
     .start-pie {
-      width:68px; height:68px; border-radius:50%; flex-shrink:0;
+      width:64px; height:64px; border-radius:50%; flex-shrink:0;
       background:conic-gradient(#d81e05 0% 34%, #f6c343 34% 67%, #1d4ed8 67% 100%);
       box-shadow:0 0 0 4px #ffffff14, 0 8px 20px #0008;
     }
-    .pill-row { display:flex; flex-wrap:wrap; gap:7px; }
+    .pill-row { display:flex; flex-wrap:wrap; gap:6px; }
     .stat-pill {
       background:#ffffff09; border:1px solid var(--line); border-radius:999px;
-      padding:4px 11px; font-size:.78rem; font-weight:700; color:#dce6f7;
+      padding:4px 10px; font-size:.76rem; font-weight:700; color:#dce6f7;
     }
     .field-label {
-      font-size:.74rem; font-weight:800; letter-spacing:.08em;
+      font-size:.72rem; font-weight:800; letter-spacing:.08em;
       text-transform:uppercase; color:var(--muted);
     }
     .start-select {
       width:100%; background:#0b111e; border:1px solid var(--line);
-      border-radius:14px; padding:11px 14px; color:var(--text);
+      border-radius:14px; padding:10px 13px; color:var(--text);
     }
     .play-now-btn {
       width:100%; border:none; border-radius:15px; padding:12px 16px;
@@ -94,45 +95,44 @@
     .mode-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .mode-tile {
       background:#0c1322; border:1px solid var(--line); border-radius:14px;
-      padding:11px 10px; font-weight:700; font-size:.86rem; text-align:center;
+      padding:10px; font-weight:700; font-size:.86rem; text-align:center;
     }
     .mode-tile.active { border-color:var(--accent); background:#49c5f618; color:#9ce4ff; }
     .start-foot {
       display:flex; justify-content:space-between; font-size:.76rem; color:var(--muted);
-      padding-top:4px;
     }
 
-    /* Clean Gameplay Shell */
+    /* Space-efficient Gameplay Shell */
     .app {
-      max-width:640px; margin:0 auto;
-      padding:8px 12px max(52px, calc(env(safe-area-inset-bottom) + 42px));
-      display:grid; gap:10px;
+      max-width:680px; margin:0 auto;
+      padding:6px 10px max(44px, env(safe-area-inset-bottom));
+      display:grid; gap:8px;
     }
     .top-bar {
       display:flex; align-items:center; justify-content:space-between; gap:8px;
     }
     .sq-btn {
-      width:38px; height:38px; border-radius:11px;
+      width:36px; height:36px; border-radius:11px;
       border:1px solid var(--line); background:#111929;
       display:grid; place-items:center; font-size:1rem; flex-shrink:0;
     }
     .sq-btn:hover { border-color:#536a96; background:#172238; }
     .brand-col { display:flex; flex-direction:column; gap:2px; min-width:0; }
     .brand-title-row { display:flex; align-items:center; gap:7px; }
-    .brand-title-row h1 { margin:0; font-size:1.25rem; font-weight:900; letter-spacing:-.02em; }
+    .brand-title-row h1 { margin:0; font-size:1.2rem; font-weight:900; letter-spacing:-.02em; }
     .mode-badge-pill {
       display:inline-flex; align-items:center; gap:5px; width:fit-content;
       background:#102b28; border:1px solid #2b6f5c; color:var(--mint);
-      border-radius:999px; padding:2px 10px; font-size:.76rem; font-weight:800;
+      border-radius:999px; padding:1px 9px; font-size:.74rem; font-weight:800;
     }
     .hud-pill {
       background:#111929; border:1px solid var(--line); border-radius:999px;
-      padding:6px 11px; font-size:.82rem; font-weight:800; display:inline-flex; gap:6px; align-items:center;
+      padding:5px 10px; font-size:.82rem; font-weight:800; display:inline-flex; gap:6px; align-items:center;
     }
 
     .main-card {
       background:var(--card); border:1px solid var(--line); border-radius:20px;
-      padding:14px; display:grid; gap:12px;
+      padding:12px; display:grid; gap:10px;
     }
     .meta-row {
       display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;
@@ -144,29 +144,27 @@
     }
 
     /* Icon-only hint bubbles */
-    .hints-bar {
-      display:flex; justify-content:center; gap:10px; flex-wrap:wrap;
-    }
+    .hints-bar { display:flex; gap:7px; }
     .hint-icon-btn {
-      width:42px; height:36px; border-radius:999px;
+      width:38px; height:34px; border-radius:999px;
       border:1px solid var(--line); background:#111929;
-      display:grid; place-items:center; font-size:.95rem; font-weight:800; color:#dce6f7;
+      display:grid; place-items:center; font-size:.9rem; font-weight:800; color:#dce6f7;
     }
     .hint-icon-btn:hover { border-color:#536a96; background:#172238; }
     .hint-icon-btn.used { border-color:var(--accent); color:var(--accent); }
 
     .pie-zone {
-      display:grid; justify-items:center; gap:10px; padding:2px 0; position:relative;
+      display:grid; justify-items:center; gap:8px; position:relative;
     }
     .pie-wrap { position:relative; display:grid; place-items:center; }
     .pie {
-      width:202px; aspect-ratio:1; border-radius:50%; cursor:pointer;
-      box-shadow:0 0 0 3px #ffffff16, 0 12px 28px #0009;
+      width:clamp(180px, 34vw, 224px); aspect-ratio:1; border-radius:50%; cursor:pointer;
+      box-shadow:0 0 0 3px #ffffff16, 0 12px 26px #0009;
     }
-    .pie.sm { width:146px; box-shadow:0 0 0 3px #ffffff16, 0 8px 20px #0008; }
+    .pie.sm { width:144px; box-shadow:0 0 0 3px #ffffff16, 0 8px 20px #0008; }
     .verdict-mark {
       position:absolute; inset:0; display:none; place-items:center;
-      font-size:4.6rem; font-weight:900; line-height:1; pointer-events:none;
+      font-size:4.4rem; font-weight:900; line-height:1; pointer-events:none;
       text-shadow:0 6px 24px #000c; border-radius:50%; background:#070a1255;
     }
     .verdict-mark.show { display:grid; }
@@ -174,64 +172,64 @@
     .verdict-mark.bad { color:#ff6b81; }
 
     .color-pills {
-      display:flex; flex-wrap:wrap; justify-content:center; gap:6px; max-width:480px;
+      display:flex; flex-wrap:wrap; justify-content:center; gap:5px; max-width:560px;
     }
     .c-pill {
       background:#121b2d; border:1px solid var(--line); border-radius:999px;
-      padding:4px 10px; font-size:.76rem; font-weight:700;
-      display:inline-flex; align-items:center; gap:6px;
+      padding:3px 9px; font-size:.74rem; font-weight:700;
+      display:inline-flex; align-items:center; gap:5px;
     }
-    .dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+    .dot { width:8px; height:8px; border-radius:50%; flex-shrink:0; }
 
-    /* Always 2x2 grid for answer bullets */
+    /* Strict 2x2 grid for answer bullets */
     .ans-grid {
-      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:9px;
+      display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px;
     }
     .ans-card {
-      background:var(--card-2); border:1px solid var(--line); border-radius:15px;
-      padding:11px 12px; text-align:left; display:grid; gap:2px; min-width:0;
+      background:var(--card-2); border:1px solid var(--line); border-radius:14px;
+      padding:9px 11px; text-align:left; display:grid; gap:1px; min-width:0;
       transition:.14s ease;
     }
     .ans-card:hover { border-color:#5b74a6; background:#19253d; }
-    .ans-card strong { font-size:.92rem; font-weight:800; line-height:1.25; }
-    .ans-card span { font-size:.76rem; color:var(--muted); }
+    .ans-card strong { font-size:.9rem; font-weight:800; line-height:1.2; }
+    .ans-card span { font-size:.74rem; color:var(--muted); }
 
     .type-box { display:flex; gap:8px; }
     .type-box input {
       flex:1; background:#0b111e; border:1px solid var(--line);
-      border-radius:14px; padding:11px 14px; outline:none;
+      border-radius:14px; padding:10px 13px; outline:none;
     }
 
     .cmp-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px; }
     .cmp-card {
       background:var(--card-2); border:1px solid var(--line); border-radius:16px;
-      padding:13px; display:grid; gap:8px; justify-items:center; text-align:center;
+      padding:12px; display:grid; gap:8px; justify-items:center; text-align:center;
     }
 
     .round-footer {
       display:flex; justify-content:space-between; align-items:center; gap:8px;
-      background:var(--card); border:1px solid var(--line); border-radius:16px;
-      padding:9px 14px; font-size:.84rem; font-weight:700; color:var(--muted);
+      background:var(--card); border:1px solid var(--line); border-radius:15px;
+      padding:8px 13px; font-size:.84rem; font-weight:700; color:var(--muted);
     }
     .foot-btn {
-      background:none; border:none; padding:4px 6px; font-weight:800; color:#dce6f7;
+      background:none; border:none; padding:3px 6px; font-weight:800; color:#dce6f7;
     }
     .foot-btn:hover { color:var(--accent); }
 
-    .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:10px; }
+    .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:9px; }
     .atlas-card {
-      background:var(--card-2); border:1px solid var(--line); border-radius:15px;
-      padding:11px; display:flex; flex-direction:column; justify-content:space-between; gap:8px;
+      background:var(--card-2); border:1px solid var(--line); border-radius:14px;
+      padding:10px; display:flex; flex-direction:column; justify-content:space-between; gap:7px;
     }
     .atlas-card img {
-      width:100%; height:92px; object-fit:contain; background:#0b111e;
+      width:100%; height:88px; object-fit:contain; background:#0b111e;
       border:1px solid var(--line); border-radius:10px; padding:4px; cursor:pointer;
     }
     .bars { display:flex; height:8px; border-radius:6px; overflow:hidden; }
 
     .backdrop {
       position:fixed; inset:0; background:#02040ac8; display:none;
-      place-items:center; padding:max(38px, env(safe-area-inset-top)) 14px max(56px, env(safe-area-inset-bottom));
+      place-items:center; padding:max(36px, env(safe-area-inset-top)) 14px max(52px, env(safe-area-inset-bottom));
       z-index:70; overflow-y:auto;
     }
     .backdrop.open { display:grid; }
@@ -250,7 +248,7 @@
     .backdrop.fullscreen .sheet {
       width:100%; min-height:100vh; border-radius:0; border:none;
       align-content:start;
-      padding:max(42px, calc(env(safe-area-inset-top) + 32px)) 16px max(60px, calc(env(safe-area-inset-bottom) + 46px));
+      padding:max(40px, calc(env(safe-area-inset-top) + 30px)) 16px max(56px, env(safe-area-inset-bottom));
       max-width:none;
     }
     .modal-split {
@@ -277,8 +275,8 @@
       <div class="start-head">
         <div class="start-pie"></div>
         <div>
-          <h2 style="font-size:1.5rem;font-weight:900;letter-spacing:-.02em;">VexilloPie</h2>
-          <p style="color:var(--muted);font-size:.86rem;margin-top:2px;">Identify flags from color-proportion pie charts &amp; atlas references.</p>
+          <h2 style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;">VexilloPie</h2>
+          <p style="color:var(--muted);font-size:.84rem;margin-top:2px;">Identify flags from color-proportion pie charts &amp; atlas references.</p>
         </div>
       </div>
 
@@ -292,17 +290,17 @@
       <div style="display:grid;gap:6px;">
         <label class="field-label" for="hubCategorySelect">Starting Subset</label>
         <select class="start-select" id="hubCategorySelect">
-          <option value="all">All Subsets</option>
+          <option value="all">Current Flags (All)</option>
           <option value="Country">Countries</option>
           <option value="US State">US States</option>
-          <option value="Historical Flag">Historical Flags</option>
           <option value="Organisation">Organisations</option>
           <option value="Territory">Territories</option>
-          <option value="Europe">Europe</option>
-          <option value="Asia">Asia</option>
-          <option value="Africa">Africa</option>
-          <option value="Americas">Americas</option>
-          <option value="Oceania">Oceania</option>
+          <option value="Historical Flag">Historical Flags (Separate)</option>
+          <option value="Europe">Europe (Current)</option>
+          <option value="Asia">Asia (Current)</option>
+          <option value="Africa">Africa (Current)</option>
+          <option value="Americas">Americas (Current)</option>
+          <option value="Oceania">Oceania (Current)</option>
         </select>
       </div>
 
@@ -316,7 +314,7 @@
       </div>
 
       <div class="start-foot">
-        <span>v2.4 · Sequence Reset on Refresh</span>
+        <span>v2.5 · Sequence Reset on Refresh</span>
         <span id="hubMissedText">Missed: 0</span>
       </div>
     </div>
@@ -330,7 +328,7 @@
       <button class="sq-btn" id="menuBtn" title="Menu">☰</button>
       <div class="brand-col">
         <div class="brand-title-row">
-          <img id="headerIconImg" alt="" style="width:24px;height:24px;border-radius:50%;" />
+          <img id="headerIconImg" alt="" style="width:22px;height:22px;border-radius:50%;" />
           <h1>VexilloPie</h1>
         </div>
         <div class="mode-badge-pill" id="activeModeBadge">Choice · ∞</div>
@@ -342,7 +340,7 @@
       <div class="meta-row">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <span class="meta-tag" id="roundTag">#1</span>
-          <span class="meta-tag" id="subsetTag">ALL</span>
+          <span class="meta-tag" id="subsetTag">CURRENT</span>
         </div>
         <div class="hints-bar" id="hintsBar">
           <button class="hint-icon-btn" data-hint="region" title="Region (-10)">🌐</button>
@@ -375,9 +373,9 @@
             <option value="all">All Subsets</option>
             <option value="Country">Countries</option>
             <option value="US State">US States</option>
-            <option value="Historical Flag">Historical Flags</option>
             <option value="Organisation">Organisations</option>
             <option value="Territory">Territories</option>
+            <option value="Historical Flag">Historical Flags</option>
             <option value="Europe">Europe</option>
             <option value="Asia">Asia</option>
             <option value="Africa">Africa</option>
@@ -524,20 +522,20 @@
     };
 
     const HISTORICAL_ORGS_AND_TERRITORIES = [
-      ['Soviet Union (1955–1991)','Historical Flag','Europe','Moscow','Russian','Soviet ruble (RUB)',[['Crimson Red',86,'#cd0000'],['Golden Yellow',14,'#ffd700']],'Flag_of_the_Soviet_Union.svg'],
-      ['German Empire (1892–1918)','Historical Flag','Europe','Berlin','German','German goldmark',[['Crimson Red',34,'#dd0000'],['Snow White',33,'#ffffff'],['Jet Black',33,'#111111']],'Flag_of_the_German_Empire.svg'],
-      ['Weimar Republic (1919–1933)','Historical Flag','Europe','Berlin','German','Reichsmark',[['Jet Black',34,'#111111'],['Crimson Red',33,'#dd0000'],['Golden Yellow',33,'#ffce00']],'Flag_of_Germany_(1919–1933).svg'],
-      ['Kingdom of Prussia','Historical Flag','Europe','Berlin','German','Prussian thaler',[['Snow White',72,'#ffffff'],['Jet Black',28,'#111111']],'Flag_of_Prussia_(1892–1918).svg'],
-      ['Republic of Venice (Serenissima)','Historical Flag','Europe','Venice','Venetian, Latin','Venetian ducat',[['Crimson Red',56,'#b91c1c'],['Golden Yellow',28,'#eab308'],['Royal Blue',16,'#1e40af']],'Flag_of_the_Republic_of_Venice.svg'],
-      ['Ottoman Empire (1844–1922)','Historical Flag','Asia','Constantinople','Ottoman Turkish','Ottoman lira',[['Crimson Red',84,'#e30a17'],['Snow White',16,'#ffffff']],'Flag_of_the_Ottoman_Empire.svg'],
-      ['Byzantine Empire (Palaiologos)','Historical Flag','Europe','Constantinople','Greek','Byzantine hyperpyron',[['Golden Yellow',78,'#eab308'],['Crimson Red',22,'#991b1b']],'Flag_of_the_Byzantine_Empire_(Palaiologos).svg'],
-      ['United Nations','Organisation','World','New York','UN official languages','—',[['UN Blue',80,'#4b92db'],['Snow White',20,'#ffffff']],'Flag_of_the_United_Nations.svg'],
-      ['European Union','Organisation','Europe','Brussels / Strasbourg','EU official languages','Euro (EUR)',[['EU Blue',84,'#003399'],['Golden Yellow',16,'#ffcc00']],'Flag_of_Europe.svg'],
-      ['International Olympic Committee','Organisation','World','Lausanne','French, English','—',[['Snow White',76,'#ffffff'],['Olympic Blue',6,'#0085c7'],['Olympic Yellow',6,'#f4c300'],['Olympic Black',4,'#111111'],['Olympic Green',4,'#009f3d'],['Olympic Red',4,'#df0024']],'Olympic_flag.svg'],
-      ['NATO','Organisation','Europe','Brussels','English, French','—',[['NATO Navy',88,'#003366'],['Snow White',12,'#ffffff']],'Flag_of_NATO.svg'],
-      ['African Union','Organisation','Africa','Addis Ababa','African / UN languages','—',[['AU Green',72,'#0f9d58'],['Golden Yellow',14,'#fcd116'],['Snow White',8,'#ffffff'],['Cobalt Blue',6,'#1e3a8a']],'Flag_of_the_African_Union.svg'],
-      ['ASEAN','Organisation','Asia','Jakarta','English','—',[['ASEAN Blue',72,'#003399'],['Crimson Red',14,'#dc2626'],['Snow White',8,'#ffffff'],['Golden Yellow',6,'#facc15']],'Flag_of_ASEAN.svg'],
-      ['Red Cross / Red Crescent','Organisation','World','Geneva','French, English, Spanish','—',[['Snow White',78,'#ffffff'],['Red Cross Crimson',22,'#da291c']],'Flag_of_the_Red_Cross.svg'],
+      ['Soviet Union (1955–1991)','Historical Flag','Historical','Moscow','Russian','Soviet ruble (RUB)',[['Crimson Red',86,'#cd0000'],['Golden Yellow',14,'#ffd700']],'Flag_of_the_Soviet_Union.svg'],
+      ['German Empire (1892–1918)','Historical Flag','Historical','Berlin','German','German goldmark',[['Crimson Red',34,'#dd0000'],['Snow White',33,'#ffffff'],['Jet Black',33,'#111111']],'Flag_of_the_German_Empire.svg'],
+      ['Weimar Republic (1919–1933)','Historical Flag','Historical','Berlin','German','Reichsmark',[['Jet Black',34,'#111111'],['Crimson Red',33,'#dd0000'],['Golden Yellow',33,'#ffce00']],'Flag_of_Germany_(1919–1933).svg'],
+      ['Kingdom of Prussia','Historical Flag','Historical','Berlin','German','Prussian thaler',[['Snow White',72,'#ffffff'],['Jet Black',28,'#111111']],'Flag_of_Prussia_(1892–1918).svg'],
+      ['Republic of Venice (Serenissima)','Historical Flag','Historical','Venice','Venetian, Latin','Venetian ducat',[['Crimson Red',56,'#b91c1c'],['Golden Yellow',28,'#eab308'],['Royal Blue',16,'#1e40af']],'Flag_of_the_Republic_of_Venice.svg'],
+      ['Ottoman Empire (1844–1922)','Historical Flag','Historical','Constantinople','Ottoman Turkish','Ottoman lira',[['Crimson Red',84,'#e30a17'],['Snow White',16,'#ffffff']],'Flag_of_the_Ottoman_Empire.svg'],
+      ['Byzantine Empire (Palaiologos)','Historical Flag','Historical','Constantinople','Greek','Byzantine hyperpyron',[['Golden Yellow',78,'#eab308'],['Crimson Red',22,'#991b1b']],'Flag_of_the_Byzantine_Empire_(Palaiologos).svg'],
+      ['United Nations','Organisation','International','New York','UN official languages','—',[['UN Blue',80,'#4b92db'],['Snow White',20,'#ffffff']],'Flag_of_the_United_Nations.svg'],
+      ['European Union','Organisation','International','Brussels / Strasbourg','EU official languages','Euro (EUR)',[['EU Blue',84,'#003399'],['Golden Yellow',16,'#ffcc00']],'Flag_of_Europe.svg'],
+      ['International Olympic Committee','Organisation','International','Lausanne','French, English','—',[['Snow White',76,'#ffffff'],['Olympic Blue',6,'#0085c7'],['Olympic Yellow',6,'#f4c300'],['Olympic Black',4,'#111111'],['Olympic Green',4,'#009f3d'],['Olympic Red',4,'#df0024']],'Olympic_flag.svg'],
+      ['NATO','Organisation','International','Brussels','English, French','—',[['NATO Navy',88,'#003366'],['Snow White',12,'#ffffff']],'Flag_of_NATO.svg'],
+      ['African Union','Organisation','International','Addis Ababa','African / UN languages','—',[['AU Green',72,'#0f9d58'],['Golden Yellow',14,'#fcd116'],['Snow White',8,'#ffffff'],['Cobalt Blue',6,'#1e3a8a']],'Flag_of_the_African_Union.svg'],
+      ['ASEAN','Organisation','International','Jakarta','English','—',[['ASEAN Blue',72,'#003399'],['Crimson Red',14,'#dc2626'],['Snow White',8,'#ffffff'],['Golden Yellow',6,'#facc15']],'Flag_of_ASEAN.svg'],
+      ['Red Cross / Red Crescent','Organisation','International','Geneva','French, English, Spanish','—',[['Snow White',78,'#ffffff'],['Red Cross Crimson',22,'#da291c']],'Flag_of_the_Red_Cross.svg'],
       ['Puerto Rico','Territory','Americas','San Juan','Spanish, English','United States dollar (USD)',[['Crimson Red',42,'#ed0000'],['Snow White',34,'#ffffff'],['Royal Blue',24,'#0f47af']],'Flag_of_Puerto_Rico.svg'],
       ['Greenland','Territory','Americas','Nuuk','Kalaallisut','Danish krone (DKK)',[['Snow White',52,'#ffffff'],['Crimson Red',48,'#d00c33']],'Flag_of_Greenland.svg'],
       ['Faroe Islands','Territory','Europe','Tórshavn','Faroese, Danish','Danish krone (DKK)',[['Snow White',64,'#ffffff'],['Royal Blue',22,'#0065bd'],['Crimson Red',14,'#ed2939']],'Flag_of_the_Faroe_Islands.svg'],
@@ -860,25 +858,6 @@
       imgEl.src = urls[0];
     }
 
-    function deriveSubsets(raw){
-      const out = new Set((raw.subsets || []).filter(s => s && !LAYOUT_TAGS.has(s)));
-      if (raw.entityType) out.add(raw.entityType);
-      if (raw.region){
-        raw.region.split(/\s*\/\s*/).forEach(r => { if (r) out.add(r); });
-      }
-      const text = `${raw.name || ''} ${raw.note || ''} ${raw.category || ''}`;
-      if (/\b(1\d{3}|18\d\d|19\d\d|empire|kingdom|republic of venice|prussia|soviet|weimar|ottoman|byzantine|historical)\b/i.test(text)){
-        out.add('Historical Flag');
-      }
-      if (/\b(united nations|european union|olympic|nato|african union|asean|red cross|red crescent|organisation|organization|union|league)\b/i.test(text)){
-        out.add('Organisation');
-      }
-      if (/\b(territory|dependency|overseas|autonomous region)\b/i.test(text)){
-        out.add('Territory');
-      }
-      return Array.from(out);
-    }
-
     function exactShade(label, hex){
       if (label && !/^(Blue|Red|Green|Yellow|White|Black|Gold|Silver|Tan|Buff|Copper)$/i.test(label.trim())) return label.trim();
       const h = (hex || '').replace('#','').toLowerCase();
@@ -910,13 +889,11 @@
       const flagUrls = getFlagUrls(name);
       if (US_STATES[name]){
         const [cap, subs, cols] = US_STATES[name];
-        const base = { ...raw, name, entityType:'US State', region:'North America', capital:cap, subsets:subs };
         const rawCols = (raw.colors&&raw.colors.length)?raw.colors:cols;
         return {
-          ...base,
-          currency:'United States dollar (USD)',
-          languages:'English',
-          subsets:deriveSubsets(base),
+          name, entityType:'US State', isHistorical:false, region:'North America',
+          capital:cap, currency:'United States dollar (USD)', languages:'English',
+          subsets:subs.filter(s => !LAYOUT_TAGS.has(s)),
           colors:rawCols.map(c => [exactShade(c[0], c[2]), c[1], c[2]]),
           flagUrls,
           note:`U.S. state flag of ${name} · Source: Wikimedia Commons / CIA World Factbook.`
@@ -926,16 +903,22 @@
       if (raw.category === 'historical') entityType = 'Historical Flag';
       else if (raw.category === 'territory') entityType = 'Territory';
       else if (/org/i.test(raw.category || '')) entityType = 'Organisation';
+      const isHistorical = entityType === 'Historical Flag' || /\b(1\d{3}|18\d\d|19\d\d|empire|kingdom|republic of venice|prussia|soviet|weimar|ottoman|byzantine)\b/i.test(`${name} ${raw.note || ''}`);
+      if (isHistorical) entityType = 'Historical Flag';
       const clean = (v, fb) => (!v || /unconfirmed across sources/i.test(v)) ? fb : v;
-      const region = raw.region || 'World';
-      const base = { ...raw, name, entityType, region };
+      const region = isHistorical ? 'Historical' : (raw.region || 'World');
       const rawCols = (raw.colors&&raw.colors.length)?raw.colors:[['Cobalt Blue',50,'#1d4ed8'],['Snow White',50,'#f8fafc']];
+      const subs = new Set((raw.subsets || []).filter(s => s && !LAYOUT_TAGS.has(s)));
+      subs.add(entityType);
+      if (!isHistorical && raw.region){
+        raw.region.split(/\s*\/\s*/).forEach(r => { if (r) subs.add(r); });
+      }
       return {
-        ...base,
+        name, entityType, isHistorical, region,
         capital:clean(raw.capital,'Capital'),
         currency:clean(raw.currency,'Currency'),
         languages:clean(raw.languages,'Official language(s)'),
-        subsets:deriveSubsets(base),
+        subsets:Array.from(subs),
         colors:rawCols.map(c => [exactShade(c[0], c[2]), c[1], c[2]]),
         flagUrls,
         note:raw.note||`${entityType} · Source: Wikimedia Commons / CIA World Factbook.`
@@ -949,15 +932,15 @@
     });
     WORLD_197.forEach(([name, region, capital, languages, currency, colors]) => {
       const n = normalize({ name, entityType:'Country', region, capital, languages, currency, colors });
-      if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n, name, entityType:'Country', region, capital, languages, currency, colors:n.colors, flagUrls:getFlagUrls(name) });
+      if (n) byName.set(n.name, n);
     });
     Object.keys(US_STATES).forEach(st => {
       const n = normalize({ name:st });
-      if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n });
+      if (n) byName.set(n.name, n);
     });
     HISTORICAL_ORGS_AND_TERRITORIES.forEach(([name, entityType, region, capital, languages, currency, colors]) => {
       const n = normalize({ name, entityType, region, capital, languages, currency, colors });
-      if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n });
+      if (n) byName.set(n.name, n);
     });
     const entries = Array.from(byName.values());
 
@@ -966,14 +949,14 @@
 
     $('hubCountPill').textContent = `${entries.length} Flags`;
 
-    // Photorealistic 3D Globe + Freshly Randomized 3D Flag Carousel Splash
+    // Photorealistic 3D Globe (without polar white cap) + Freshly Randomized 3D Flag Carousel
     (function initSplash3D(){
       const canvas = $('splashCanvas');
       const splash = $('splashScreen');
       if (!canvas || !splash) return;
       const ctx = canvas.getContext('2d');
 
-      const randomizedPool = [...entries].sort(() => Math.random() - 0.5).slice(0, 14);
+      const randomizedPool = shuf(entries.filter(e => !e.isHistorical)).slice(0, 14);
       const carouselFlags = randomizedPool.map(e => {
         const img = new Image();
         img.referrerPolicy = 'no-referrer';
@@ -1011,7 +994,6 @@
 
       for (let py = 0; py < texH; py++){
         const lat = (py / texH) * Math.PI - Math.PI / 2;
-        const polar = Math.abs(Math.sin(lat));
         for (let px = 0; px < texW; px++){
           const lon = (px / texW) * Math.PI * 2;
           const nx = Math.cos(lat) * Math.cos(lon) * 3.2 + 4.0;
@@ -1022,26 +1004,25 @@
           const idx = (py * texW + px) * 4;
 
           let r, g, b;
-          if (polar > 0.84){
-            r = 236; g = 244; b = 250;
-          } else if (elev > 0.515){
-            const h = Math.min(1, (elev - 0.515) * 4.2);
-            const arid = Math.max(0, 1 - Math.abs(lat) / 0.55) * 0.45;
-            r = Math.round(46 + h * 92 + arid * 75);
-            g = Math.round(112 + h * 58 + arid * 38);
-            b = Math.round(54 + h * 48 - arid * 12);
+          if (elev > 0.51){
+            const h = Math.min(1, (elev - 0.51) * 4.2);
+            const arid = Math.max(0, 1 - Math.abs(lat) / 0.55) * 0.42;
+            r = Math.round(44 + h * 88 + arid * 70);
+            g = Math.round(108 + h * 56 + arid * 36);
+            b = Math.round(52 + h * 46 - arid * 10);
           } else {
-            const depth = Math.max(0, Math.min(1, (0.515 - elev) * 4.5));
+            const depth = Math.max(0, Math.min(1, (0.51 - elev) * 4.4));
             r = Math.round(14 + (1 - depth) * 26);
-            g = Math.round(52 + (1 - depth) * 76);
-            b = Math.round(118 + (1 - depth) * 95);
+            g = Math.round(54 + (1 - depth) * 76);
+            b = Math.round(122 + (1 - depth) * 95);
           }
 
-          if (cloud > 0.62){
-            const cAmt = Math.min(0.75, (cloud - 0.62) * 3.2);
-            r = Math.round(r * (1 - cAmt) + 245 * cAmt);
-            g = Math.round(g * (1 - cAmt) + 248 * cAmt);
-            b = Math.round(b * (1 - cAmt) + 255 * cAmt);
+          // Subtle wispy clouds without solid polar white caps
+          if (cloud > 0.66 && Math.abs(lat) < 1.25){
+            const cAmt = Math.min(0.45, (cloud - 0.66) * 2.2);
+            r = Math.round(r * (1 - cAmt) + 225 * cAmt);
+            g = Math.round(g * (1 - cAmt) + 236 * cAmt);
+            b = Math.round(b * (1 - cAmt) + 248 * cAmt);
           }
 
           d[idx] = r; d[idx + 1] = g; d[idx + 2] = b; d[idx + 3] = 255;
@@ -1089,8 +1070,8 @@
         if (elapsed >= 10000){ finishSplash(); return; }
 
         const w = window.innerWidth, h = window.innerHeight;
-        const cx = w / 2, cy = h / 2 - 24;
-        const R = Math.round(Math.min(w, h) * 0.23);
+        const cx = w / 2, cy = h * 0.44;
+        const R = Math.round(Math.min(w * 0.36, h * 0.27));
         ctx.clearRect(0, 0, w, h);
 
         const dia = R * 2;
@@ -1126,47 +1107,47 @@
             const sIdx = (ty * texW + tx) * 4;
 
             const diff = Math.max(0.14, nx * nlx + ny * nly + nz * nlz);
-            const rim = Math.pow(1 - nz, 3.2) * 0.35;
+            const rim = Math.pow(1 - nz, 3.2) * 0.32;
 
-            gd[idx] = Math.min(255, Math.round(sData[sIdx] * diff + rim * 120));
-            gd[idx + 1] = Math.min(255, Math.round(sData[sIdx + 1] * diff + rim * 185));
-            gd[idx + 2] = Math.min(255, Math.round(sData[sIdx + 2] * diff + rim * 255));
+            gd[idx] = Math.min(255, Math.round(sData[sIdx] * diff + rim * 110));
+            gd[idx + 1] = Math.min(255, Math.round(sData[sIdx + 1] * diff + rim * 175));
+            gd[idx + 2] = Math.min(255, Math.round(sData[sIdx + 2] * diff + rim * 245));
             gd[idx + 3] = 255;
           }
         }
         gCtx.putImageData(gImg, 0, 0);
 
         const specGrad = gCtx.createRadialGradient(R * 0.62, R * 0.56, R * 0.04, R * 0.65, R * 0.6, R * 0.72);
-        specGrad.addColorStop(0, '#ffffff42');
-        specGrad.addColorStop(0.45, '#ffffff10');
+        specGrad.addColorStop(0, '#ffffff38');
+        specGrad.addColorStop(0.45, '#ffffff0c');
         specGrad.addColorStop(1, '#ffffff00');
         gCtx.fillStyle = specGrad;
         gCtx.beginPath(); gCtx.arc(R, R, R, 0, Math.PI * 2); gCtx.fill();
 
-        const atm = ctx.createRadialGradient(cx, cy, R * 0.94, cx, cy, R * 1.22);
-        atm.addColorStop(0, '#38bdf855');
+        const atm = ctx.createRadialGradient(cx, cy, R * 0.94, cx, cy, R * 1.28);
+        atm.addColorStop(0, '#38bdf858');
         atm.addColorStop(1, '#38bdf800');
-        ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
         ctx.fillStyle = atm; ctx.fill();
 
         const count = carouselFlags.length;
-        const radiusX = Math.min(w * 0.42, 260);
-        const radiusZ = 180;
-        const pullIn = Math.min(1, elapsed / 1800);
+        const radiusX = Math.min(w * 0.44, R * 1.48);
+        const radiusZ = R * 0.95;
+        const pullIn = Math.min(1, elapsed / 1500);
 
         const items = carouselFlags.map((f, i) => {
-          const theta = (i / count) * Math.PI * 2 + rot * 0.72;
-          const x3 = Math.sin(theta) * radiusX * (0.4 + 0.6 * pullIn);
+          const theta = (i / count) * Math.PI * 2 + rot * 0.75;
+          const x3 = Math.sin(theta) * radiusX * (0.45 + 0.55 * pullIn);
           const z3 = Math.cos(theta) * radiusZ;
-          const y3 = Math.sin(theta * 2 + elapsed * 0.0014) * 24;
-          const persp = 540 / (540 + radiusZ - z3);
+          const y3 = Math.sin(theta * 2 + elapsed * 0.0014) * (R * 0.14);
+          const persp = 560 / (560 + radiusZ - z3);
           return {
             ...f, theta, x3, z3, y3, persp,
             sx: cx + x3 * persp,
             sy: cy + y3 * persp,
-            fw: 72 * persp,
-            fh: 44 * persp,
-            alpha: Math.max(0.22, Math.min(0.95, 0.35 + 0.55 * ((z3 + radiusZ) / (2 * radiusZ))))
+            fw: R * 0.42 * persp,
+            fh: R * 0.26 * persp,
+            alpha: Math.max(0.24, Math.min(0.96, 0.35 + 0.58 * ((z3 + radiusZ) / (2 * radiusZ))))
           };
         });
 
@@ -1193,7 +1174,7 @@
           tCtx2.restore();
         }
 
-        rot += 0.011;
+        rot += 0.012;
         requestAnimationFrame(render);
       }
       requestAnimationFrame(render);
@@ -1265,9 +1246,16 @@
       }, interactive ? 2400 : 1600);
     }
 
+    // Never mix historical flags into current-flag sequences unless Historical Flag is chosen
     function filteredPool(){
-      const p = entries.filter(e => e.colors?.length && (st.subset === 'all' || e.entityType === st.subset || (e.subsets || []).includes(st.subset)));
-      return p.length ? p : entries;
+      const valid = entries.filter(e => e.colors?.length);
+      if (st.subset === 'Historical Flag'){
+        return valid.filter(e => e.isHistorical);
+      }
+      const currentOnly = valid.filter(e => !e.isHistorical);
+      if (st.subset === 'all') return currentOnly;
+      const matched = currentOnly.filter(e => e.entityType === st.subset || (e.subsets || []).includes(st.subset));
+      return matched.length ? matched : currentOnly;
     }
 
     function resetSequence(announce = true){
@@ -1279,12 +1267,57 @@
       st.hinted = new Set();
       document.querySelectorAll('[data-hint]').forEach(b => b.classList.remove('used'));
       setupComparePair();
-      if (announce) showToast(`Sequence #1 · ${st.subset === 'all' ? 'All Subsets' : st.subset}`);
+      if (announce){
+        const label = st.subset === 'all' ? 'Current Flags' : st.subset;
+        showToast(`New sequence · ${label}`);
+      }
     }
 
     function currentItem(){
       if (!st.sequence.length) st.sequence = shuf(filteredPool());
       return st.sequence[st.seqIndex % st.sequence.length];
+    }
+
+    // Build 4 unique options: 1 correct + 1 or 2 close matches (by shared colors/proportions) + 1 other flag
+    function buildSmartOptions(item){
+      const pool = filteredPool();
+      const seen = new Set([item.name.toLowerCase()]);
+      const targetHexes = new Set((item.colors || []).map(c => c[2].toLowerCase()));
+
+      const scored = pool
+        .filter(x => !seen.has(x.name.toLowerCase()))
+        .map(x => {
+          const hexes = new Set((x.colors || []).map(c => c[2].toLowerCase()));
+          let sharedHex = 0;
+          targetHexes.forEach(h => { if (hexes.has(h)) sharedHex++; });
+          const pctDiff = Math.abs((item.colors?.[0]?.[1] || 50) - (x.colors?.[0]?.[1] || 50));
+          const sameGroup = x.entityType === item.entityType ? 1 : 0;
+          const closeness = sharedHex * 10 + sameGroup * 3 - pctDiff * 0.1 + Math.random() * 2.5;
+          return { item: x, closeness, sharedHex };
+        })
+        .sort((a, b) => b.closeness - a.closeness);
+
+      const closeCount = Math.random() < 0.55 ? 2 : 1;
+      const picked = [];
+      for (const cand of scored){
+        if (picked.length >= closeCount) break;
+        const k = cand.item.name.toLowerCase();
+        if (!seen.has(k)){ seen.add(k); picked.push(cand.item); }
+      }
+
+      const distinctPool = shuf(scored.slice(Math.max(3, Math.floor(scored.length * 0.45))).map(s => s.item));
+      for (const other of distinctPool){
+        const k = other.name.toLowerCase();
+        if (!seen.has(k)){ seen.add(k); picked.push(other); break; }
+      }
+
+      for (const fallback of shuf(pool)){
+        if (picked.length >= 3) break;
+        const k = fallback.name.toLowerCase();
+        if (!seen.has(k)){ seen.add(k); picked.push(fallback); }
+      }
+
+      return shuf([item, ...picked.slice(0, 3)]);
     }
 
     function pieCss(item){
@@ -1311,7 +1344,7 @@
       $('hubBestPill').textContent = `Best Streak: ${st.bestStreak}`;
       $('hubMissedText').textContent = `Missed: ${st.missed}`;
       $('roundTag').textContent = `#${roundNo}`;
-      $('subsetTag').textContent = (st.subset === 'all' ? 'ALL SUBSETS' : st.subset).toUpperCase();
+      $('subsetTag').textContent = (st.subset === 'all' ? 'CURRENT' : st.subset).toUpperCase();
       $('footerRoundLabel').textContent = `Round #${roundNo}`;
       const modeNames = { choice:'Choice', typing:'Type', compare:'Compare', atlas:'Atlas' };
       $('activeModeBadge').textContent = `${modeNames[st.mode] || 'Choice'} · ∞`;
@@ -1339,7 +1372,7 @@
 
       if (st.solved){
         $('answerArea').innerHTML = `
-          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="margin-top:6px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
             <strong>${item.name}</strong>
             <button class="play-now-btn" style="width:auto;padding:8px 16px;font-size:.9rem;" id="nextSolvedBtn">Next &gt;</button>
           </div>`;
@@ -1349,7 +1382,7 @@
 
       if (st.mode === 'typing'){
         $('answerArea').innerHTML = `
-          <div class="type-box" style="margin-top:8px;">
+          <div class="type-box" style="margin-top:6px;">
             <input id="typeAnsInput" autocomplete="off" placeholder="…" />
             <button class="play-now-btn" style="width:auto;padding:10px 18px;font-size:.92rem;" id="submitTypeBtn">✓</button>
           </div>`;
@@ -1358,16 +1391,11 @@
         return;
       }
 
-      const pool = filteredPool();
-      const sameSub = shuf(pool.filter(x => x.name !== item.name && (x.subsets || []).some(s => (item.subsets || []).includes(s))));
-      const fallback = shuf(pool.filter(x => x.name !== item.name));
-      const distractors = [...sameSub, ...fallback].slice(0, 3);
-      const options = shuf([item, ...distractors]);
-
+      const options = buildSmartOptions(item);
       $('answerArea').innerHTML = `
-        <div class="ans-grid" style="margin-top:8px;">
+        <div class="ans-grid" style="margin-top:6px;">
           ${options.map(opt => {
-            const subLabel = opt.subsets?.find(s => ['Country','US State','Historical Flag','Organisation','Territory'].includes(s)) || opt.region;
+            const subLabel = opt.entityType;
             return `<button class="ans-card" data-ans="${opt.name}"><strong>${opt.name}</strong><span>${subLabel}</span></button>`;
           }).join('')}
         </div>`;
@@ -1437,14 +1465,15 @@
       document.querySelector(`[data-hint="${kind}"]`)?.classList.add('used');
 
       if (kind === 'region') showToast(`🌐 ${item.region}`);
-      else if (kind === 'subset') showToast(`▲ ${(item.subsets || []).join(' · ')}`);
+      else if (kind === 'subset') showToast(`▲ ${item.entityType}`);
       else if (kind === 'ratio'){ renderColorPills(item); showToast('%'); }
       else if (kind === 'letter') showToast(`🔤 "${item.name[0]}"`);
     }
 
     function setupComparePair(){
       const p = shuf(filteredPool());
-      const a = p[0], b = p[1] || p[0];
+      const a = p[0];
+      const b = p.find(x => x.name !== a.name) || a;
       const target = Math.random() < 0.5 ? a : b;
       st.cmpPair = { a, b, target };
       st.cmpDone = false;
@@ -1594,7 +1623,6 @@
     $('atlasSubsetFilter').onchange = renderAtlas;
     $('atlasSearch').oninput = renderAtlas;
 
-    // Swipe gestures
     (function enableSwipes(){
       let sx = 0, sy = 0;
       document.addEventListener('touchstart', e => {
