@@ -16,59 +16,67 @@
     * { box-sizing:border-box; }
     body {
       margin:0; min-height:100vh;
+      padding-top:max(34px, env(safe-area-inset-top));
+      padding-bottom:max(60px, env(safe-area-inset-bottom));
       background:radial-gradient(circle at 12% 0%,#1f2946 0,#0e111b 38%),var(--bg);
       color:var(--text);
       font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;
+      overscroll-behavior-y:contain;
     }
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
 
-    /* Splash Overlay: Globe + 3D Flag Carousel + Game Name Only */
+    /* Splash Overlay: Photorealistic 3D Globe + 3D Flag Carousel + Game Name Only */
     .splash {
       position:fixed; inset:0; z-index:60; display:none;
       flex-direction:column; align-items:center; justify-content:center;
       gap:18px; overflow:hidden;
-      background:radial-gradient(circle at 50% 42%,#192647 0%,#080c16 76%);
+      background:radial-gradient(circle at 50% 42%,#15223d 0%,#060911 78%);
     }
     .splash.open { display:flex; }
     #splashCanvas {
       position:fixed; inset:0; width:100vw; height:100vh; display:block;
     }
     .splash-title {
-      position:relative; z-index:2; margin-top:230px;
+      position:relative; z-index:2; margin-top:255px;
       font-size:clamp(1.8rem,4.5vw,2.6rem); font-weight:900; letter-spacing:-.03em;
       text-shadow:0 6px 28px #000c;
     }
 
-    /* Toasts */
+    /* Toasts positioned safely below status bar */
     .toast {
-      position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-24px);
+      position:fixed; top:max(42px, calc(env(safe-area-inset-top) + 34px)); left:50%;
+      transform:translateX(-50%) translateY(-24px);
       z-index:70; background:#1b2438f5; border:1px solid #7df0c699; color:var(--text);
-      padding:10px 18px; border-radius:999px; font-size:.88rem; font-weight:700;
+      padding:9px 16px; border-radius:999px; font-size:.86rem; font-weight:700;
       opacity:0; pointer-events:none; transition:.2s ease; box-shadow:0 12px 30px #000a;
       max-width:92vw; text-align:center;
     }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
     .toast.score-toast { pointer-events:auto; border-color:#8ea4ffbb; background:#172036fa; }
 
-    .app { max-width:1280px; margin:0 auto; padding:14px; display:grid; gap:12px; }
-    header { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .brand { display:flex; align-items:center; gap:10px; }
+    .app {
+      max-width:1280px; margin:0 auto;
+      padding:10px 14px max(56px, calc(env(safe-area-inset-bottom) + 46px));
+      display:grid; gap:11px;
+    }
+    header { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .brand { display:flex; align-items:center; gap:9px; }
     .mark-img {
-      width:36px; height:36px; border-radius:50%; object-fit:cover; flex-shrink:0;
+      width:34px; height:34px; border-radius:50%; object-fit:cover; flex-shrink:0;
       box-shadow:0 0 0 2px #ffffff26, 0 4px 12px #0008;
     }
     h1,h2,h3,p { margin:0; }
-    h1 { font-size:1.2rem; letter-spacing:-.02em; }
+    h1 { font-size:1.15rem; letter-spacing:-.02em; }
 
-    .row-flex { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+    .row-flex { display:flex; gap:7px; flex-wrap:wrap; align-items:center; }
     .icon-btn, .tab-btn, .pill-btn {
-      display:inline-flex; align-items:center; gap:6px;
+      display:inline-flex; align-items:center; gap:5px;
       border:1px solid var(--line); background:#ffffff08;
-      border-radius:11px; padding:8px 11px; transition:.15s ease;
+      border-radius:11px; padding:7px 10px; transition:.15s ease;
     }
     .icon-btn:hover, .tab-btn:hover, .pill-btn:hover { background:#ffffff14; border-color:#68799e; }
-    .tab-btn { border-radius:999px; padding:7px 13px; }
+    .tab-btn { border-radius:999px; padding:7px 12px; }
     .tab-btn.active, .pill-btn.primary {
       background:var(--accent); border-color:var(--accent); color:#07130f; font-weight:800;
     }
@@ -87,27 +95,27 @@
 
     .panel {
       background:linear-gradient(160deg,#1a2132e8,#121722f5);
-      border:1px solid var(--line); border-radius:20px; padding:16px;
+      border:1px solid var(--line); border-radius:20px; padding:15px;
     }
-    .hud { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+    .hud { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
     .stats { display:flex; gap:8px; flex-wrap:wrap; font-size:.84rem; color:var(--muted); }
     .stats strong { color:var(--text); }
 
     .stage {
       display:grid; grid-template-columns:minmax(220px,300px) minmax(0,1fr);
-      gap:20px; align-items:center; margin-top:12px;
+      gap:18px; align-items:center; margin-top:10px;
     }
-    .pie-col { display:flex; flex-direction:column; align-items:center; gap:10px; position:relative; }
+    .pie-col { display:flex; flex-direction:column; align-items:center; gap:9px; position:relative; }
     .pie-stage { position:relative; display:grid; place-items:center; }
     .pie {
-      width:228px; aspect-ratio:1; border-radius:50%; cursor:pointer;
+      width:216px; aspect-ratio:1; border-radius:50%; cursor:pointer;
       box-shadow:0 0 0 10px #ffffff08, 0 14px 32px #0008;
     }
-    .pie.sm { width:152px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
+    .pie.sm { width:148px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
 
     .verdict-mark {
       position:absolute; inset:0; display:none; place-items:center;
-      font-size:5.2rem; font-weight:900; line-height:1; pointer-events:none;
+      font-size:5rem; font-weight:900; line-height:1; pointer-events:none;
       text-shadow:0 6px 24px #000c, 0 0 28px #000a;
       border-radius:50%; background:#070a1255;
     }
@@ -117,7 +125,7 @@
 
     .under-legend {
       display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
-      max-width:300px; font-size:.78rem; color:var(--muted);
+      max-width:300px; font-size:.77rem; color:var(--muted);
     }
     .leg-item {
       display:inline-flex; align-items:center; gap:5px;
@@ -125,30 +133,29 @@
     }
     .sw { width:10px; height:10px; border-radius:50%; border:1px solid #ffffff77; flex-shrink:0; }
 
-    .q-title { font-size:clamp(1.15rem,2.2vw,1.6rem); letter-spacing:-.02em; margin:6px 0 4px; }
-    .q-sub { color:var(--muted); font-size:.88rem; }
+    .q-title { font-size:clamp(1.12rem,2.2vw,1.55rem); letter-spacing:-.02em; margin:6px 0 4px; }
+    .q-sub { color:var(--muted); font-size:.86rem; }
 
     .answers-2x2 {
-      display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px;
+      display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:12px;
     }
     .ans-pill {
       display:flex; justify-content:space-between; align-items:center; gap:8px;
-      text-align:left; padding:11px 14px; border-radius:999px;
+      text-align:left; padding:10px 13px; border-radius:999px;
       border:1px solid var(--line); background:#ffffff09;
     }
     .ans-pill:hover { background:#ffffff16; border-color:#7889ad; }
 
-    .type-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
+    .type-row { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
     .type-row input {
-      flex:1; min-width:180px; background:#0b0f18; border:1px solid var(--line);
+      flex:1; min-width:170px; background:#0b0f18; border:1px solid var(--line);
       border-radius:999px; padding:10px 14px; outline:none;
     }
 
-    /* Compare Mode: Identify Target Flag Between Two Pie Charts */
-    .cmp-arena { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
+    .cmp-arena { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
     .cmp-pick-card {
       background:#ffffff06; border:1px solid var(--line); border-radius:18px;
-      padding:16px; display:grid; gap:12px; justify-items:center; text-align:center;
+      padding:14px; display:grid; gap:10px; justify-items:center; text-align:center;
       transition:.15s ease;
     }
     .cmp-pick-card:hover { border-color:#7889ad; background:#ffffff0c; }
@@ -158,20 +165,21 @@
     .meta-box span { display:block; font-size:.7rem; color:var(--muted); }
     .meta-box strong { font-size:.84rem; }
 
-    .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-top:14px; }
+    .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(225px,1fr)); gap:11px; margin-top:12px; }
     .atlas-card {
       background:#ffffff07; border:1px solid var(--line); border-radius:15px;
-      padding:13px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
+      padding:12px; display:flex; flex-direction:column; justify-content:space-between; gap:9px;
     }
     .atlas-card img {
-      width:100%; height:102px; object-fit:contain; cursor:pointer; margin-top:8px;
+      width:100%; height:98px; object-fit:contain; cursor:pointer; margin-top:7px;
       background:#0b0f18; border:1px solid var(--line); border-radius:10px; padding:4px;
     }
-    .bars { display:flex; height:9px; border-radius:6px; overflow:hidden; margin-top:8px; }
+    .bars { display:flex; height:9px; border-radius:6px; overflow:hidden; margin-top:7px; }
 
     .backdrop {
       position:fixed; inset:0; background:#02040ac8; display:none;
-      place-items:center; padding:14px; z-index:45; overflow-y:auto;
+      place-items:center; padding:max(38px, env(safe-area-inset-top)) 14px max(60px, env(safe-area-inset-bottom));
+      z-index:45; overflow-y:auto;
     }
     .backdrop.open { display:grid; }
     .sheet {
@@ -181,13 +189,15 @@
     .backdrop.fullscreen { padding:0; place-items:stretch; }
     .backdrop.fullscreen .sheet {
       width:100%; min-height:100vh; border-radius:0; border:none;
-      align-content:start; padding:20px; max-width:none;
+      align-content:start;
+      padding:max(42px, calc(env(safe-area-inset-top) + 32px)) 18px max(64px, calc(env(safe-area-inset-bottom) + 52px));
+      max-width:none;
     }
     .modal-split {
       display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; justify-items:center;
       background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:16px;
     }
-    .modal-split img { max-width:100%; max-height:220px; object-fit:contain; border-radius:8px; }
+    .modal-split img { max-width:100%; max-height:210px; object-fit:contain; border-radius:8px; }
 
     .scorecard-box {
       background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:12px;
@@ -210,7 +220,7 @@
   </style>
 </head>
 <body>
-  <!-- HIGH-RES SPLASH: REALISTIC 3D GLOBE + RANDOMIZED 3D FLAG CAROUSEL + NAME ONLY -->
+  <!-- HIGH-RES SPLASH: PHOTOREALISTIC 3D GLOBE + RANDOMIZED 3D FLAG CAROUSEL + NAME ONLY -->
   <div class="splash open" id="splashScreen">
     <canvas id="splashCanvas"></canvas>
     <div class="splash-title">VexilloPie</div>
@@ -218,13 +228,15 @@
 
   <div class="toast" id="toast">Identify the flag</div>
 
-  <div class="app">
+  <div class="app" id="appRoot">
     <header>
       <div class="brand">
         <img class="mark-img" id="headerIconImg" alt="VexilloPie" />
         <h1>VexilloPie</h1>
       </div>
       <div class="row-flex">
+        <button class="icon-btn" id="backNavBtn" title="Back">◀</button>
+        <button class="icon-btn" id="fwdNavBtn" title="Forward">▶</button>
         <button class="icon-btn" id="shareBtn" title="Share">📤</button>
         <button class="icon-btn" id="menuBtn" title="Menu & Scorecard">⚙️</button>
         <button class="pill-btn primary" id="nextTopBtn" title="Next round">⏭️</button>
@@ -266,24 +278,29 @@
           <h2 class="q-title" id="qTitle"></h2>
           <p class="q-sub" id="qSub"></p>
           <div id="answerBox"></div>
-          <div class="row-flex" style="margin-top:12px;">
+          <div class="row-flex" style="margin-top:11px;">
             <button class="pill-btn" data-hint="fifty" title="50/50">✂️</button>
             <button class="pill-btn" data-hint="pct" title="Exact shades & %">%</button>
             <button class="pill-btn" data-hint="letter" title="First letter">🔤</button>
             <button class="pill-btn" data-hint="subset" title="Subset clue">🧩</button>
+            <button class="pill-btn" id="playPrevBtn" title="Previous round">◀ Prev</button>
+            <button class="pill-btn" id="playNextBtn" title="Next round">Next ▶</button>
           </div>
         </div>
       </div>
     </main>
 
-    <!-- COMPARE MODE: MATCH TARGET NAME TO THE RIGHT PIE CHART -->
+    <!-- COMPARE MODE -->
     <section id="compareView" class="panel" style="display:none;">
       <div class="hud">
         <div>
           <span class="badge">Compare Match</span>
           <h2 class="q-title" id="cmpPrompt">Which pie chart belongs to this flag?</h2>
         </div>
-        <button class="pill-btn" id="cmpNextBtn">⏭️</button>
+        <div class="row-flex">
+          <button class="pill-btn" id="cmpPrevBtn">◀ Prev</button>
+          <button class="pill-btn" id="cmpNextBtn">Next ▶</button>
+        </div>
       </div>
       <div class="cmp-arena" id="cmpArena"></div>
       <div id="cmpResultBar" style="margin-top:12px;"></div>
@@ -292,7 +309,11 @@
     <!-- ATLAS -->
     <section id="atlasView" class="panel" style="display:none;">
       <div class="hud">
-        <h2>🗺️ <span id="atlasCount">0</span> Entries</h2>
+        <div class="row-flex">
+          <h2>🗺️ <span id="atlasCount">0</span> Entries</h2>
+          <button class="pill-btn" id="atlasPrevPageBtn">◀ Back</button>
+          <button class="pill-btn" id="atlasNextPageBtn">Forward ▶</button>
+        </div>
         <div class="row-flex">
           <select id="atlasType" style="background:#0b0f18;border:1px solid var(--line);border-radius:10px;padding:8px;">
             <option value="all">All subsets</option>
@@ -303,7 +324,7 @@
             <option value="Maritime Signal">Maritime Signal</option>
             <option value="Territory">Territory</option>
           </select>
-          <input id="atlasSearch" placeholder="Search name, capital, USD…" style="background:#0b0f18;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:180px;" />
+          <input id="atlasSearch" placeholder="Search name, capital, USD…" style="background:#0b0f18;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-width:170px;" />
         </div>
       </div>
       <div class="atlas-grid" id="atlasGrid"></div>
@@ -321,7 +342,7 @@
         <div class="row-flex">
           <button class="pill-btn" id="prevFlagBtn">◀ Prev</button>
           <button class="pill-btn" id="nextFlagBtn">Next ▶</button>
-          <button class="pill-btn" id="returnWhereLeftBtn" style="display:none;">↩️ Return</button>
+          <button class="pill-btn" id="returnWhereLeftBtn" style="display:none;">↩️ Back</button>
           <button class="icon-btn" id="closeDetail" title="Close">✕</button>
         </div>
       </div>
@@ -384,7 +405,6 @@
 
   <script src="atlas-data.js"></script>
   <script>
-    // Custom circular VP flag-slice pie icon (capital V and P over flag slices)
     (function applyCustomVpIcon(){
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
         <defs><clipPath id="c"><circle cx="64" cy="64" r="60"/></clipPath></defs>
@@ -398,12 +418,10 @@
         </g>
       </svg>`;
       const url = 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-      const fav = document.getElementById('vpFavicon');
-      const appIcon = document.getElementById('vpAppleIcon');
-      const hdr = document.getElementById('headerIconImg');
-      if (fav) fav.href = url;
-      if (appIcon) appIcon.href = url;
-      if (hdr) hdr.src = url;
+      ['vpFavicon','vpAppleIcon','headerIconImg'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = url;
+      });
     })();
 
     const US_STATES = {
@@ -459,231 +477,247 @@
       'Wyoming':['Cheyenne',['US State','Americas'],[['Navy Blue',62,'#002868'],['Bison Red',22,'#bf0a30'],['Pure White',16,'#ffffff']]]
     };
 
-    const HISTORICAL_AND_ORGS = [
-      ['Soviet Union (1955–1991)','Historical Flag','Europe / Asia','Moscow','Russian','Soviet ruble (RUB)',[['Crimson Red',86,'#cd0000'],['Golden Yellow',14,'#ffd700']],'Flag_of_the_Soviet_Union.svg'],
+    const HISTORICAL_ORGS_AND_TERRITORIES = [
+      ['Soviet Union (1955–1991)','Historical Flag','Europe','Moscow','Russian','Soviet ruble (RUB)',[['Crimson Red',86,'#cd0000'],['Golden Yellow',14,'#ffd700']],'Flag_of_the_Soviet_Union.svg'],
       ['German Empire (1892–1918)','Historical Flag','Europe','Berlin','German','German goldmark',[['Crimson Red',34,'#dd0000'],['Snow White',33,'#ffffff'],['Jet Black',33,'#111111']],'Flag_of_the_German_Empire.svg'],
       ['Weimar Republic (1919–1933)','Historical Flag','Europe','Berlin','German','Reichsmark',[['Jet Black',34,'#111111'],['Crimson Red',33,'#dd0000'],['Golden Yellow',33,'#ffce00']],'Flag_of_Germany_(1919–1933).svg'],
       ['Kingdom of Prussia','Historical Flag','Europe','Berlin','German','Prussian thaler',[['Snow White',72,'#ffffff'],['Jet Black',28,'#111111']],'Flag_of_Prussia_(1892–1918).svg'],
       ['Republic of Venice (Serenissima)','Historical Flag','Europe','Venice','Venetian, Latin','Venetian ducat',[['Crimson Red',56,'#b91c1c'],['Golden Yellow',28,'#eab308'],['Royal Blue',16,'#1e40af']],'Flag_of_the_Republic_of_Venice.svg'],
-      ['Ottoman Empire (1844–1922)','Historical Flag','Europe / Asia','Constantinople','Ottoman Turkish','Ottoman lira',[['Crimson Red',84,'#e30a17'],['Snow White',16,'#ffffff']],'Flag_of_the_Ottoman_Empire.svg'],
+      ['Ottoman Empire (1844–1922)','Historical Flag','Asia','Constantinople','Ottoman Turkish','Ottoman lira',[['Crimson Red',84,'#e30a17'],['Snow White',16,'#ffffff']],'Flag_of_the_Ottoman_Empire.svg'],
       ['Byzantine Empire (Palaiologos)','Historical Flag','Europe','Constantinople','Greek','Byzantine hyperpyron',[['Golden Yellow',78,'#eab308'],['Crimson Red',22,'#991b1b']],'Flag_of_the_Byzantine_Empire_(Palaiologos).svg'],
-      ['United Nations','Organisation','Global','New York','UN official languages','—',[['UN Blue',80,'#4b92db'],['Snow White',20,'#ffffff']],'Flag_of_the_United_Nations.svg'],
+      ['United Nations','Organisation','World','New York','UN official languages','—',[['UN Blue',80,'#4b92db'],['Snow White',20,'#ffffff']],'Flag_of_the_United_Nations.svg'],
       ['European Union','Organisation','Europe','Brussels / Strasbourg','EU official languages','Euro (EUR)',[['EU Blue',84,'#003399'],['Golden Yellow',16,'#ffcc00']],'Flag_of_Europe.svg'],
-      ['International Olympic Committee','Organisation','Global','Lausanne','French, English','—',[['Snow White',76,'#ffffff'],['Olympic Blue',6,'#0085c7'],['Olympic Yellow',6,'#f4c300'],['Olympic Black',4,'#111111'],['Olympic Green',4,'#009f3d'],['Olympic Red',4,'#df0024']],'Olympic_flag.svg'],
-      ['NATO','Organisation','Europe / North America','Brussels','English, French','—',[['NATO Navy',88,'#003366'],['Snow White',12,'#ffffff']],'Flag_of_NATO.svg'],
+      ['International Olympic Committee','Organisation','World','Lausanne','French, English','—',[['Snow White',76,'#ffffff'],['Olympic Blue',6,'#0085c7'],['Olympic Yellow',6,'#f4c300'],['Olympic Black',4,'#111111'],['Olympic Green',4,'#009f3d'],['Olympic Red',4,'#df0024']],'Olympic_flag.svg'],
+      ['NATO','Organisation','Europe','Brussels','English, French','—',[['NATO Navy',88,'#003366'],['Snow White',12,'#ffffff']],'Flag_of_NATO.svg'],
       ['African Union','Organisation','Africa','Addis Ababa','African / UN languages','—',[['AU Green',72,'#0f9d58'],['Golden Yellow',14,'#fcd116'],['Snow White',8,'#ffffff'],['Dark Blue',6,'#1e3a8a']],'Flag_of_the_African_Union.svg'],
       ['ASEAN','Organisation','Asia','Jakarta','English','—',[['ASEAN Blue',72,'#003399'],['Crimson Red',14,'#dc2626'],['Snow White',8,'#ffffff'],['Golden Yellow',6,'#facc15']],'Flag_of_ASEAN.svg'],
-      ['Red Cross / Red Crescent','Organisation','Global','Geneva','French, English, Spanish','—',[['Snow White',78,'#ffffff'],['Red Cross Crimson',22,'#da291c']],'Flag_of_the_Red_Cross.svg']
+      ['Red Cross / Red Crescent','Organisation','World','Geneva','French, English, Spanish','—',[['Snow White',78,'#ffffff'],['Red Cross Crimson',22,'#da291c']],'Flag_of_the_Red_Cross.svg'],
+      ['Puerto Rico','Territory','Americas','San Juan','Spanish, English','United States dollar (USD)',[['Crimson Red',42,'#ed0000'],['Snow White',34,'#ffffff'],['Royal Blue',24,'#0f47af']],'Flag_of_Puerto_Rico.svg'],
+      ['Greenland','Territory','Americas','Nuuk','Kalaallisut','Danish krone (DKK)',[['Snow White',52,'#ffffff'],['Crimson Red',48,'#d00c33']],'Flag_of_Greenland.svg'],
+      ['Faroe Islands','Territory','Europe','Tórshavn','Faroese, Danish','Danish krone (DKK)',[['Snow White',64,'#ffffff'],['Royal Blue',22,'#0065bd'],['Crimson Red',14,'#ed2939']],'Flag_of_the_Faroe_Islands.svg'],
+      ['Gibraltar','Territory','Europe','Gibraltar','English','Gibraltar pound (GIP)',[['Snow White',68,'#ffffff'],['Crimson Red',32,'#dc143c']],'Flag_of_Gibraltar.svg'],
+      ['Bermuda','Territory','Americas','Hamilton','English','Bermudian dollar (BMD)',[['Crimson Red',72,'#cf142b'],['Royal Blue',16,'#012169'],['Snow White',12,'#ffffff']],'Flag_of_Bermuda.svg'],
+      ['Guam','Territory','Oceania','Hagåtña','English, Chamorro','United States dollar (USD)',[['Navy Blue',74,'#002868'],['Crimson Red',14,'#c8102e'],['Sky Blue',12,'#0072ce']],'Flag_of_Guam.svg'],
+      ['American Samoa','Territory','Oceania','Pago Pago','English, Samoan','United States dollar (USD)',[['Navy Blue',52,'#00205b'],['Snow White',28,'#ffffff'],['Crimson Red',20,'#bf0a30']],'Flag_of_American_Samoa.svg'],
+      ['Cayman Islands','Territory','Americas','George Town','English','Cayman Islands dollar (KYD)',[['Royal Blue',74,'#00247d'],['Snow White',14,'#ffffff'],['Crimson Red',12,'#cf142b']],'Flag_of_the_Cayman_Islands.svg'],
+      ['Aruba','Territory','Americas','Oranjestad','Dutch, Papiamento','Aruban florin (AWG)',[['Sky Blue',76,'#418fde'],['Golden Yellow',16,'#ffd100'],['Crimson Red',8,'#d52b1e']],'Flag_of_Aruba.svg'],
+      ['Curaçao','Territory','Americas','Willemstad','Dutch, Papiamento, English','Netherlands Antillean guilder',[['Cobalt Blue',78,'#002b7f'],['Golden Yellow',14,'#f9e814'],['Snow White',8,'#ffffff']],'Flag_of_Curacao.svg'],
+      ['Hong Kong','Territory','Asia','Hong Kong','Chinese, English','Hong Kong dollar (HKD)',[['Crimson Red',78,'#de2910'],['Snow White',22,'#ffffff']],'Flag_of_Hong_Kong.svg'],
+      ['Macau','Territory','Asia','Macau','Chinese, Portuguese','Macanese pataca (MOP)',[['Emerald Green',78,'#065f46'],['Snow White',22,'#ffffff']],'Flag_of_Macau.svg'],
+      ['Åland','Territory','Europe','Mariehamn','Swedish','Euro (EUR)',[['Cobalt Blue',66,'#0053a5'],['Golden Yellow',22,'#ffce00'],['Crimson Red',12,'#d21034']],'Flag_of_Aland.svg'],
+      ['Isle of Man','Territory','Europe','Douglas','English, Manx','British pound / Manx pound',[['Crimson Red',82,'#cf142b'],['Snow White',18,'#ffffff']],'Flag_of_the_Isle_of_Man.svg'],
+      ['Jersey','Territory','Europe','Saint Helier','English, French, Jèrriais','British pound / Jersey pound',[['Snow White',78,'#ffffff'],['Crimson Red',22,'#e11d48']],'Flag_of_Jersey.svg'],
+      ['Guernsey','Territory','Europe','Saint Peter Port','English, French, Guernésiais','British pound / Guernsey pound',[['Snow White',78,'#ffffff'],['Crimson Red',14,'#e8112d'],['Golden Yellow',8,'#f9dd16']],'Flag_of_Guernsey.svg']
     ];
 
+    // [name, region, capital, languages, currency, colors] with accurate real flag colors
     const WORLD_197 = [
-      ['Afghanistan','Asia','Kabul','Pashto, Dari','Afghan afghani (AFN)'],
-      ['Albania','Europe','Tirana','Albanian','Albanian lek (ALL)'],
-      ['Algeria','Africa','Algiers','Arabic, Tamazight','Algerian dinar (DZD)'],
-      ['Andorra','Europe','Andorra la Vella','Catalan','Euro (EUR)'],
-      ['Angola','Africa','Luanda','Portuguese','Angolan kwanza (AOA)'],
-      ['Antigua and Barbuda','Americas','Saint John\'s','English','East Caribbean dollar (XCD)'],
-      ['Argentina','Americas','Buenos Aires','Spanish','Argentine peso (ARS)'],
-      ['Armenia','Asia','Yerevan','Armenian','Armenian dram (AMD)'],
-      ['Australia','Oceania','Canberra','English','Australian dollar (AUD)'],
-      ['Austria','Europe','Vienna','German','Euro (EUR)'],
-      ['Azerbaijan','Asia','Baku','Azerbaijani','Azerbaijani manat (AZN)'],
-      ['Bahamas','Americas','Nassau','English','Bahamian dollar (BSD)'],
-      ['Bahrain','Asia','Manama','Arabic','Bahraini dinar (BHD)'],
-      ['Bangladesh','Asia','Dhaka','Bengali','Bangladeshi taka (BDT)'],
-      ['Barbados','Americas','Bridgetown','English','Barbadian dollar (BBD)'],
-      ['Belarus','Europe','Minsk','Belarusian, Russian','Belarusian ruble (BYN)'],
-      ['Belgium','Europe','Brussels','Dutch, French, German','Euro (EUR)'],
-      ['Belize','Americas','Belmopan','English','Belize dollar (BZD)'],
-      ['Benin','Africa','Porto-Novo','French','West African CFA franc (XOF)'],
-      ['Bhutan','Asia','Thimphu','Dzongkha','Bhutanese ngultrum (BTN)'],
-      ['Bolivia','Americas','Sucre / La Paz','Spanish, Quechua, Aymara','Bolivian boliviano (BOB)'],
-      ['Bosnia and Herzegovina','Europe','Sarajevo','Bosnian, Croatian, Serbian','Convertible mark (BAM)'],
-      ['Botswana','Africa','Gaborone','English, Tswana','Botswana pula (BWP)'],
-      ['Brazil','Americas','Brasília','Portuguese','Brazilian real (BRL)'],
-      ['Brunei','Asia','Bandar Seri Begawan','Malay','Brunei dollar (BND)'],
-      ['Bulgaria','Europe','Sofia','Bulgarian','Bulgarian lev (BGN)'],
-      ['Burkina Faso','Africa','Ouagadougou','French','West African CFA franc (XOF)'],
-      ['Burundi','Africa','Gitega','Kirundi, French, English','Burundian franc (BIF)'],
-      ['Cabo Verde','Africa','Praia','Portuguese','Cape Verdean escudo (CVE)'],
-      ['Cambodia','Asia','Phnom Penh','Khmer','Cambodian riel (KHR)'],
-      ['Cameroon','Africa','Yaoundé','French, English','Central African CFA franc (XAF)'],
-      ['Canada','Americas','Ottawa','English, French','Canadian dollar (CAD)'],
-      ['Central African Republic','Africa','Bangui','Sango, French','Central African CFA franc (XAF)'],
-      ['Chad','Africa','N\'Djamena','French, Arabic','Central African CFA franc (XAF)'],
-      ['Chile','Americas','Santiago','Spanish','Chilean peso (CLP)'],
-      ['China','Asia','Beijing','Mandarin Chinese','Renminbi yuan (CNY)'],
-      ['Colombia','Americas','Bogotá','Spanish','Colombian peso (COP)'],
-      ['Comoros','Africa','Moroni','Comorian, Arabic, French','Comorian franc (KMF)'],
-      ['Congo, Democratic Republic of the','Africa','Kinshasa','French','Congolese franc (CDF)'],
-      ['Congo, Republic of the','Africa','Brazzaville','French','Central African CFA franc (XAF)'],
-      ['Costa Rica','Americas','San José','Spanish','Costa Rican colón (CRC)'],
-      ['Croatia','Europe','Zagreb','Croatian','Euro (EUR)'],
-      ['Cuba','Americas','Havana','Spanish','Cuban peso (CUP)'],
-      ['Cyprus','Europe','Nicosia','Greek, Turkish','Euro (EUR)'],
-      ['Czechia','Europe','Prague','Czech','Czech koruna (CZK)'],
-      ['Denmark','Europe','Copenhagen','Danish','Danish krone (DKK)'],
-      ['Djibouti','Africa','Djibouti','Arabic, French','Djiboutian franc (DJF)'],
-      ['Dominica','Americas','Roseau','English','East Caribbean dollar (XCD)'],
-      ['Dominican Republic','Americas','Santo Domingo','Spanish','Dominican peso (DOP)'],
-      ['Ecuador','Americas','Quito','Spanish','United States dollar (USD)'],
-      ['Egypt','Africa','Cairo','Arabic','Egyptian pound (EGP)'],
-      ['El Salvador','Americas','San Salvador','Spanish','United States dollar (USD)'],
-      ['Equatorial Guinea','Africa','Malabo','Spanish, French, Portuguese','Central African CFA franc (XAF)'],
-      ['Eritrea','Africa','Asmara','Tigrinya, Arabic, English','Eritrean nakfa (ERN)'],
-      ['Estonia','Europe','Tallinn','Estonian','Euro (EUR)'],
-      ['Eswatini','Africa','Mbabane / Lobamba','Swazi, English','Swazi lilangeni (SZL)'],
-      ['Ethiopia','Africa','Addis Ababa','Amharic','Ethiopian birr (ETB)'],
-      ['Fiji','Oceania','Suva','English, Fijian, Hindi','Fijian dollar (FJD)'],
-      ['Finland','Europe','Helsinki','Finnish, Swedish','Euro (EUR)'],
-      ['France','Europe','Paris','French','Euro (EUR)'],
-      ['Gabon','Africa','Libreville','French','Central African CFA franc (XAF)'],
-      ['Gambia','Africa','Banjul','English','Gambian dalasi (GMD)'],
-      ['Georgia','Asia','Tbilisi','Georgian','Georgian lari (GEL)'],
-      ['Germany','Europe','Berlin','German','Euro (EUR)'],
-      ['Ghana','Africa','Accra','English','Ghanaian cedi (GHS)'],
-      ['Greece','Europe','Athens','Greek','Euro (EUR)'],
-      ['Grenada','Americas','Saint George\'s','English','East Caribbean dollar (XCD)'],
-      ['Guatemala','Americas','Guatemala City','Spanish','Guatemalan quetzal (GTQ)'],
-      ['Guinea','Africa','Conakry','French','Guinean franc (GNF)'],
-      ['Guinea-Bissau','Africa','Bissau','Portuguese','West African CFA franc (XOF)'],
-      ['Guyana','Americas','Georgetown','English','Guyanese dollar (GYD)'],
-      ['Haiti','Americas','Port-au-Prince','Haitian Creole, French','Haitian gourde (HTG)'],
-      ['Honduras','Americas','Tegucigalpa','Spanish','Honduran lempira (HNL)'],
-      ['Hungary','Europe','Budapest','Hungarian','Hungarian forint (HUF)'],
-      ['Iceland','Europe','Reykjavík','Icelandic','Icelandic króna (ISK)'],
-      ['India','Asia','New Delhi','Hindi, English','Indian rupee (INR)'],
-      ['Indonesia','Asia','Jakarta','Indonesian','Indonesian rupiah (IDR)'],
-      ['Iran','Asia','Tehran','Persian','Iranian rial (IRR)'],
-      ['Iraq','Asia','Baghdad','Arabic, Kurdish','Iraqi dinar (IQD)'],
-      ['Ireland','Europe','Dublin','Irish, English','Euro (EUR)'],
-      ['Israel','Asia','Jerusalem','Hebrew, Arabic','Israeli new shekel (ILS)'],
-      ['Italy','Europe','Rome','Italian','Euro (EUR)'],
-      ['Jamaica','Americas','Kingston','English','Jamaican dollar (JMD)'],
-      ['Japan','Asia','Tokyo','Japanese','Japanese yen (JPY)'],
-      ['Jordan','Asia','Amman','Arabic','Jordanian dinar (JOD)'],
-      ['Kazakhstan','Asia','Astana','Kazakh, Russian','Kazakhstani tenge (KZT)'],
-      ['Kenya','Africa','Nairobi','English, Swahili','Kenyan shilling (KES)'],
-      ['Kiribati','Oceania','Tarawa','English, Gilbertese','Australian dollar (AUD)'],
-      ['Korea, North','Asia','Pyongyang','Korean','North Korean won (KPW)'],
-      ['Korea, South','Asia','Seoul','Korean','South Korean won (KRW)'],
-      ['Kuwait','Asia','Kuwait City','Arabic','Kuwaiti dinar (KWD)'],
-      ['Kyrgyzstan','Asia','Bishkek','Kyrgyz, Russian','Kyrgyzstani som (KGS)'],
-      ['Laos','Asia','Vientiane','Lao','Lao kip (LAK)'],
-      ['Latvia','Europe','Riga','Latvian','Euro (EUR)'],
-      ['Lebanon','Asia','Beirut','Arabic','Lebanese pound (LBP)'],
-      ['Lesotho','Africa','Maseru','Sesotho, English','Lesotho loti (LSL)'],
-      ['Liberia','Africa','Monrovia','English','Liberian dollar (LRD)'],
-      ['Libya','Africa','Tripoli','Arabic','Libyan dinar (LYD)'],
-      ['Liechtenstein','Europe','Vaduz','German','Swiss franc (CHF)'],
-      ['Lithuania','Europe','Vilnius','Lithuanian','Euro (EUR)'],
-      ['Luxembourg','Europe','Luxembourg','Luxembourgish, French, German','Euro (EUR)'],
-      ['Madagascar','Africa','Antananarivo','Malagasy, French','Malagasy ariary (MGA)'],
-      ['Malawi','Africa','Lilongwe','English, Chichewa','Malawian kwacha (MWK)'],
-      ['Malaysia','Asia','Kuala Lumpur','Malay','Malaysian ringgit (MYR)'],
-      ['Maldives','Asia','Malé','Dhivehi','Maldivian rufiyaa (MVR)'],
-      ['Mali','Africa','Bamako','French','West African CFA franc (XOF)'],
-      ['Malta','Europe','Valletta','Maltese, English','Euro (EUR)'],
-      ['Marshall Islands','Oceania','Majuro','Marshallese, English','United States dollar (USD)'],
-      ['Mauritania','Africa','Nouakchott','Arabic','Mauritanian ouguiya (MRU)'],
-      ['Mauritius','Africa','Port Louis','English, French','Mauritian rupee (MUR)'],
-      ['Mexico','Americas','Mexico City','Spanish','Mexican peso (MXN)'],
-      ['Micronesia','Oceania','Palikir','English','United States dollar (USD)'],
-      ['Moldova','Europe','Chișinău','Romanian','Moldovan leu (MDL)'],
-      ['Monaco','Europe','Monaco','French','Euro (EUR)'],
-      ['Mongolia','Asia','Ulaanbaatar','Mongolian','Mongolian tögrög (MNT)'],
-      ['Montenegro','Europe','Podgorica','Montenegrin','Euro (EUR)'],
-      ['Morocco','Africa','Rabat','Arabic, Amazigh','Moroccan dirham (MAD)'],
-      ['Mozambique','Africa','Maputo','Portuguese','Mozambican metical (MZN)'],
-      ['Myanmar','Asia','Naypyidaw','Burmese','Burmese kyat (MMK)'],
-      ['Namibia','Africa','Windhoek','English','Namibian dollar (NAD)'],
-      ['Nauru','Oceania','Yaren','Nauruan, English','Australian dollar (AUD)'],
-      ['Nepal','Asia','Kathmandu','Nepali','Nepalese rupee (NPR)'],
-      ['Netherlands','Europe','Amsterdam','Dutch','Euro (EUR)'],
-      ['New Zealand','Oceania','Wellington','English, Māori','New Zealand dollar (NZD)'],
-      ['Nicaragua','Americas','Managua','Spanish','Nicaraguan córdoba (NIO)'],
-      ['Niger','Africa','Niamey','French','West African CFA franc (XOF)'],
-      ['Nigeria','Africa','Abuja','English','Nigerian naira (NGN)'],
-      ['North Macedonia','Europe','Skopje','Macedonian','Macedonian denar (MKD)'],
-      ['Norway','Europe','Oslo','Norwegian','Norwegian krone (NOK)'],
-      ['Oman','Asia','Muscat','Arabic','Omani rial (OMR)'],
-      ['Pakistan','Asia','Islamabad','Urdu, English','Pakistani rupee (PKR)'],
-      ['Palau','Oceania','Ngerulmud','Palauan, English','United States dollar (USD)'],
-      ['Panama','Americas','Panama City','Spanish','Panamanian balboa / USD'],
-      ['Papua New Guinea','Oceania','Port Moresby','English, Tok Pisin, Hiri Motu','Papua New Guinean kina (PGK)'],
-      ['Paraguay','Americas','Asunción','Spanish, Guaraní','Paraguayan guaraní (PYG)'],
-      ['Peru','Americas','Lima','Spanish, Quechua, Aymara','Peruvian sol (PEN)'],
-      ['Philippines','Asia','Manila','Filipino, English','Philippine peso (PHP)'],
-      ['Poland','Europe','Warsaw','Polish','Polish złoty (PLN)'],
-      ['Portugal','Europe','Lisbon','Portuguese','Euro (EUR)'],
-      ['Qatar','Asia','Doha','Arabic','Qatari riyal (QAR)'],
-      ['Romania','Europe','Bucharest','Romanian','Romanian leu (RON)'],
-      ['Russia','Europe','Moscow','Russian','Russian ruble (RUB)'],
-      ['Rwanda','Africa','Kigali','Kinyarwanda, French, English, Swahili','Rwandan franc (RWF)'],
-      ['Saint Kitts and Nevis','Americas','Basseterre','English','East Caribbean dollar (XCD)'],
-      ['Saint Lucia','Americas','Castries','English','East Caribbean dollar (XCD)'],
-      ['Saint Vincent and the Grenadines','Americas','Kingstown','English','East Caribbean dollar (XCD)'],
-      ['Samoa','Oceania','Apia','Samoan, English','Samoan tālā (WST)'],
-      ['San Marino','Europe','San Marino','Italian','Euro (EUR)'],
-      ['Sao Tome and Principe','Africa','São Tomé','Portuguese','São Tomé and Príncipe dobra (STN)'],
-      ['Saudi Arabia','Asia','Riyadh','Arabic','Saudi riyal (SAR)'],
-      ['Senegal','Africa','Dakar','French','West African CFA franc (XOF)'],
-      ['Serbia','Europe','Belgrade','Serbian','Serbian dinar (RSD)'],
-      ['Seychelles','Africa','Victoria','Seychellois Creole, English, French','Seychellois rupee (SCR)'],
-      ['Sierra Leone','Africa','Freetown','English','Sierra Leonean leone (SLE)'],
-      ['Singapore','Asia','Singapore','English, Malay, Mandarin, Tamil','Singapore dollar (SGD)'],
-      ['Slovakia','Europe','Bratislava','Slovak','Euro (EUR)'],
-      ['Slovenia','Europe','Ljubljana','Slovenian','Euro (EUR)'],
-      ['Solomon Islands','Oceania','Honiara','English','Solomon Islands dollar (SBD)'],
-      ['Somalia','Africa','Mogadishu','Somali, Arabic','Somali shilling (SHS)'],
-      ['South Africa','Africa','Pretoria / Cape Town / Bloemfontein','11 official languages','South African rand (ZAR)'],
-      ['South Sudan','Africa','Juba','English','South Sudanese pound (SSP)'],
-      ['Spain','Europe','Madrid','Spanish','Euro (EUR)'],
-      ['Sri Lanka','Asia','Sri Jayawardenepura Kotte / Colombo','Sinhala, Tamil','Sri Lankan rupee (LKR)'],
-      ['Sudan','Africa','Khartoum','Arabic, English','Sudanese pound (SDG)'],
-      ['Suriname','Americas','Paramaribo','Dutch','Surinamese dollar (SRD)'],
-      ['Sweden','Europe','Stockholm','Swedish','Swedish krona (SEK)'],
-      ['Switzerland','Europe','Bern','German, French, Italian, Romansh','Swiss franc (CHF)'],
-      ['Syria','Asia','Damascus','Arabic','Syrian pound (SYP)'],
-      ['Tajikistan','Asia','Dushanbe','Tajik','Tajikistani somoni (TJS)'],
-      ['Tanzania','Africa','Dodoma','Swahili, English','Tanzanian shilling (TZS)'],
-      ['Thailand','Asia','Bangkok','Thai','Thai baht (THB)'],
-      ['Timor-Leste','Asia','Dili','Tetum, Portuguese','United States dollar (USD)'],
-      ['Togo','Africa','Lomé','French','West African CFA franc (XOF)'],
-      ['Tonga','Oceania','Nukuʻalofa','Tongan, English','Tongan paʻanga (TOP)'],
-      ['Trinidad and Tobago','Americas','Port of Spain','English','Trinidad and Tobago dollar (TTD)'],
-      ['Tunisia','Africa','Tunis','Arabic','Tunisian dinar (TND)'],
-      ['Turkey','Asia','Ankara','Turkish','Turkish lira (TRY)'],
-      ['Turkmenistan','Asia','Ashgabat','Turkmen','Turkmenistani manat (TMT)'],
-      ['Tuvalu','Oceania','Funafuti','Tuvaluan, English','Australian dollar (AUD)'],
-      ['Uganda','Africa','Kampala','English, Swahili','Ugandan shilling (UGX)'],
-      ['Ukraine','Europe','Kyiv','Ukrainian','Ukrainian hryvnia (UAH)'],
-      ['United Arab Emirates','Asia','Abu Dhabi','Arabic','UAE dirham (AED)'],
-      ['United Kingdom','Europe','London','English','Pound sterling (GBP)'],
-      ['United States','Americas','Washington, D.C.','English','United States dollar (USD)'],
-      ['Uruguay','Americas','Montevideo','Spanish','Uruguayan peso (UYU)'],
-      ['Uzbekistan','Asia','Tashkent','Uzbek','Uzbekistani soʻm (UZS)'],
-      ['Vanuatu','Oceania','Port Vila','Bislama, English, French','Vanuatu vatu (VUV)'],
-      ['Vatican City','Europe','Vatican City','Italian, Latin','Euro (EUR)'],
-      ['Venezuela','Americas','Caracas','Spanish','Venezuelan bolívar (VES)'],
-      ['Vietnam','Asia','Hanoi','Vietnamese','Vietnamese đồng (VND)'],
-      ['Yemen','Asia','Sana\'a','Arabic','Yemeni rial (YER)'],
-      ['Zambia','Africa','Lusaka','English','Zambian kwacha (ZMW)'],
-      ['Zimbabwe','Africa','Harare','16 official languages','Zimbabwe Gold (ZWG)'],
-      ['Palestine','Asia','Jerusalem / Ramallah','Arabic','Israeli new shekel / Jordanian dinar'],
-      ['Taiwan','Asia','Taipei','Mandarin Chinese','New Taiwan dollar (TWD)'],
-      ['Kosovo','Europe','Pristina','Albanian, Serbian','Euro (EUR)']
+      ['Afghanistan','Asia','Kabul','Pashto, Dari','Afghan afghani (AFN)',[['Jet Black',34,'#111111'],['Crimson Red',33,'#d32011'],['Emerald Green',33,'#007a36']]],
+      ['Albania','Europe','Tirana','Albanian','Albanian lek (ALL)',[['Crimson Red',86,'#d81e05'],['Jet Black',14,'#111111']]],
+      ['Algeria','Africa','Algiers','Arabic, Tamazight','Algerian dinar (DZD)',[['Emerald Green',46,'#006233'],['Snow White',44,'#ffffff'],['Crimson Red',10,'#d21034']]],
+      ['Andorra','Europe','Andorra la Vella','Catalan','Euro (EUR)',[['Royal Blue',34,'#10069f'],['Golden Yellow',33,'#fedd00'],['Crimson Red',33,'#d50032']]],
+      ['Angola','Africa','Luanda','Portuguese','Angolan kwanza (AOA)',[['Crimson Red',50,'#cc092f'],['Jet Black',42,'#000000'],['Golden Yellow',8,'#ffcb00']]],
+      ['Antigua and Barbuda','Americas','Saint John\'s','English','East Caribbean dollar (XCD)',[['Crimson Red',52,'#ce1126'],['Jet Black',22,'#000000'],['Sky Blue',14,'#0072c6'],['Snow White',12,'#ffffff']]],
+      ['Argentina','Americas','Buenos Aires','Spanish','Argentine peso (ARS)',[['Sky Blue',64,'#74acdf'],['Snow White',32,'#ffffff'],['Golden Yellow',4,'#f6b40e']]],
+      ['Armenia','Asia','Yerevan','Armenian','Armenian dram (AMD)',[['Crimson Red',34,'#d90012'],['Royal Blue',33,'#0033a0'],['Amber Gold',33,'#f2a800']]],
+      ['Australia','Oceania','Canberra','English','Australian dollar (AUD)',[['Navy Blue',74,'#00008b'],['Snow White',16,'#ffffff'],['Crimson Red',10,'#e31837']]],
+      ['Austria','Europe','Vienna','German','Euro (EUR)',[['Crimson Red',67,'#ed2939'],['Snow White',33,'#ffffff']]],
+      ['Azerbaijan','Asia','Baku','Azerbaijani','Azerbaijani manat (AZN)',[['Sky Blue',34,'#0092bc'],['Crimson Red',33,'#e4002b'],['Emerald Green',33,'#00af66']]],
+      ['Bahamas','Americas','Nassau','English','Bahamian dollar (BSD)',[['Aquamarine',58,'#00abc9'],['Golden Yellow',28,'#fae042'],['Jet Black',14,'#000000']]],
+      ['Bahrain','Asia','Manama','Arabic','Bahraini dinar (BHD)',[['Crimson Red',72,'#ce1126'],['Snow White',28,'#ffffff']]],
+      ['Bangladesh','Asia','Dhaka','Bengali','Bangladeshi taka (BDT)',[['Bottle Green',78,'#006a4e'],['Crimson Red',22,'#f42a41']]],
+      ['Barbados','Americas','Bridgetown','English','Barbadian dollar (BBD)',[['Ultramarine',64,'#00267f'],['Golden Yellow',28,'#ffc726'],['Jet Black',8,'#000000']]],
+      ['Belarus','Europe','Minsk','Belarusian, Russian','Belarusian ruble (BYN)',[['Crimson Red',60,'#c8313e'],['Emerald Green',30,'#4aa657'],['Snow White',10,'#ffffff']]],
+      ['Belgium','Europe','Brussels','Dutch, French, German','Euro (EUR)',[['Jet Black',34,'#000000'],['Golden Yellow',33,'#ffd90c'],['Crimson Red',33,'#f31830']]],
+      ['Belize','Americas','Belmopan','English','Belize dollar (BZD)',[['Royal Blue',76,'#171696'],['Crimson Red',14,'#d90f19'],['Snow White',10,'#ffffff']]],
+      ['Benin','Africa','Porto-Novo','French','West African CFA franc (XOF)',[['Emerald Green',40,'#008751'],['Golden Yellow',30,'#fcd116'],['Crimson Red',30,'#e8112d']]],
+      ['Bhutan','Asia','Thimphu','Dzongkha','Bhutanese ngultrum (BTN)',[['Amber Gold',48,'#ff4e12'],['Crimson Red',44,'#ffd520'],['Snow White',8,'#ffffff']]],
+      ['Bolivia','Americas','Sucre / La Paz','Spanish, Quechua, Aymara','Bolivian boliviano (BOB)',[['Crimson Red',34,'#d52b1e'],['Golden Yellow',33,'#f9e300'],['Emerald Green',33,'#007934']]],
+      ['Bosnia and Herzegovina','Europe','Sarajevo','Bosnian, Croatian, Serbian','Convertible mark (BAM)',[['Royal Blue',62,'#002395'],['Golden Yellow',24,'#fecb00'],['Snow White',14,'#ffffff']]],
+      ['Botswana','Africa','Gaborone','English, Tswana','Botswana pula (BWP)',[['Sky Blue',74,'#6da9e9'],['Jet Black',16,'#000000'],['Snow White',10,'#ffffff']]],
+      ['Brazil','Americas','Brasília','Portuguese','Brazilian real (BRL)',[['Emerald Green',64,'#009c3b'],['Golden Yellow',22,'#ffdf00'],['Royal Blue',14,'#002776']]],
+      ['Brunei','Asia','Bandar Seri Begawan','Malay','Brunei dollar (BND)',[['Golden Yellow',52,'#f7e017'],['Snow White',24,'#ffffff'],['Jet Black',12,'#000000'],['Crimson Red',12,'#cf1126']]],
+      ['Bulgaria','Europe','Sofia','Bulgarian','Bulgarian lev (BGN)',[['Snow White',34,'#ffffff'],['Emerald Green',33,'#00966e'],['Crimson Red',33,'#d62612']]],
+      ['Burkina Faso','Africa','Ouagadougou','French','West African CFA franc (XOF)',[['Crimson Red',46,'#ef2b2d'],['Emerald Green',46,'#009e49'],['Golden Yellow',8,'#fcd116']]],
+      ['Burundi','Africa','Gitega','Kirundi, French, English','Burundian franc (BIF)',[['Crimson Red',42,'#ce1126'],['Emerald Green',42,'#1eb53a'],['Snow White',16,'#ffffff']]],
+      ['Cabo Verde','Africa','Praia','Portuguese','Cape Verdean escudo (CVE)',[['Royal Blue',68,'#003893'],['Snow White',16,'#ffffff'],['Crimson Red',8,'#cf2027'],['Golden Yellow',8,'#f7d116']]],
+      ['Cambodia','Asia','Phnom Penh','Khmer','Cambodian riel (KHR)',[['Royal Blue',52,'#032ea1'],['Crimson Red',38,'#e00025'],['Snow White',10,'#ffffff']]],
+      ['Cameroon','Africa','Yaoundé','French, English','Central African CFA franc (XAF)',[['Emerald Green',34,'#007a5e'],['Crimson Red',33,'#ce1126'],['Golden Yellow',33,'#fcd116']]],
+      ['Canada','Americas','Ottawa','English, French','Canadian dollar (CAD)',[['Crimson Red',50,'#ff0000'],['Snow White',50,'#ffffff']]],
+      ['Central African Republic','Africa','Bangui','Sango, French','Central African CFA franc (XAF)',[['Royal Blue',24,'#003082'],['Snow White',20,'#ffffff'],['Emerald Green',20,'#289728'],['Golden Yellow',20,'#ffce00'],['Crimson Red',16,'#d21034']]],
+      ['Chad','Africa','N\'Djamena','French, Arabic','Central African CFA franc (XAF)',[['Navy Blue',34,'#002664'],['Golden Yellow',33,'#fecb00'],['Crimson Red',33,'#c60c30']]],
+      ['Chile','Americas','Santiago','Spanish','Chilean peso (CLP)',[['Crimson Red',50,'#d52b1e'],['Snow White',34,'#ffffff'],['Navy Blue',16,'#0039a6']]],
+      ['China','Asia','Beijing','Mandarin Chinese','Renminbi yuan (CNY)',[['Crimson Red',86,'#de2910'],['Golden Yellow',14,'#ffde00']]],
+      ['Colombia','Americas','Bogotá','Spanish','Colombian peso (COP)',[['Golden Yellow',50,'#fcd116'],['Royal Blue',25,'#003893'],['Crimson Red',25,'#ce1126']]],
+      ['Comoros','Africa','Moroni','Comorian, Arabic, French','Comorian franc (KMF)',[['Golden Yellow',24,'#ffc61e'],['Snow White',24,'#ffffff'],['Crimson Red',22,'#c60c30'],['Royal Blue',20,'#3a75c4'],['Emerald Green',10,'#3d8e33']]],
+      ['Congo, Democratic Republic of the','Africa','Kinshasa','French','Congolese franc (CDF)',[['Sky Blue',68,'#007fff'],['Golden Yellow',18,'#f7d618'],['Crimson Red',14,'#ce1021']]],
+      ['Congo, Republic of the','Africa','Brazzaville','French','Central African CFA franc (XAF)',[['Emerald Green',42,'#009543'],['Golden Yellow',28,'#fbde4a'],['Crimson Red',30,'#dc241f']]],
+      ['Costa Rica','Americas','San José','Spanish','Costa Rican colón (CRC)',[['Royal Blue',34,'#002b7f'],['Snow White',34,'#ffffff'],['Crimson Red',32,'#ce1126']]],
+      ['Croatia','Europe','Zagreb','Croatian','Euro (EUR)',[['Crimson Red',34,'#ff0000'],['Snow White',33,'#ffffff'],['Royal Blue',33,'#171796']]],
+      ['Cuba','Americas','Havana','Spanish','Cuban peso (CUP)',[['Royal Blue',48,'#002a8f'],['Snow White',34,'#ffffff'],['Crimson Red',18,'#cf142b']]],
+      ['Cyprus','Europe','Nicosia','Greek, Turkish','Euro (EUR)',[['Snow White',82,'#ffffff'],['Copper Gold',12,'#d47600'],['Olive Green',6,'#4e5b31']]],
+      ['Czechia','Europe','Prague','Czech','Czech koruna (CZK)',[['Snow White',36,'#ffffff'],['Crimson Red',36,'#d7141a'],['Royal Blue',28,'#11457e']]],
+      ['Denmark','Europe','Copenhagen','Danish','Danish krone (DKK)',[['Crimson Red',72,'#c60c30'],['Snow White',28,'#ffffff']]],
+      ['Djibouti','Africa','Djibouti','Arabic, French','Djiboutian franc (DJF)',[['Sky Blue',42,'#6ab2e7'],['Emerald Green',42,'#12ad2b'],['Snow White',10,'#ffffff'],['Crimson Red',6,'#d7141a']]],
+      ['Dominica','Americas','Roseau','English','East Caribbean dollar (XCD)',[['Emerald Green',68,'#006b3f'],['Golden Yellow',12,'#fcd116'],['Jet Black',10,'#000000'],['Crimson Red',10,'#d41c30']]],
+      ['Dominican Republic','Americas','Santo Domingo','Spanish','Dominican peso (DOP)',[['Royal Blue',38,'#002d62'],['Crimson Red',38,'#ce1126'],['Snow White',24,'#ffffff']]],
+      ['Ecuador','Americas','Quito','Spanish','United States dollar (USD)',[['Golden Yellow',50,'#ffd100'],['Royal Blue',25,'#0033a0'],['Crimson Red',25,'#ef3340']]],
+      ['Egypt','Africa','Cairo','Arabic','Egyptian pound (EGP)',[['Crimson Red',34,'#c8102e'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
+      ['El Salvador','Americas','San Salvador','Spanish','United States dollar (USD)',[['Royal Blue',66,'#0f47af'],['Snow White',34,'#ffffff']]],
+      ['Equatorial Guinea','Africa','Malabo','Spanish, French, Portuguese','Central African CFA franc (XAF)',[['Emerald Green',34,'#3e9a04'],['Snow White',33,'#ffffff'],['Crimson Red',33,'#e32118']]],
+      ['Eritrea','Africa','Asmara','Tigrinya, Arabic, English','Eritrean nakfa (ERN)',[['Emerald Green',38,'#4189dd'],['Crimson Red',38,'#ea0437'],['Golden Yellow',24,'#eaa41d']]],
+      ['Estonia','Europe','Tallinn','Estonian','Euro (EUR)',[['Cobalt Blue',34,'#0072ce'],['Jet Black',33,'#000000'],['Snow White',33,'#ffffff']]],
+      ['Eswatini','Africa','Mbabane / Lobamba','Swazi, English','Swazi lilangeni (SZL)',[['Cobalt Blue',44,'#3e5eb9'],['Crimson Red',34,'#b11623'],['Golden Yellow',22,'#ffd900']]],
+      ['Ethiopia','Africa','Addis Ababa','Amharic','Ethiopian birr (ETB)',[['Emerald Green',34,'#078930'],['Golden Yellow',33,'#fcdd09'],['Crimson Red',33,'#da121a']]],
+      ['Fiji','Oceania','Suva','English, Fijian, Hindi','Fijian dollar (FJD)',[['Sky Blue',74,'#68bfe5'],['Snow White',16,'#ffffff'],['Crimson Red',10,'#ce1126']]],
+      ['Finland','Europe','Helsinki','Finnish, Swedish','Euro (EUR)',[['Snow White',68,'#ffffff'],['Royal Blue',32,'#003580']]],
+      ['France','Europe','Paris','French','Euro (EUR)',[['Royal Blue',34,'#002654'],['Snow White',33,'#ffffff'],['Crimson Red',33,'#ed2939']]],
+      ['Gabon','Africa','Libreville','French','Central African CFA franc (XAF)',[['Emerald Green',34,'#009e60'],['Golden Yellow',33,'#fcd116'],['Royal Blue',33,'#3a75c4']]],
+      ['Gambia','Africa','Banjul','English','Gambian dalasi (GMD)',[['Crimson Red',34,'#ce1126'],['Royal Blue',34,'#0c1c8c'],['Emerald Green',32,'#3a7728']]],
+      ['Georgia','Asia','Tbilisi','Georgian','Georgian lari (GEL)',[['Snow White',78,'#ffffff'],['Crimson Red',22,'#ff0000']]],
+      ['Germany','Europe','Berlin','German','Euro (EUR)',[['Jet Black',34,'#000000'],['Crimson Red',33,'#dd0000'],['Golden Yellow',33,'#ffce00']]],
+      ['Ghana','Africa','Accra','English','Ghanaian cedi (GHS)',[['Crimson Red',34,'#ce1126'],['Golden Yellow',33,'#fcd116'],['Emerald Green',33,'#006b3f']]],
+      ['Greece','Europe','Athens','Greek','Euro (EUR)',[['Royal Blue',56,'#0d5eaf'],['Snow White',44,'#ffffff']]],
+      ['Grenada','Americas','Saint George\'s','English','East Caribbean dollar (XCD)',[['Crimson Red',44,'#ce1126'],['Golden Yellow',32,'#fcd116'],['Emerald Green',24,'#007a5e']]],
+      ['Guatemala','Americas','Guatemala City','Spanish','Guatemalan quetzal (GTQ)',[['Sky Blue',66,'#4997d0'],['Snow White',34,'#ffffff']]],
+      ['Guinea','Africa','Conakry','French','Guinean franc (GNF)',[['Crimson Red',34,'#ce1126'],['Golden Yellow',33,'#fcd116'],['Emerald Green',33,'#009460']]],
+      ['Guinea-Bissau','Africa','Bissau','Portuguese','West African CFA franc (XOF)',[['Golden Yellow',38,'#fcd116'],['Emerald Green',32,'#009e49'],['Crimson Red',30,'#ce1126']]],
+      ['Guyana','Americas','Georgetown','English','Guyanese dollar (GYD)',[['Emerald Green',54,'#009e49'],['Golden Yellow',26,'#fcd116'],['Crimson Red',20,'#ce1126']]],
+      ['Haiti','Americas','Port-au-Prince','Haitian Creole, French','Haitian gourde (HTG)',[['Royal Blue',46,'#00209f'],['Crimson Red',46,'#d21034'],['Snow White',8,'#ffffff']]],
+      ['Honduras','Americas','Tegucigalpa','Spanish','Honduran lempira (HNL)',[['Turquoise Blue',66,'#0073cf'],['Snow White',34,'#ffffff']]],
+      ['Hungary','Europe','Budapest','Hungarian','Hungarian forint (HUF)',[['Crimson Red',34,'#cd2a3e'],['Snow White',33,'#ffffff'],['Emerald Green',33,'#436f4d']]],
+      ['Iceland','Europe','Reykjavík','Icelandic','Icelandic króna (ISK)',[['Royal Blue',68,'#02529c'],['Snow White',18,'#ffffff'],['Crimson Red',14,'#dc1e35']]],
+      ['India','Asia','New Delhi','Hindi, English','Indian rupee (INR)',[['Saffron',34,'#ff9933'],['Snow White',33,'#ffffff'],['Emerald Green',33,'#138808']]],
+      ['Indonesia','Asia','Jakarta','Indonesian','Indonesian rupiah (IDR)',[['Crimson Red',50,'#ce1126'],['Snow White',50,'#ffffff']]],
+      ['Iran','Asia','Tehran','Persian','Iranian rial (IRR)',[['Emerald Green',34,'#239f40'],['Snow White',33,'#ffffff'],['Crimson Red',33,'#da0000']]],
+      ['Iraq','Asia','Baghdad','Arabic, Kurdish','Iraqi dinar (IQD)',[['Crimson Red',34,'#ce1126'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
+      ['Ireland','Europe','Dublin','Irish, English','Euro (EUR)',[['Emerald Green',34,'#169b62'],['Snow White',33,'#ffffff'],['Amber Gold',33,'#ff883e']]],
+      ['Israel','Asia','Jerusalem','Hebrew, Arabic','Israeli new shekel (ILS)',[['Snow White',70,'#ffffff'],['Royal Blue',30,'#0038b8']]],
+      ['Italy','Europe','Rome','Italian','Euro (EUR)',[['Emerald Green',34,'#009246'],['Snow White',33,'#ffffff'],['Crimson Red',33,'#ce2b37']]],
+      ['Jamaica','Americas','Kingston','English','Jamaican dollar (JMD)',[['Emerald Green',40,'#009b3a'],['Golden Yellow',32,'#fed100'],['Jet Black',28,'#000000']]],
+      ['Japan','Asia','Tokyo','Japanese','Japanese yen (JPY)',[['Snow White',72,'#ffffff'],['Crimson Red',28,'#bc002d']]],
+      ['Jordan','Asia','Amman','Arabic','Jordanian dinar (JOD)',[['Jet Black',30,'#000000'],['Snow White',30,'#ffffff'],['Emerald Green',24,'#007a3d'],['Crimson Red',16,'#ce1126']]],
+      ['Kazakhstan','Asia','Astana','Kazakh, Russian','Kazakhstani tenge (KZT)',[['Sky Blue',86,'#00afca'],['Golden Yellow',14,'#ffc61e']]],
+      ['Kenya','Africa','Nairobi','English, Swahili','Kenyan shilling (KES)',[['Jet Black',34,'#000000'],['Crimson Red',34,'#bb0000'],['Emerald Green',24,'#006600'],['Snow White',8,'#ffffff']]],
+      ['Kiribati','Oceania','Tarawa','English, Gilbertese','Australian dollar (AUD)',[['Crimson Red',50,'#ce1126'],['Sky Blue',34,'#003f87'],['Golden Yellow',16,'#fcd116']]],
+      ['Korea, North','Asia','Pyongyang','Korean','North Korean won (KPW)',[['Royal Blue',42,'#024fa2'],['Crimson Red',38,'#ed1c27'],['Snow White',20,'#ffffff']]],
+      ['Korea, South','Asia','Seoul','Korean','South Korean won (KRW)',[['Snow White',72,'#ffffff'],['Crimson Red',14,'#cd2e3a'],['Royal Blue',14,'#0047a0']]],
+      ['Kuwait','Asia','Kuwait City','Arabic','Kuwaiti dinar (KWD)',[['Emerald Green',32,'#007a3d'],['Snow White',32,'#ffffff'],['Crimson Red',20,'#ce1126'],['Jet Black',16,'#000000']]],
+      ['Kyrgyzstan','Asia','Bishkek','Kyrgyz, Russian','Kyrgyzstani som (KGS)',[['Crimson Red',84,'#e8112d'],['Golden Yellow',16,'#ffef00']]],
+      ['Laos','Asia','Vientiane','Lao','Lao kip (LAK)',[['Crimson Red',50,'#ce1126'],['Royal Blue',34,'#002868'],['Snow White',16,'#ffffff']]],
+      ['Latvia','Europe','Riga','Latvian','Euro (EUR)',[['Crimson Red',76,'#9e3039'],['Snow White',24,'#ffffff']]],
+      ['Lebanon','Asia','Beirut','Arabic','Lebanese pound (LBP)',[['Crimson Red',50,'#ed1c24'],['Snow White',34,'#ffffff'],['Emerald Green',16,'#00a651']]],
+      ['Lesotho','Africa','Maseru','Sesotho, English','Lesotho loti (LSL)',[['Royal Blue',34,'#00209f'],['Snow White',33,'#ffffff'],['Emerald Green',33,'#009543']]],
+      ['Liberia','Africa','Monrovia','English','Liberian dollar (LRD)',[['Crimson Red',44,'#bf0a30'],['Snow White',38,'#ffffff'],['Navy Blue',18,'#002868']]],
+      ['Libya','Africa','Tripoli','Arabic','Libyan dinar (LYD)',[['Jet Black',50,'#231f20'],['Crimson Red',25,'#e70013'],['Emerald Green',25,'#009a49']]],
+      ['Liechtenstein','Europe','Vaduz','German','Swiss franc (CHF)',[['Royal Blue',46,'#002b80'],['Crimson Red',46,'#ce1126'],['Golden Yellow',8,'#ffd83d']]],
+      ['Lithuania','Europe','Vilnius','Lithuanian','Euro (EUR)',[['Golden Yellow',34,'#fdb913'],['Emerald Green',33,'#006a44'],['Crimson Red',33,'#c1272d']]],
+      ['Luxembourg','Europe','Luxembourg','Luxembourgish, French, German','Euro (EUR)',[['Crimson Red',34,'#ed2939'],['Snow White',33,'#ffffff'],['Sky Blue',33,'#00a1de']]],
+      ['Madagascar','Africa','Antananarivo','Malagasy, French','Malagasy ariary (MGA)',[['Snow White',34,'#ffffff'],['Crimson Red',33,'#fc3d32'],['Emerald Green',33,'#007e3a']]],
+      ['Malawi','Africa','Lilongwe','English, Chichewa','Malawian kwacha (MWK)',[['Jet Black',34,'#000000'],['Crimson Red',34,'#ce1126'],['Emerald Green',32,'#339e35']]],
+      ['Malaysia','Asia','Kuala Lumpur','Malay','Malaysian ringgit (MYR)',[['Crimson Red',42,'#cc0001'],['Snow White',38,'#ffffff'],['Royal Blue',20,'#010066']]],
+      ['Maldives','Asia','Malé','Dhivehi','Maldivian rufiyaa (MVR)',[['Crimson Red',66,'#d21034'],['Emerald Green',24,'#007e3a'],['Snow White',10,'#ffffff']]],
+      ['Mali','Africa','Bamako','French','West African CFA franc (XOF)',[['Emerald Green',34,'#14b53a'],['Golden Yellow',33,'#fcd116'],['Crimson Red',33,'#ce1126']]],
+      ['Malta','Europe','Valletta','Maltese, English','Euro (EUR)',[['Snow White',50,'#ffffff'],['Crimson Red',50,'#cf142b']]],
+      ['Marshall Islands','Oceania','Majuro','Marshallese, English','United States dollar (USD)',[['Royal Blue',72,'#0051a5'],['Amber Gold',14,'#dd7500'],['Snow White',14,'#ffffff']]],
+      ['Mauritania','Africa','Nouakchott','Arabic','Mauritanian ouguiya (MRU)',[['Emerald Green',78,'#00a95c'],['Golden Yellow',22,'#ffd700']]],
+      ['Mauritius','Africa','Port Louis','English, French','Mauritian rupee (MUR)',[['Crimson Red',26,'#ea2839'],['Royal Blue',26,'#1a206d'],['Golden Yellow',24,'#ffd500'],['Emerald Green',24,'#00a551']]],
+      ['Mexico','Americas','Mexico City','Spanish','Mexican peso (MXN)',[['Emerald Green',34,'#006847'],['Snow White',33,'#ffffff'],['Crimson Red',33,'#ce1126']]],
+      ['Micronesia','Oceania','Palikir','English','United States dollar (USD)',[['Sky Blue',86,'#75b2dd'],['Snow White',14,'#ffffff']]],
+      ['Moldova','Europe','Chișinău','Romanian','Moldovan leu (MDL)',[['Royal Blue',34,'#003da5'],['Golden Yellow',33,'#ffd200'],['Crimson Red',33,'#cc092f']]],
+      ['Monaco','Europe','Monaco','French','Euro (EUR)',[['Crimson Red',50,'#ce1126'],['Snow White',50,'#ffffff']]],
+      ['Mongolia','Asia','Ulaanbaatar','Mongolian','Mongolian tögrög (MNT)',[['Crimson Red',62,'#c4272f'],['Royal Blue',24,'#015197'],['Golden Yellow',14,'#f9cf02']]],
+      ['Montenegro','Europe','Podgorica','Montenegrin','Euro (EUR)',[['Crimson Red',82,'#c4032b'],['Golden Yellow',18,'#d3af37']]],
+      ['Morocco','Africa','Rabat','Arabic, Amazigh','Moroccan dirham (MAD)',[['Crimson Red',86,'#c1272d'],['Emerald Green',14,'#006233']]],
+      ['Mozambique','Africa','Maputo','Portuguese','Mozambican metical (MZN)',[['Emerald Green',32,'#007168'],['Jet Black',30,'#000000'],['Golden Yellow',22,'#fce100'],['Crimson Red',16,'#d21034']]],
+      ['Myanmar','Asia','Naypyidaw','Burmese','Burmese kyat (MMK)',[['Golden Yellow',34,'#fecb00'],['Emerald Green',33,'#34b233'],['Crimson Red',33,'#ea2839']]],
+      ['Namibia','Africa','Windhoek','English','Namibian dollar (NAD)',[['Royal Blue',42,'#003580'],['Emerald Green',36,'#009543'],['Crimson Red',14,'#d21034'],['Golden Yellow',8,'#ffce00']]],
+      ['Nauru','Oceania','Yaren','Nauruan, English','Australian dollar (AUD)',[['Royal Blue',84,'#002b7f'],['Golden Yellow',10,'#ffc61e'],['Snow White',6,'#ffffff']]],
+      ['Nepal','Asia','Kathmandu','Nepali','Nepalese rupee (NPR)',[['Crimson Red',74,'#dc143c'],['Royal Blue',26,'#003893']]],
+      ['Netherlands','Europe','Amsterdam','Dutch','Euro (EUR)',[['Crimson Red',34,'#ae1c28'],['Snow White',33,'#ffffff'],['Cobalt Blue',33,'#21468b']]],
+      ['New Zealand','Oceania','Wellington','English, Māori','New Zealand dollar (NZD)',[['Navy Blue',78,'#00247d'],['Crimson Red',12,'#cc142b'],['Snow White',10,'#ffffff']]],
+      ['Nicaragua','Americas','Managua','Spanish','Nicaraguan córdoba (NIO)',[['Royal Blue',66,'#0067c6'],['Snow White',34,'#ffffff']]],
+      ['Niger','Africa','Niamey','French','West African CFA franc (XOF)',[['Amber Gold',34,'#e05206'],['Snow White',33,'#ffffff'],['Emerald Green',33,'#0db02b']]],
+      ['Nigeria','Africa','Abuja','English','Nigerian naira (NGN)',[['Emerald Green',66,'#008751'],['Snow White',34,'#ffffff']]],
+      ['North Macedonia','Europe','Skopje','Macedonian','Macedonian denar (MKD)',[['Crimson Red',66,'#d20000'],['Golden Yellow',34,'#ffe600']]],
+      ['Norway','Europe','Oslo','Norwegian','Norwegian krone (NOK)',[['Crimson Red',68,'#ba0c2f'],['Snow White',18,'#ffffff'],['Navy Blue',14,'#00205b']]],
+      ['Oman','Asia','Muscat','Arabic','Omani rial (OMR)',[['Snow White',34,'#ffffff'],['Crimson Red',34,'#db161b'],['Emerald Green',32,'#008000']]],
+      ['Pakistan','Asia','Islamabad','Urdu, English','Pakistani rupee (PKR)',[['Emerald Green',74,'#01411c'],['Snow White',26,'#ffffff']]],
+      ['Palau','Oceania','Ngerulmud','Palauan, English','United States dollar (USD)',[['Sky Blue',74,'#4aadd6'],['Golden Yellow',26,'#ffde00']]],
+      ['Panama','Americas','Panama City','Spanish','Panamanian balboa / USD',[['Snow White',46,'#ffffff'],['Crimson Red',28,'#da121a'],['Royal Blue',26,'#072357']]],
+      ['Papua New Guinea','Oceania','Port Moresby','English, Tok Pisin, Hiri Motu','Papua New Guinean kina (PGK)',[['Crimson Red',50,'#ce1126'],['Jet Black',40,'#000000'],['Golden Yellow',10,'#fcd116']]],
+      ['Paraguay','Americas','Asunción','Spanish, Guaraní','Paraguayan guaraní (PYG)',[['Crimson Red',34,'#d52b1e'],['Snow White',33,'#ffffff'],['Royal Blue',33,'#0038a8']]],
+      ['Peru','Americas','Lima','Spanish, Quechua, Aymara','Peruvian sol (PEN)',[['Crimson Red',66,'#d91023'],['Snow White',34,'#ffffff']]],
+      ['Philippines','Asia','Manila','Filipino, English','Philippine peso (PHP)',[['Royal Blue',42,'#0038a8'],['Crimson Red',42,'#ce1126'],['Snow White',16,'#ffffff']]],
+      ['Poland','Europe','Warsaw','Polish','Polish złoty (PLN)',[['Snow White',50,'#ffffff'],['Crimson Red',50,'#dc143c']]],
+      ['Portugal','Europe','Lisbon','Portuguese','Euro (EUR)',[['Emerald Green',54,'#006600'],['Crimson Red',40,'#ff0000'],['Golden Yellow',6,'#ffcc00']]],
+      ['Qatar','Asia','Doha','Arabic','Qatari riyal (QAR)',[['Maroon',74,'#8d1b3d'],['Snow White',26,'#ffffff']]],
+      ['Romania','Europe','Bucharest','Romanian','Romanian leu (RON)',[['Royal Blue',34,'#002b7f'],['Golden Yellow',33,'#fcd116'],['Crimson Red',33,'#ce1126']]],
+      ['Russia','Europe','Moscow','Russian','Russian ruble (RUB)',[['Snow White',34,'#ffffff'],['Royal Blue',33,'#0039a6'],['Crimson Red',33,'#d52b1e']]],
+      ['Rwanda','Africa','Kigali','Kinyarwanda, French, English, Swahili','Rwandan franc (RWF)',[['Sky Blue',50,'#00a1de'],['Golden Yellow',25,'#fad201'],['Emerald Green',25,'#20603d']]],
+      ['Saint Kitts and Nevis','Americas','Basseterre','English','East Caribbean dollar (XCD)',[['Emerald Green',36,'#009e49'],['Crimson Red',36,'#ce1126'],['Golden Yellow',14,'#fcd116'],['Jet Black',14,'#000000']]],
+      ['Saint Lucia','Americas','Castries','English','East Caribbean dollar (XCD)',[['Sky Blue',76,'#6cf'],['Jet Black',12,'#000000'],['Snow White',6,'#ffffff'],['Golden Yellow',6,'#fcd116']]],
+      ['Saint Vincent and the Grenadines','Americas','Kingstown','English','East Caribbean dollar (XCD)',[['Royal Blue',46,'#0072c6'],['Golden Yellow',34,'#fcd116'],['Emerald Green',20,'#009e60']]],
+      ['Samoa','Oceania','Apia','Samoan, English','Samoan tālā (WST)',[['Crimson Red',74,'#ba0c2f'],['Navy Blue',20,'#002b7f'],['Snow White',6,'#ffffff']]],
+      ['San Marino','Europe','San Marino','Italian','Euro (EUR)',[['Snow White',50,'#ffffff'],['Sky Blue',50,'#5eb6e4']]],
+      ['Sao Tome and Principe','Africa','São Tomé','Portuguese','São Tomé and Príncipe dobra (STN)',[['Emerald Green',44,'#12ad2b'],['Golden Yellow',44,'#ffce00'],['Crimson Red',12,'#d21034']]],
+      ['Saudi Arabia','Africa','Riyadh','Arabic','Saudi riyal (SAR)',[['Emerald Green',86,'#006c35'],['Snow White',14,'#ffffff']]],
+      ['Senegal','Africa','Dakar','French','West African CFA franc (XOF)',[['Emerald Green',34,'#00853f'],['Golden Yellow',33,'#fdef42'],['Crimson Red',33,'#e31b23']]],
+      ['Serbia','Europe','Belgrade','Serbian','Serbian dinar (RSD)',[['Crimson Red',34,'#c6363c'],['Royal Blue',33,'#0c4076'],['Snow White',33,'#ffffff']]],
+      ['Seychelles','Africa','Victoria','Seychellois Creole, English, French','Seychellois rupee (SCR)',[['Royal Blue',24,'#003f87'],['Golden Yellow',22,'#fcd647'],['Crimson Red',22,'#d62828'],['Snow White',18,'#ffffff'],['Emerald Green',14,'#007a3d']]],
+      ['Sierra Leone','Africa','Freetown','English','Sierra Leonean leone (SLE)',[['Emerald Green',34,'#1eb53a'],['Snow White',33,'#ffffff'],['Cobalt Blue',33,'#0072c6']]],
+      ['Singapore','Asia','Singapore','English, Malay, Mandarin, Tamil','Singapore dollar (SGD)',[['Crimson Red',50,'#ef3340'],['Snow White',50,'#ffffff']]],
+      ['Slovakia','Europe','Bratislava','Slovak','Euro (EUR)',[['Snow White',34,'#ffffff'],['Royal Blue',33,'#0b4ea2'],['Crimson Red',33,'#ee1c25']]],
+      ['Slovenia','Europe','Ljubljana','Slovenian','Euro (EUR)',[['Snow White',34,'#ffffff'],['Royal Blue',33,'#005da4'],['Crimson Red',33,'#ed1c24']]],
+      ['Solomon Islands','Oceania','Honiara','English','Solomon Islands dollar (SBD)',[['Royal Blue',44,'#0051ba'],['Emerald Green',40,'#215b33'],['Golden Yellow',16,'#fcd116']]],
+      ['Somalia','Africa','Mogadishu','Somali, Arabic','Somali shilling (SHS)',[['Sky Blue',86,'#4189dd'],['Snow White',14,'#ffffff']]],
+      ['South Africa','Africa','Pretoria / Cape Town / Bloemfontein','11 official languages','South African rand (ZAR)',[['Emerald Green',32,'#007749'],['Crimson Red',24,'#e03c31'],['Royal Blue',24,'#001489'],['Jet Black',10,'#000000'],['Snow White',10,'#ffffff']]],
+      ['South Sudan','Africa','Juba','English','South Sudanese pound (SSP)',[['Jet Black',28,'#07090a'],['Crimson Red',28,'#da121a'],['Emerald Green',28,'#078930'],['Royal Blue',10,'#0f47af'],['Golden Yellow',6,'#fcdd09']]],
+      ['Spain','Europe','Madrid','Spanish','Euro (EUR)',[['Crimson Red',50,'#aa151b'],['Golden Yellow',50,'#f1bf00']]],
+      ['Sri Lanka','Asia','Sri Jayawardenepura Kotte / Colombo','Sinhala, Tamil','Sri Lankan rupee (LKR)',[['Amber Gold',64,'#ffbe29'],['Emerald Green',18,'#00534e'],['Crimson Red',18,'#8d153a']]],
+      ['Sudan','Africa','Khartoum','Arabic, English','Sudanese pound (SDG)',[['Crimson Red',34,'#d21034'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
+      ['Suriname','Americas','Paramaribo','Dutch','Surinamese dollar (SRD)',[['Emerald Green',44,'#377e3f'],['Crimson Red',36,'#b40a2d'],['Golden Yellow',20,'#ecc81d']]],
+      ['Sweden','Europe','Stockholm','Swedish','Swedish krona (SEK)',[['Cobalt Blue',68,'#006aa7'],['Golden Yellow',32,'#fecc00']]],
+      ['Switzerland','Europe','Bern','German, French, Italian, Romansh','Swiss franc (CHF)',[['Crimson Red',78,'#da291c'],['Snow White',22,'#ffffff']]],
+      ['Syria','Asia','Damascus','Arabic','Syrian pound (SYP)',[['Crimson Red',34,'#ce1126'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
+      ['Tajikistan','Asia','Dushanbe','Tajik','Tajikistani somoni (TJS)',[['Crimson Red',34,'#cc0000'],['Snow White',33,'#ffffff'],['Emerald Green',33,'#006600']]],
+      ['Tanzania','Africa','Dodoma','Swahili, English','Tanzanian shilling (TZS)',[['Emerald Green',42,'#1eb53a'],['Sky Blue',42,'#00a3dd'],['Golden Yellow',16,'#fcd116']]],
+      ['Thailand','Asia','Bangkok','Thai','Thai baht (THB)',[['Crimson Red',34,'#a51931'],['Snow White',32,'#ffffff'],['Navy Blue',34,'#2d2a4a']]],
+      ['Timor-Leste','Asia','Dili','Tetum, Portuguese','United States dollar (USD)',[['Crimson Red',66,'#dc241f'],['Golden Yellow',20,'#ffc726'],['Jet Black',14,'#000000']]],
+      ['Togo','Africa','Lomé','French','West African CFA franc (XOF)',[['Emerald Green',54,'#006a4e'],['Golden Yellow',36,'#ffce00'],['Crimson Red',10,'#d21034']]],
+      ['Tonga','Oceania','Nukuʻalofa','Tongan, English','Tongan paʻanga (TOP)',[['Crimson Red',82,'#c10000'],['Snow White',18,'#ffffff']]],
+      ['Trinidad and Tobago','Americas','Port of Spain','English','Trinidad and Tobago dollar (TTD)',[['Crimson Red',66,'#da1a35'],['Jet Black',22,'#000000'],['Snow White',12,'#ffffff']]],
+      ['Tunisia','Africa','Tunis','Arabic','Tunisian dinar (TND)',[['Crimson Red',82,'#e70013'],['Snow White',18,'#ffffff']]],
+      ['Turkey','Asia','Ankara','Turkish','Turkish lira (TRY)',[['Crimson Red',84,'#e30a17'],['Snow White',16,'#ffffff']]],
+      ['Turkmenistan','Asia','Ashgabat','Turkmen','Turkmenistani manat (TMT)',[['Emerald Green',78,'#00843d'],['Crimson Red',14,'#d22630'],['Golden Yellow',8,'#fdb913']]],
+      ['Tuvalu','Oceania','Funafuti','Tuvaluan, English','Australian dollar (AUD)',[['Sky Blue',74,'#5b92e5'],['Snow White',16,'#ffffff'],['Crimson Red',10,'#cf142b']]],
+      ['Uganda','Africa','Kampala','English, Swahili','Ugandan shilling (UGX)',[['Jet Black',22,'#000000'],['Golden Yellow',22,'#fcdc04'],['Crimson Red',22,'#d90000'],['Snow White',34,'#ffffff']]],
+      ['Ukraine','Europe','Kyiv','Ukrainian','Ukrainian hryvnia (UAH)',[['Royal Blue',50,'#0057b7'],['Golden Yellow',50,'#ffd700']]],
+      ['United Arab Emirates','Asia','Abu Dhabi','Arabic','UAE dirham (AED)',[['Emerald Green',26,'#00732f'],['Snow White',26,'#ffffff'],['Jet Black',26,'#000000'],['Crimson Red',22,'#ff0000']]],
+      ['United Kingdom','Europe','London','English','Pound sterling (GBP)',[['Navy Blue',52,'#012169'],['Snow White',28,'#ffffff'],['Crimson Red',20,'#c8102e']]],
+      ['United States','Americas','Washington, D.C.','English','United States dollar (USD)',[['Crimson Red',44,'#b22234'],['Snow White',34,'#ffffff'],['Navy Blue',22,'#3c3b6e']]],
+      ['Uruguay','Americas','Montevideo','Spanish','Uruguayan peso (UYU)',[['Snow White',56,'#ffffff'],['Royal Blue',36,'#0038a8'],['Golden Yellow',8,'#fcd116']]],
+      ['Uzbekistan','Asia','Tashkent','Uzbek','Uzbekistani soʻm (UZS)',[['Sky Blue',34,'#0099b5'],['Snow White',34,'#ffffff'],['Emerald Green',32,'#1eb53a']]],
+      ['Vanuatu','Oceania','Port Vila','Bislama, English, French','Vanuatu vatu (VUV)',[['Crimson Red',42,'#d21034'],['Emerald Green',42,'#009543'],['Jet Black',16,'#000000']]],
+      ['Vatican City','Europe','Vatican City','Italian, Latin','Euro (EUR)',[['Golden Yellow',50,'#ffe000'],['Snow White',50,'#ffffff']]],
+      ['Venezuela','Americas','Caracas','Spanish','Venezuelan bolívar (VES)',[['Golden Yellow',34,'#ffcc00'],['Royal Blue',33,'#00247d'],['Crimson Red',33,'#cf142b']]],
+      ['Vietnam','Asia','Hanoi','Vietnamese','Vietnamese đồng (VND)',[['Crimson Red',84,'#da251d'],['Golden Yellow',16,'#ffff00']]],
+      ['Yemen','Asia','Sana\'a','Arabic','Yemeni rial (YER)',[['Crimson Red',34,'#ce1126'],['Snow White',33,'#ffffff'],['Jet Black',33,'#000000']]],
+      ['Zambia','Africa','Lusaka','English','Zambian kwacha (ZMW)',[['Emerald Green',76,'#198a00'],['Amber Gold',8,'#ef7d00'],['Crimson Red',8,'#de2010'],['Jet Black',8,'#000000']]],
+      ['Zimbabwe','Africa','Harare','16 official languages','Zimbabwe Gold (ZWG)',[['Emerald Green',36,'#006400'],['Golden Yellow',24,'#fcd116'],['Crimson Red',24,'#cd212a'],['Jet Black',16,'#000000']]],
+      ['Palestine','Asia','Jerusalem / Ramallah','Arabic','Israeli new shekel / Jordanian dinar',[['Jet Black',30,'#000000'],['Snow White',30,'#ffffff'],['Emerald Green',24,'#007a3d'],['Crimson Red',16,'#ce1126']]],
+      ['Taiwan','Asia','Taipei','Mandarin Chinese','New Taiwan dollar (TWD)',[['Crimson Red',66,'#fe0000'],['Navy Blue',24,'#000095'],['Snow White',10,'#ffffff']]],
+      ['Kosovo','Europe','Pristina','Albanian, Serbian','Euro (EUR)',[['Royal Blue',80,'#244aa5'],['Golden Yellow',12,'#d0a650'],['Snow White',8,'#ffffff']]]
     ];
 
     const SUBSET_PROMPTS = {
       'Historical Flag': 'Which historical flag is shown here?',
       'Organisation': 'Which international organisation or body uses this flag?',
-      'Maritime Signal': 'Which maritime or international signal flag is this?',
       'Territory': 'Which territory or dependency uses this flag?',
       'US State': (c) => `Which U.S. state has ${c.capital} as its capital?`
     };
 
-    const EXTRA_WIKI_MAP = new Map(HISTORICAL_AND_ORGS.map(x => [x[0], x[7]]));
+    const EXTRA_WIKI_MAP = new Map(HISTORICAL_ORGS_AND_TERRITORIES.map(x => [x[0], x[7]]));
 
     function exactShadeName(label, hex){
       if (label && !/^(Blue|Red|Green|Yellow|White|Black|Gold)$/i.test(label.trim())) return label.trim();
@@ -815,17 +849,6 @@
       imgEl.src = urls[0];
     }
 
-    function defaultPalette(name){
-      const h = [...name].reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) >>> 0, 7);
-      const pals = [
-        [['Cobalt Blue',34,'#1d4ed8'],['Snow White',33,'#f8fafc'],['Crimson Red',33,'#dc2626']],
-        [['Emerald Green',35,'#16a34a'],['Snow White',32,'#f8fafc'],['Amber Gold',33,'#eab308']],
-        [['Crimson Red',50,'#dc2626'],['Snow White',35,'#f8fafc'],['Navy Blue',15,'#0f204b']],
-        [['Sky Blue',45,'#0284c7'],['Snow White',35,'#f8fafc'],['Golden Yellow',20,'#facc15']]
-      ];
-      return pals[h % pals.length];
-    }
-
     function deriveSubsets(raw){
       const out = new Set((raw.subsets || []).filter(s => s && !LAYOUT_TAGS.has(s)));
       if (raw.entityType) out.add(raw.entityType);
@@ -838,9 +861,6 @@
       }
       if (/\b(united nations|european union|olympic|nato|african union|asean|red cross|red crescent|organisation|organization|union|league)\b/i.test(text)){
         out.add('Organisation');
-      }
-      if (/\b(maritime|signal|ics|nato naval|ensign|pennant)\b/i.test(text)){
-        out.add('Maritime Signal');
       }
       if (/\b(territory|dependency|overseas|autonomous region)\b/i.test(text)){
         out.add('Territory');
@@ -878,7 +898,7 @@
         currency:clean(raw.currency,'Currency'),
         languages:clean(raw.languages,'Official language(s)'),
         subsets:deriveSubsets(base),
-        colors:(raw.colors&&raw.colors.length)?raw.colors:defaultPalette(name),
+        colors:(raw.colors&&raw.colors.length)?raw.colors:[['Cobalt Blue',50,'#1d4ed8'],['Snow White',50,'#f8fafc']],
         flagUrls,
         note:raw.note||`${entityType} · Source: Wikimedia Commons / CIA World Factbook.`
       };
@@ -889,21 +909,21 @@
       const n = normalize(r);
       if (n) byName.set(n.name, n);
     });
-    WORLD_197.forEach(([name, region, capital, languages, currency]) => {
-      const n = normalize({ name, entityType:'Country', region, capital, languages, currency });
-      if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n, name, entityType:'Country', region, capital, languages, currency, flagUrls:getFlagUrls(name) });
+    WORLD_197.forEach(([name, region, capital, languages, currency, colors]) => {
+      const n = normalize({ name, entityType:'Country', region, capital, languages, currency, colors });
+      if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n, name, entityType:'Country', region, capital, languages, currency, colors, flagUrls:getFlagUrls(name) });
     });
     Object.keys(US_STATES).forEach(st => {
       const n = normalize({ name:st });
       if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n });
     });
-    HISTORICAL_AND_ORGS.forEach(([name, entityType, region, capital, languages, currency, colors]) => {
+    HISTORICAL_ORGS_AND_TERRITORIES.forEach(([name, entityType, region, capital, languages, currency, colors]) => {
       const n = normalize({ name, entityType, region, capital, languages, currency, colors });
       if (n) byName.set(n.name, { ...(byName.get(n.name)||{}), ...n });
     });
     const entries = Array.from(byName.values());
 
-    // Realistic High-DPI 3D Globe + Freshly Randomized 3D Flag Carousel Splash (~10s auto-advance)
+    // Photorealistic 3D Globe + Freshly Randomized 3D Flag Carousel Splash
     (function initSplash3D(){
       const canvas = document.getElementById('splashCanvas');
       const splash = document.getElementById('splashScreen');
@@ -915,16 +935,91 @@
         const img = new Image();
         img.referrerPolicy = 'no-referrer';
         attachFlagFallback(img, e.flagUrls);
-        return img;
+        return { img, entry: e };
       });
 
-      const landPolys = [
-        [[-15,48],[25,52],[35,38],[5,36]],
-        [[-10,25],[35,28],[42,-12],[14,-32],[-5,-10]],
-        [[55,45],[125,50],[135,22],[75,15]],
-        [[-80,45],[-65,25],[-95,18],[-118,38]],
-        [[-65,5],[-38,-12],[-52,-38],[-72,-20]]
-      ];
+      // Offscreen high-res equirectangular Earth texture (ocean bathymetry, landmass noise, biome shading, clouds)
+      const texW = 512, texH = 256;
+      const texCanvas = document.createElement('canvas');
+      texCanvas.width = texW; texCanvas.height = texH;
+      const tCtx = texCanvas.getContext('2d');
+      const imgData = tCtx.createImageData(texW, texH);
+      const d = imgData.data;
+
+      function hash2(x, y){
+        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
+        return s - Math.floor(s);
+      }
+      function smoothNoise(x, y){
+        const ix = Math.floor(x), iy = Math.floor(y);
+        const fx = x - ix, fy = y - iy;
+        const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+        const a = hash2(ix, iy), b = hash2(ix + 1, iy);
+        const c = hash2(ix, iy + 1), d1 = hash2(ix + 1, iy + 1);
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d1) * ux * uy;
+      }
+      function fbm(x, y){
+        let v = 0, amp = 0.5, freq = 1;
+        for (let i = 0; i < 4; i++){
+          v += amp * smoothNoise(x * freq, y * freq);
+          freq *= 2.04; amp *= 0.5;
+        }
+        return v;
+      }
+
+      for (let py = 0; py < texH; py++){
+        const lat = (py / texH) * Math.PI - Math.PI / 2;
+        const polar = Math.abs(Math.sin(lat));
+        for (let px = 0; px < texW; px++){
+          const lon = (px / texW) * Math.PI * 2;
+          const nx = Math.cos(lat) * Math.cos(lon) * 3.2 + 4.0;
+          const ny = Math.sin(lat) * 3.2 + 4.0;
+          const nz = Math.cos(lat) * Math.sin(lon) * 3.2 + 4.0;
+          const elev = fbm(nx + nz * 0.45, ny + nz * 0.35);
+          const cloud = fbm(nx * 2.1 - 1.7, nz * 2.1 + ny * 0.8);
+          const idx = (py * texW + px) * 4;
+
+          let r, g, b;
+          if (polar > 0.84){
+            r = 236; g = 244; b = 250;
+          } else if (elev > 0.515){
+            const h = Math.min(1, (elev - 0.515) * 4.2);
+            const arid = Math.max(0, 1 - Math.abs(lat) / 0.55) * 0.45;
+            r = Math.round(46 + h * 92 + arid * 75);
+            g = Math.round(112 + h * 58 + arid * 38);
+            b = Math.round(54 + h * 48 - arid * 12);
+          } else {
+            const depth = Math.max(0, Math.min(1, (0.515 - elev) * 4.5));
+            r = Math.round(14 + (1 - depth) * 26);
+            g = Math.round(52 + (1 - depth) * 76);
+            b = Math.round(118 + (1 - depth) * 95);
+          }
+
+          if (cloud > 0.62){
+            const cAmt = Math.min(0.75, (cloud - 0.62) * 3.2);
+            r = Math.round(r * (1 - cAmt) + 245 * cAmt);
+            g = Math.round(g * (1 - cAmt) + 248 * cAmt);
+            b = Math.round(b * (1 - cAmt) + 255 * cAmt);
+          }
+
+          d[idx] = r; d[idx + 1] = g; d[idx + 2] = b; d[idx + 3] = 255;
+        }
+      }
+      tCtx.putImageData(imgData, 0, 0);
+
+      const globeCanvas = document.createElement('canvas');
+      const gCtx = globeCanvas.getContext('2d');
+
+      function drawFallbackFlagCard(targetCtx, entry, fw, fh){
+        const cols = entry.colors || [['#1d4ed8',50],['#dc2626',50]];
+        let y = -fh / 2;
+        cols.forEach(c => {
+          const sh = (c[1] / 100) * fh;
+          targetCtx.fillStyle = c[2];
+          targetCtx.fillRect(-fw / 2, y, fw, sh + 0.5);
+          y += sh;
+        });
+      }
 
       let startMs = performance.now();
       let rot = Math.random() * Math.PI * 2;
@@ -951,94 +1046,116 @@
         if (elapsed >= 10000){ finishSplash(); return; }
 
         const w = window.innerWidth, h = window.innerHeight;
-        const cx = w / 2, cy = h / 2 - 20;
-        const R = Math.min(w, h) * 0.24;
+        const cx = w / 2, cy = h / 2 - 24;
+        const R = Math.round(Math.min(w, h) * 0.23);
         ctx.clearRect(0, 0, w, h);
 
-        const count = carouselFlags.length;
-        const radiusX = Math.min(w * 0.44, 340);
-        const radiusZ = 220;
-        const pullIn = Math.min(1, elapsed / 2200);
+        // 1. Photorealistic shaded globe offscreen
+        const dia = R * 2;
+        if (globeCanvas.width !== dia){ globeCanvas.width = dia; globeCanvas.height = dia; }
+        gCtx.clearRect(0, 0, dia, dia);
 
-        for (let i = 0; i < count; i++){
-          const theta = (i / count) * Math.PI * 2 + rot * 0.65;
-          const x3 = Math.sin(theta) * radiusX * (0.45 + 0.55 * pullIn);
-          const z3 = Math.cos(theta) * radiusZ + (1 - pullIn) * -360;
-          const y3 = Math.sin(theta * 2 + elapsed * 0.0015) * 26;
-          const persp = 520 / (520 + radiusZ - z3);
-          const fw = 78 * persp, fh = 48 * persp;
-          const sx = cx + x3 * persp;
-          const sy = cy + y3 * persp;
-          const alpha = Math.max(0.16, Math.min(0.9, 0.35 + 0.5 * ((z3 + radiusZ) / (2 * radiusZ))));
+        const gImg = gCtx.createImageData(dia, dia);
+        const gd = gImg.data;
+        const sData = tCtx.getImageData(0, 0, texW, texH).data;
+        const lx = -0.55, ly = -0.45, lz = 0.7;
+        const lLen = Math.hypot(lx, ly, lz);
+        const nlx = lx / lLen, nly = ly / lLen, nlz = lz / lLen;
 
-          ctx.save();
-          ctx.globalAlpha = alpha;
-          ctx.translate(sx, sy);
-          ctx.rotate(Math.sin(theta) * 0.14);
-          const img = carouselFlags[i];
-          if (img && img.complete && img.naturalWidth > 0){
-            ctx.shadowColor = '#000a'; ctx.shadowBlur = 14;
-            ctx.drawImage(img, -fw/2, -fh/2, fw, fh);
-            ctx.strokeStyle = '#ffffff44'; ctx.lineWidth = 1;
-            ctx.strokeRect(-fw/2, -fh/2, fw, fh);
+        for (let py = 0; py < dia; py++){
+          const ny = (py + 0.5 - R) / R;
+          for (let px = 0; px < dia; px++){
+            const nx = (px + 0.5 - R) / R;
+            const r2 = nx * nx + ny * ny;
+            const idx = (py * dia + px) * 4;
+            if (r2 > 1){ gd[idx + 3] = 0; continue; }
+
+            const nz = Math.sqrt(1 - r2);
+            // Rotate around Y axis
+            const rx = nx * Math.cos(rot) + nz * Math.sin(rot);
+            const rz = -nx * Math.sin(rot) + nz * Math.cos(rot);
+            const ry = ny;
+
+            const lat = Math.asin(Math.max(-1, Math.min(1, -ry)));
+            let lon = Math.atan2(rz, rx);
+            if (lon < 0) lon += Math.PI * 2;
+
+            const tx = Math.min(texW - 1, Math.floor((lon / (Math.PI * 2)) * texW));
+            const ty = Math.min(texH - 1, Math.floor(((lat + Math.PI / 2) / Math.PI) * texH));
+            const sIdx = (ty * texW + tx) * 4;
+
+            const diff = Math.max(0.14, nx * nlx + ny * nly + nz * nlz);
+            const rim = Math.pow(1 - nz, 3.2) * 0.35;
+
+            gd[idx] = Math.min(255, Math.round(sData[sIdx] * diff + rim * 120));
+            gd[idx + 1] = Math.min(255, Math.round(sData[sIdx + 1] * diff + rim * 185));
+            gd[idx + 2] = Math.min(255, Math.round(sData[sIdx + 2] * diff + rim * 255));
+            gd[idx + 3] = 255;
           }
-          ctx.restore();
         }
+        gCtx.putImageData(gImg, 0, 0);
 
-        const atm = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.16);
-        atm.addColorStop(0, '#38bdf844'); atm.addColorStop(1, '#38bdf800');
-        ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); ctx.fillStyle = atm; ctx.fill();
+        // Specular highlight on sphere
+        const specGrad = gCtx.createRadialGradient(R * 0.62, R * 0.56, R * 0.04, R * 0.65, R * 0.6, R * 0.72);
+        specGrad.addColorStop(0, '#ffffff42');
+        specGrad.addColorStop(0.45, '#ffffff10');
+        specGrad.addColorStop(1, '#ffffff00');
+        gCtx.fillStyle = specGrad;
+        gCtx.beginPath(); gCtx.arc(R, R, R, 0, Math.PI * 2); gCtx.fill();
 
-        const ocean = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.08, cx, cy, R);
-        ocean.addColorStop(0, '#3b82f6');
-        ocean.addColorStop(0.55, '#1d4ed8');
-        ocean.addColorStop(0.92, '#0b1936');
-        ocean.addColorStop(1, '#050b18');
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = ocean; ctx.fill();
+        // Atmospheric glow behind globe
+        const atm = ctx.createRadialGradient(cx, cy, R * 0.94, cx, cy, R * 1.22);
+        atm.addColorStop(0, '#38bdf855');
+        atm.addColorStop(1, '#38bdf800');
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.22, 0, Math.PI * 2);
+        ctx.fillStyle = atm; ctx.fill();
 
-        ctx.save();
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+        // Draw back half of flag carousel
+        const count = carouselFlags.length;
+        const radiusX = Math.min(w * 0.42, 260);
+        const radiusZ = 180;
+        const pullIn = Math.min(1, elapsed / 1800);
 
-        landPolys.forEach(poly => {
-          const pts = poly.map(([lonDeg, latDeg]) => {
-            const lat = (latDeg * Math.PI) / 180;
-            const lon = (lonDeg * Math.PI) / 180 + rot;
-            const x = Math.cos(lat) * Math.sin(lon);
-            const y = Math.sin(lat);
-            const z = Math.cos(lat) * Math.cos(lon);
-            return { sx: cx + x * R, sy: cy - y * R, z };
-          });
-          if (pts.some(p => p.z > -0.1)){
-            ctx.beginPath();
-            pts.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); });
-            ctx.closePath();
-            ctx.fillStyle = '#22c55e88';
-            ctx.fill();
-          }
+        const items = carouselFlags.map((f, i) => {
+          const theta = (i / count) * Math.PI * 2 + rot * 0.72;
+          const x3 = Math.sin(theta) * radiusX * (0.4 + 0.6 * pullIn);
+          const z3 = Math.cos(theta) * radiusZ;
+          const y3 = Math.sin(theta * 2 + elapsed * 0.0014) * 24;
+          const persp = 540 / (540 + radiusZ - z3);
+          return {
+            ...f, theta, x3, z3, y3, persp,
+            sx: cx + x3 * persp,
+            sy: cy + y3 * persp,
+            fw: 72 * persp,
+            fh: 44 * persp,
+            alpha: Math.max(0.22, Math.min(0.95, 0.35 + 0.55 * ((z3 + radiusZ) / (2 * radiusZ))))
+          };
         });
 
-        ctx.strokeStyle = '#bae6fd24'; ctx.lineWidth = 1;
-        for (let l = -60; l <= 60; l += 30){
-          const y = cy - Math.sin((l * Math.PI) / 180) * R;
-          const rx = Math.cos((l * Math.PI) / 180) * R;
-          ctx.beginPath(); ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2); ctx.stroke();
+        items.filter(it => it.z3 < 0).forEach(it => drawCarouselFlag(ctx, it));
+        ctx.drawImage(globeCanvas, cx - R, cy - R);
+        items.filter(it => it.z3 >= 0).forEach(it => drawCarouselFlag(ctx, it));
+
+        function drawCarouselFlag(tCtx2, it){
+          tCtx2.save();
+          tCtx2.globalAlpha = it.alpha;
+          tCtx2.translate(it.sx, it.sy);
+          tCtx2.rotate(Math.sin(it.theta) * 0.14);
+          tCtx2.beginPath();
+          tCtx2.roundRect(-it.fw / 2, -it.fh / 2, it.fw, it.fh, 5);
+          tCtx2.clip();
+          if (it.img && it.img.complete && it.img.naturalWidth > 0){
+            tCtx2.drawImage(it.img, -it.fw / 2, -it.fh / 2, it.fw, it.fh);
+          } else {
+            drawFallbackFlagCard(tCtx2, it.entry, it.fw, it.fh);
+          }
+          tCtx2.strokeStyle = '#ffffff66';
+          tCtx2.lineWidth = 1.2;
+          tCtx2.strokeRect(-it.fw / 2, -it.fh / 2, it.fw, it.fh);
+          tCtx2.restore();
         }
-        for (let m = 0; m < 6; m++){
-          const lon = m * (Math.PI / 3) + rot;
-          const rx = Math.abs(Math.cos(lon)) * R;
-          ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(1.5, rx), R, 0, 0, Math.PI * 2); ctx.stroke();
-        }
 
-        const spec = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.4, R * 0.04, cx - R * 0.35, cy - R * 0.35, R * 0.75);
-        spec.addColorStop(0, '#ffffff44'); spec.addColorStop(1, '#ffffff00');
-        ctx.fillStyle = spec; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-
-        const night = ctx.createLinearGradient(cx - R, cy, cx + R, cy);
-        night.addColorStop(0, '#00000000'); night.addColorStop(0.65, '#03071244'); night.addColorStop(1, '#02050ecc');
-        ctx.fillStyle = night; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
-
-        ctx.restore();
-        rot += 0.012;
+        rot += 0.011;
         requestAnimationFrame(render);
       }
       requestAnimationFrame(render);
@@ -1073,8 +1190,12 @@
       view:'play', mode:'choice', round:0, streak:0, bestStreak:0,
       solved:0, correct:0, points:0,
       cur:null, q:null, prev:null, done:false, revealed:false, lastOk:null,
+      roundHistory:[], roundCursor:-1,
       history:[],
       cmpRound:null, cmpDone:false, cmpPicked:null, cmpOk:null,
+      cmpHistory:[], cmpCursor:-1,
+      atlasPage:0,
+      navStack:['play'], navIndex:0,
       detailIndex:0, returnTarget:null
     };
 
@@ -1135,11 +1256,30 @@
     function curItem(announceStart = false){
       if (!st.cur){
         const p = pool().filter(x => x.name !== st.prev);
-        st.cur = shuf(p.length ? p : pool())[0];
-        st.q = makeQuestion(st.cur);
+        const chosen = shuf(p.length ? p : pool())[0];
+        const q = makeQuestion(chosen);
+        st.cur = chosen;
+        st.q = q;
+        if (st.roundCursor === st.roundHistory.length - 1){
+          st.roundHistory.push({ item: chosen, q });
+          st.roundCursor = st.roundHistory.length - 1;
+        }
         if (announceStart) showRoundToast('Identify the flag');
       }
       return st.cur;
+    }
+
+    function stepPlayHistory(delta){
+      const targetIdx = st.roundCursor + delta;
+      if (targetIdx < 0 || targetIdx >= st.roundHistory.length) return;
+      st.roundCursor = targetIdx;
+      const rec = st.roundHistory[st.roundCursor];
+      st.cur = rec.item;
+      st.q = rec.q;
+      st.done = true;
+      st.revealed = true;
+      st.lastOk = null;
+      renderPlay(false);
     }
 
     function pieCss(item){
@@ -1254,13 +1394,29 @@
       renderPlay(true);
     }
 
-    // COMPARE MODE: PICK THE PIE CHART THAT MATCHES THE TARGET FLAG NAME
+    // COMPARE MODE
     function newCompareRound(){
       st.cmpDone = false; st.cmpPicked = null; st.cmpOk = null;
       const p = shuf(pool());
       const a = p[0], b = p[1];
       const target = Math.random() < 0.5 ? a : b;
-      st.cmpRound = { a, b, target };
+      const roundObj = { a, b, target };
+      st.cmpRound = roundObj;
+      if (st.cmpCursor === st.cmpHistory.length - 1){
+        st.cmpHistory.push(roundObj);
+        st.cmpCursor = st.cmpHistory.length - 1;
+      }
+    }
+
+    function stepCompareHistory(delta){
+      const idx = st.cmpCursor + delta;
+      if (idx < 0 || idx >= st.cmpHistory.length) return;
+      st.cmpCursor = idx;
+      st.cmpRound = st.cmpHistory[idx];
+      st.cmpDone = true;
+      st.cmpPicked = null;
+      st.cmpOk = null;
+      renderCompare();
     }
 
     function renderCompare(){
@@ -1335,12 +1491,21 @@
       }
     }
 
-    function renderAtlas(){
+    const ATLAS_PAGE_SIZE = 36;
+    function filteredAtlasList(){
       const q = $('atlasSearch').value.trim().toLowerCase();
       const t = $('atlasType').value;
-      const list = entries.filter(e => (t==='all' || e.entityType===t || (e.subsets||[]).includes(t)) && (!q || [e.name,e.entityType,e.capital,e.currency,e.languages,...(e.subsets||[])].join(' ').toLowerCase().includes(q)));
-      $('atlasCount').textContent = list.length;
-      $('atlasGrid').innerHTML = list.map(e => `
+      return entries.filter(e => (t==='all' || e.entityType===t || (e.subsets||[]).includes(t)) && (!q || [e.name,e.entityType,e.capital,e.currency,e.languages,...(e.subsets||[])].join(' ').toLowerCase().includes(q)));
+    }
+
+    function renderAtlas(){
+      const list = filteredAtlasList();
+      const maxPage = Math.max(0, Math.ceil(list.length / ATLAS_PAGE_SIZE) - 1);
+      st.atlasPage = Math.max(0, Math.min(st.atlasPage, maxPage));
+      const slice = list.slice(st.atlasPage * ATLAS_PAGE_SIZE, (st.atlasPage + 1) * ATLAS_PAGE_SIZE);
+
+      $('atlasCount').textContent = `${list.length} (${st.atlasPage + 1}/${maxPage + 1})`;
+      $('atlasGrid').innerHTML = slice.map(e => `
         <article class="atlas-card">
           <div>
             <div class="hud">
@@ -1401,8 +1566,13 @@
         : '<div class="q-sub">No rounds answered yet.</div>';
     }
 
-    function switchView(v){
+    function switchView(v, recordStack = true){
       st.view = v;
+      if (recordStack && st.navStack[st.navIndex] !== v){
+        st.navStack = st.navStack.slice(0, st.navIndex + 1);
+        st.navStack.push(v);
+        st.navIndex = st.navStack.length - 1;
+      }
       document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === v));
       $('playView').style.display = v === 'play' ? 'block' : 'none';
       $('compareView').style.display = v === 'compare' ? 'block' : 'none';
@@ -1410,6 +1580,52 @@
       if (v === 'compare') renderCompare();
       if (v === 'atlas') renderAtlas();
     }
+
+    function navBack(){
+      if ($('detailModal').classList.contains('open')){
+        $('detailModal').classList.remove('open');
+        if (st.returnTarget?.view) switchView(st.returnTarget.view, false);
+        return;
+      }
+      if (st.navIndex > 0){
+        st.navIndex--;
+        switchView(st.navStack[st.navIndex], false);
+      } else if (st.view === 'play'){
+        stepPlayHistory(-1);
+      } else if (st.view === 'compare'){
+        stepCompareHistory(-1);
+      } else if (st.view === 'atlas'){
+        st.atlasPage = Math.max(0, st.atlasPage - 1);
+        renderAtlas();
+      }
+    }
+
+    function navForward(){
+      if ($('detailModal').classList.contains('open')){
+        st.detailIndex = (st.detailIndex + 1) % entries.length;
+        paintDetail(entries[st.detailIndex]);
+        return;
+      }
+      if (st.navIndex < st.navStack.length - 1){
+        st.navIndex++;
+        switchView(st.navStack[st.navIndex], false);
+      } else if (st.view === 'play'){
+        nextRound();
+      } else if (st.view === 'compare'){
+        newCompareRound(); renderCompare();
+      } else if (st.view === 'atlas'){
+        st.atlasPage++;
+        renderAtlas();
+      }
+    }
+
+    $('backNavBtn').onclick = navBack;
+    $('fwdNavBtn').onclick = navForward;
+    $('playPrevBtn').onclick = () => stepPlayHistory(-1);
+    $('playNextBtn').onclick = nextRound;
+    $('cmpPrevBtn').onclick = () => stepCompareHistory(-1);
+    $('atlasPrevPageBtn').onclick = () => { st.atlasPage = Math.max(0, st.atlasPage - 1); renderAtlas(); };
+    $('atlasNextPageBtn').onclick = () => { st.atlasPage++; renderAtlas(); };
 
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => switchView(b.dataset.view));
     document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
@@ -1425,7 +1641,7 @@
     $('returnWhereLeftBtn').onclick = () => {
       const target = st.returnTarget?.view || 'play';
       $('detailModal').classList.remove('open');
-      switchView(target);
+      switchView(target, false);
     };
     $('closeDetail').onclick = () => $('detailModal').classList.remove('open');
     $('detailModal').onclick = e => { if (e.target.id === 'detailModal') $('detailModal').classList.remove('open'); };
@@ -1456,9 +1672,32 @@
       renderPlay(false);
       if (st.view === 'compare') renderCompare();
     };
-    $('atlasSearch').oninput = renderAtlas;
-    $('atlasType').onchange = renderAtlas;
+    $('atlasSearch').oninput = () => { st.atlasPage = 0; renderAtlas(); };
+    $('atlasType').onchange = () => { st.atlasPage = 0; renderAtlas(); };
     $('shareBtn').onclick = () => navigator.clipboard?.writeText(`VexilloPie ⭐${st.points} 🔥${st.streak} ✓${st.correct}/${st.solved}`).catch(()=>{});
+
+    // Touch swipe support across screens
+    (function enableSwipes(){
+      let sx = 0, sy = 0;
+      document.addEventListener('touchstart', e => {
+        if (!e.touches || !e.touches.length) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      document.addEventListener('touchend', e => {
+        if (!e.changedTouches || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) < 55 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        if ($('detailModal').classList.contains('open')){
+          if (dx < 0){ st.detailIndex = (st.detailIndex + 1) % entries.length; paintDetail(entries[st.detailIndex]); }
+          else { st.detailIndex = (st.detailIndex - 1 + entries.length) % entries.length; paintDetail(entries[st.detailIndex]); }
+          return;
+        }
+        if (dx < 0) navForward();
+        else navBack();
+      }, { passive: true });
+    })();
 
     newCompareRound();
     renderPlay(true);
