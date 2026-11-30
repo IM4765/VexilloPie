@@ -1,0 +1,48 @@
+[
+  {
+    "id": "territory-guam",
+    "name": "Guam",
+    "category": "dependency_territory",
+    "region": "Oceania",
+    "era": "Current",
+    "colors": [
+      { "name": "Blue", "hex": "#0052A5", "pct": 82 },
+      { "name": "Red Border", "hex": "#CE1126", "pct": 10 },
+      { "name": "Emblem & Sand", "hex": "#FCD116", "pct": 8 }
+    ]
+  },
+  {
+    "id": "historical-ming",
+    "name": "Great Ming Dynasty",
+    "category": "historical_non_western",
+    "region": "East Asia",
+    "era": "1368–1644",
+    "colors": [
+      { "name": "Yellow", "hex": "#FFD700", "pct": 70 },
+      { "name": "Crimson", "hex": "#B22222", "pct": 30 }
+    ]
+  },
+  {
+    "id": "subdivision-transylvania",
+    "name": "Transylvania",
+    "category": "state_region",
+    "region": "Europe",
+    "era": "Regional",
+    "colors": [
+      { "name": "Blue", "hex": "#0057B8", "pct": 34 },
+      { "name": "Red", "hex": "#D62728", "pct": 33 },
+      { "name": "Yellow", "hex": "#F7D000", "pct": 33 }
+    ]
+  },
+  {
+    "id": "municipality-bucharest",
+    "name": "Bucharest",
+    "category": "town_municipality",
+    "region": "Europe",
+    "era": "Current",
+    "colors": [
+      { "name": "Blue", "hex": "#003399", "pct": 55 },
+      { "name": "Gold", "hex": "#FFD700", "pct": 45 }
+    ]
+  }
+]
