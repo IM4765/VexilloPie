@@ -27,6 +27,8 @@
     }
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
+    .ico { width:16px; height:16px; display:inline-block; vertical-align:middle; flex-shrink:0; }
+    .ico-sm { width:14px; height:14px; display:inline-block; vertical-align:middle; flex-shrink:0; }
 
     .splash {
       position:fixed; inset:0; z-index:80; display:none;
@@ -36,7 +38,7 @@
       background:radial-gradient(circle at 50% 48%,#172848 0%,#060911 80%);
     }
     .splash.open { display:flex; }
-    #splashCanvas { position:fixed; inset:0; width:100vw; height:100vh; display:block; }
+    #splashCanvas { position:fixed; inset:0; width:100vw; height:100vh; display:block; z-index:1; }
     .splash-title {
       position:relative; z-index:2;
       font-size:clamp(2.4rem, 7vw, 3.6rem); font-weight:900; letter-spacing:-.03em;
@@ -69,7 +71,7 @@
     }
     .start-head { display:flex; align-items:center; gap:14px; }
     .start-pie {
-      width:64px; height:64px; border-radius:50%; flex-shrink:0;
+      width:60px; height:60px; border-radius:50%; flex-shrink:0;
       background:conic-gradient(#d81e05 0% 34%, #f6c343 34% 67%, #1d4ed8 67% 100%);
       box-shadow:0 0 0 4px #ffffff14, 0 8px 20px #0008;
     }
@@ -86,6 +88,12 @@
       width:100%; background:#0b111e; border:1px solid var(--line);
       border-radius:14px; padding:10px 13px; color:var(--text);
     }
+    .diff-grid { display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:6px; }
+    .diff-btn {
+      background:#0c1322; border:1px solid var(--line); border-radius:12px;
+      padding:8px 6px; font-weight:800; font-size:.78rem; text-align:center; color:#c8d5eb;
+    }
+    .diff-btn.active { border-color:var(--mint); background:#67e3b61a; color:var(--mint); }
     .play-now-btn {
       width:100%; border:none; border-radius:15px; padding:12px 16px;
       background:var(--accent); color:#05141e; font-weight:900; font-size:1rem;
@@ -97,9 +105,6 @@
       padding:10px; font-weight:700; font-size:.86rem; text-align:center;
     }
     .mode-tile.active { border-color:var(--accent); background:#49c5f618; color:#9ce4ff; }
-    .start-foot {
-      display:flex; justify-content:space-between; font-size:.76rem; color:var(--muted);
-    }
 
     .app {
       width:100%; max-width:680px; margin:0 auto; flex:1 1 auto;
@@ -112,7 +117,7 @@
     .sq-btn {
       width:38px; height:38px; border-radius:11px;
       border:1px solid var(--line); background:#111929;
-      display:grid; place-items:center; font-size:1.05rem; font-weight:800; flex-shrink:0;
+      display:grid; place-items:center; color:#dce6f7; flex-shrink:0;
     }
     .sq-btn:hover { border-color:#536a96; background:#172238; }
     .brand-col { display:flex; flex-direction:column; gap:2px; min-width:0; }
@@ -125,8 +130,8 @@
     }
     .hud-pill {
       background:#111929; border:1px solid var(--line); border-radius:999px;
-      padding:6px 12px; font-size:.84rem; font-weight:800;
-      display:inline-flex; gap:6px; align-items:center;
+      padding:6px 12px; font-size:.84rem; font-weight:800; color:#e6eefc;
+      display:inline-flex; gap:8px; align-items:center;
     }
     .hud-pill:hover { border-color:#49c5f6; background:#152238; }
 
@@ -148,7 +153,7 @@
     .hint-icon-btn {
       width:38px; height:34px; border-radius:999px;
       border:1px solid var(--line); background:#111929;
-      display:grid; place-items:center; font-size:.9rem; font-weight:800; color:#dce6f7;
+      display:grid; place-items:center; font-size:.82rem; font-weight:800; color:#dce6f7;
     }
     .hint-icon-btn:hover { border-color:#536a96; background:#172238; }
     .hint-icon-btn.used { border-color:var(--accent); color:var(--accent); }
@@ -209,6 +214,11 @@
       flex:1 1 auto; display:flex; flex-direction:column; justify-content:space-between; gap:12px;
       min-height:0;
     }
+    .cmp-prompt {
+      background:#141e33; border:1px solid var(--line); border-radius:14px;
+      padding:10px 14px; text-align:center; font-size:.98rem; font-weight:800;
+    }
+    .cmp-prompt span { color:var(--accent); }
     .cmp-grid {
       flex:1 1 auto; display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px;
       align-items:stretch;
@@ -217,6 +227,7 @@
       background:var(--card-2); border:1px solid var(--line); border-radius:16px;
       padding:14px; display:grid; gap:8px; justify-items:center; align-content:center; text-align:center;
     }
+    .cmp-card:hover { border-color:#5b74a6; background:#19253d; }
 
     .round-footer {
       display:flex; justify-content:space-between; align-items:center; gap:8px;
@@ -266,12 +277,6 @@
     }
     .score-kpi span { display:block; font-size:.72rem; color:var(--muted); }
     .score-kpi strong { font-size:1.05rem; font-weight:900; }
-    .history-list { display:grid; gap:6px; }
-    .history-row {
-      display:flex; justify-content:space-between; align-items:center; gap:8px;
-      background:#0c1322; border:1px solid var(--line); border-radius:11px;
-      padding:8px 11px; font-size:.82rem;
-    }
 
     .backdrop.fullscreen { padding:0; place-items:stretch; }
     .backdrop.fullscreen .sheet {
@@ -308,82 +313,97 @@
     <div class="splash-title">VexilloPie</div>
   </div>
 
-  <section class="start-screen" id="startScreen" aria-label="Start and Settings">
+  <section class="start-screen" id="startScreen" aria-label="Start">
     <div class="start-card">
       <div class="start-head">
         <div class="start-pie"></div>
         <div>
-          <h2 style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;">VexilloPie</h2>
-          <p style="color:var(--muted);font-size:.84rem;margin-top:2px;">Identify flags from color-proportion pie charts &amp; atlas references.</p>
+          <h2 style="font-size:1.45rem;font-weight:900;letter-spacing:-.02em;margin:0;">VexilloPie</h2>
         </div>
       </div>
 
       <div class="pill-row">
-        <span class="stat-pill" id="hubCountPill">265+ Flags</span>
-        <span class="stat-pill">Subsets</span>
-        <span class="stat-pill">Exact Hex</span>
-        <span class="stat-pill" id="hubBestPill">Best Streak: 0</span>
+        <span class="stat-pill" id="hubCountPill">275 Flags</span>
+        <span class="stat-pill" id="hubBestPill">Best: 0</span>
+        <span class="stat-pill" id="hubMissedPill">Missed: 0</span>
       </div>
 
       <div style="display:grid;gap:6px;">
-        <label class="field-label" for="hubCategorySelect">Starting Subset</label>
+        <span class="field-label">Difficulty</span>
+        <div class="diff-grid" id="hubDiffGrid">
+          <button class="diff-btn" data-hub-diff="easy">Easy</button>
+          <button class="diff-btn active" data-hub-diff="medium">Medium</button>
+          <button class="diff-btn" data-hub-diff="hard">Hard</button>
+          <button class="diff-btn" data-hub-diff="expert">Expert</button>
+        </div>
+      </div>
+
+      <div style="display:grid;gap:6px;">
+        <label class="field-label" for="hubCategorySelect">Subset</label>
         <select class="start-select" id="hubCategorySelect">
-          <option value="all">Current Flags (All)</option>
+          <option value="all">Current Flags</option>
           <option value="Country">Countries</option>
           <option value="US State">US States</option>
           <option value="Organisation">Organisations</option>
           <option value="Territory">Territories</option>
-          <option value="Historical Flag">Historical Flags (Separate)</option>
-          <option value="Europe">Europe (Current)</option>
-          <option value="Asia">Asia (Current)</option>
-          <option value="Africa">Africa (Current)</option>
-          <option value="Americas">Americas (Current)</option>
-          <option value="Oceania">Oceania (Current)</option>
+          <option value="Historical Flag">Historical Flags</option>
+          <option value="Europe">Europe</option>
+          <option value="Asia">Asia</option>
+          <option value="Africa">Africa</option>
+          <option value="Americas">Americas</option>
+          <option value="Oceania">Oceania</option>
         </select>
       </div>
 
-      <button class="play-now-btn" id="playNowBtn">Play Now</button>
+      <button class="play-now-btn" id="playNowBtn">Play</button>
 
       <div class="mode-grid">
         <button class="mode-tile active" data-hub-mode="choice">Multiple Choice</button>
         <button class="mode-tile" data-hub-mode="typing">Type Answer</button>
-        <button class="mode-tile" data-hub-mode="compare">Compare Match</button>
-        <button class="mode-tile" data-hub-mode="atlas">Browse Atlas</button>
-      </div>
-
-      <div class="start-foot">
-        <span>v2.8 · Sequence Reset on Refresh</span>
-        <span id="hubMissedText">Missed: 0</span>
+        <button class="mode-tile" data-hub-mode="compare">Compare</button>
+        <button class="mode-tile" data-hub-mode="atlas">Atlas</button>
       </div>
     </div>
   </section>
 
-  <div class="toast" id="toast">New sequence started</div>
+  <div class="toast" id="toast"></div>
 
   <div class="app" id="appRoot" style="display:none;">
     <header class="top-bar">
-      <button class="sq-btn" id="menuBtn" title="Menu">☰</button>
+      <button class="sq-btn" id="menuBtn" title="Menu">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
       <div class="brand-col">
         <div class="brand-title-row">
-          <img id="headerIconImg" alt="" style="width:22px;height:22px;border-radius:50%;" />
+          <img id="headerIconImg" alt="" style="width:20px;height:20px;border-radius:50%;" />
           <h1>VexilloPie</h1>
         </div>
-        <div class="mode-badge-pill" id="activeModeBadge">Choice · ∞</div>
+        <div class="mode-badge-pill" id="activeModeBadge">Choice · Medium</div>
       </div>
-      <button class="hud-pill" id="scoreCardBtn" title="Scorecard">⭐ <span id="ptsNum">0</span> 🔥 <span id="streakNum">0</span></button>
+      <button class="hud-pill" id="scoreCardBtn" title="Scorecard">
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="currentColor"><polygon points="12 2 15.1 8.4 22 9.3 17 14.1 18.2 21 12 17.7 5.8 21 7 14.1 2 9.3 8.9 8.4 12 2"/></svg>
+        <span id="ptsNum">0</span>
+        <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+        <span id="streakNum">0</span>
+      </button>
     </header>
 
     <main class="main-card" id="mainCard">
       <div class="meta-row">
         <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
           <span class="meta-tag" id="roundTag">#1</span>
+          <span class="meta-tag" id="diffTag">MEDIUM</span>
           <span class="meta-tag" id="subsetTag">CURRENT</span>
         </div>
         <div class="hints-bar" id="hintsBar">
-          <button class="hint-icon-btn" data-hint="region" title="Region (-10)">🌐</button>
-          <button class="hint-icon-btn" data-hint="subset" title="Subset (-10)">▲</button>
-          <button class="hint-icon-btn" data-hint="ratio" title="Ratio &amp; % (-10)">%</button>
-          <button class="hint-icon-btn" data-hint="letter" title="First Letter (-10)">🔤</button>
+          <button class="hint-icon-btn" data-hint="region" title="Region">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/></svg>
+          </button>
+          <button class="hint-icon-btn" data-hint="subset" title="Subset">
+            <svg class="ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 4 21 20 3 20"/></svg>
+          </button>
+          <button class="hint-icon-btn" data-hint="ratio" title="Percentages">%</button>
+          <button class="hint-icon-btn" data-hint="letter" title="Initial">A</button>
         </div>
       </div>
 
@@ -400,6 +420,7 @@
       </div>
 
       <div id="compareSection" style="display:none;">
+        <div class="cmp-prompt" id="cmpPrompt"></div>
         <div class="cmp-grid" id="cmpArena"></div>
         <div id="cmpPostBar"></div>
       </div>
@@ -426,9 +447,13 @@
     </main>
 
     <footer class="round-footer">
-      <button class="arrow-btn" id="prevRoundBtn" aria-label="Previous">←</button>
+      <button class="arrow-btn" id="prevRoundBtn" aria-label="Previous">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
       <span id="footerRoundLabel">#1</span>
-      <button class="arrow-btn" id="skipRoundBtn" aria-label="Next">→</button>
+      <button class="arrow-btn" id="skipRoundBtn" aria-label="Next">
+        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
     </footer>
   </div>
 
@@ -436,14 +461,14 @@
     <div class="sheet">
       <div class="top-bar">
         <h2 style="margin:0;">Scorecard</h2>
-        <button class="sq-btn" id="closeScoreBtn">✕</button>
+        <button class="sq-btn" id="closeScoreBtn">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="score-kpi-grid" id="scoreKpis"></div>
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <span class="field-label">Round Log</span>
-        <button class="menu-btn" style="padding:5px 10px;font-size:.76rem;" id="resetScoreBtn">Reset Score</button>
+      <div style="display:flex;justify-content:flex-end;">
+        <button class="menu-btn" style="padding:6px 12px;font-size:.78rem;" id="resetModeScoreBtn">Reset Mode Score</button>
       </div>
-      <div class="history-list" id="scoreHistoryList"></div>
     </div>
   </div>
 
@@ -455,9 +480,15 @@
           <span class="meta-tag" id="mBadge">Country</span>
         </div>
         <div style="display:flex;gap:6px;">
-          <button class="arrow-btn" id="prevDetailBtn" aria-label="Previous Flag">←</button>
-          <button class="arrow-btn" id="nextDetailBtn" aria-label="Next Flag">→</button>
-          <button class="sq-btn" id="closeDetailBtn">✕</button>
+          <button class="arrow-btn" id="prevDetailBtn" aria-label="Previous Flag">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <button class="arrow-btn" id="nextDetailBtn" aria-label="Next Flag">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="sq-btn" id="closeDetailBtn">
+            <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
         </div>
       </div>
       <div class="modal-split">
@@ -468,7 +499,7 @@
       </div>
       <div class="color-pills" style="justify-content:flex-start;max-width:none;" id="mPills"></div>
       <div class="meaning-box">
-        <span class="field-label">Flag Meaning &amp; Symbolism</span>
+        <span class="field-label">Flag Meaning</span>
         <p id="mMeaning"></p>
       </div>
       <div class="meta-grid" id="mFacts"></div>
@@ -480,10 +511,21 @@
     <div class="sheet">
       <div class="top-bar">
         <h2 style="margin:0;">Menu</h2>
-        <button class="sq-btn" id="closeMenuBtn">✕</button>
+        <button class="sq-btn" id="closeMenuBtn">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div style="display:grid;gap:6px;">
+        <span class="field-label">Difficulty</span>
+        <div class="diff-grid" id="menuDiffGrid">
+          <button class="diff-btn" data-menu-diff="easy">Easy</button>
+          <button class="diff-btn" data-menu-diff="medium">Medium</button>
+          <button class="diff-btn" data-menu-diff="hard">Hard</button>
+          <button class="diff-btn" data-menu-diff="expert">Expert</button>
+        </div>
       </div>
       <div class="menu-actions">
-        <button class="menu-btn" id="menuModeBtn">Start / Modes</button>
+        <button class="menu-btn" id="menuModeBtn">Start</button>
         <button class="menu-btn" id="menuAtlasBtn">Atlas</button>
         <button class="menu-btn" id="menuCurrentFlagBtn">Inspect Flag</button>
         <button class="menu-btn" id="menuResetSeqBtn">Reset Sequence</button>
@@ -523,6 +565,13 @@
         if (el) el.href = url;
       });
     })();
+
+    const DIFF_CONFIG = {
+      easy:   { label:'Easy',   basePts:80,  penalty:0,  hintCost:5,  streakStep:10 },
+      medium: { label:'Medium', basePts:100, penalty:15, hintCost:10, streakStep:15 },
+      hard:   { label:'Hard',   basePts:130, penalty:25, hintCost:15, streakStep:20 },
+      expert: { label:'Expert', basePts:170, penalty:40, hintCost:20, streakStep:25 }
+    };
 
     const FLAG_MEANINGS = {
       'Afghanistan': 'White banner bearing the Shahada in black script, representing purity and faith in Islam.',
@@ -919,51 +968,39 @@
       ctx.clearRect(0, 0, w, h);
 
       if (item.name === 'Afghanistan'){
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = '#111111';
-        ctx.lineWidth = Math.max(2, h * 0.015);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = '#111111'; ctx.lineWidth = Math.max(2, h * 0.015);
         ctx.strokeRect(1, 1, w - 2, h - 2);
         ctx.fillStyle = '#111111';
         ctx.font = `700 ${Math.round(h * 0.12)}px serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'middle';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
         ctx.fillText('لا إله إلا الله محمد رسول الله', w * 0.5, h * 0.44);
         ctx.font = `600 ${Math.round(h * 0.08)}px sans-serif`;
         ctx.fillText('د افغانستان اسلامي امارت', w * 0.5, h * 0.64);
         return;
       }
-
       if (item.name === 'Vietnam'){
-        ctx.fillStyle = '#da251d';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#da251d'; ctx.fillRect(0, 0, w, h);
         drawStar(ctx, w * 0.5, h * 0.5, 5, h * 0.30, h * 0.115, '#ffff00');
         return;
       }
-
       if (item.name === 'Zambia'){
-        ctx.fillStyle = '#198a00';
-        ctx.fillRect(0, 0, w, h);
-        const bx = w * 0.68, by = h * 0.52, bw = w * 0.32, bh = h * 0.48;
-        const sw = bw / 3;
+        ctx.fillStyle = '#198a00'; ctx.fillRect(0, 0, w, h);
+        const bx = w * 0.68, by = h * 0.52, bw = w * 0.32, bh = h * 0.48, sw = bw / 3;
         ctx.fillStyle = '#de2010'; ctx.fillRect(bx, by, sw + 0.5, bh);
         ctx.fillStyle = '#000000'; ctx.fillRect(bx + sw, by, sw + 0.5, bh);
         ctx.fillStyle = '#ef7d00'; ctx.fillRect(bx + sw * 2, by, sw + 0.5, bh);
         drawStar(ctx, bx + bw * 0.5, h * 0.28, 5, h * 0.12, h * 0.05, '#ef7d00');
         return;
       }
-
       if (item.name === 'Japan'){
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
         ctx.beginPath(); ctx.arc(w * 0.5, h * 0.5, h * 0.3, 0, Math.PI * 2);
         ctx.fillStyle = '#bc002d'; ctx.fill();
         return;
       }
-
       if (item.name === 'Switzerland'){
-        ctx.fillStyle = '#da291c';
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = '#da291c'; ctx.fillRect(0, 0, w, h);
         const arm = h * 0.18, len = h * 0.54;
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(w * 0.5 - arm * 0.5, h * 0.5 - len * 0.5, arm, len);
@@ -994,12 +1031,8 @@
 
     function getFlagUrls(name){
       const urls = [];
-      if (EXTRA_WIKI_MAP.has(name)){
-        urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${EXTRA_WIKI_MAP.get(name)}`);
-      }
-      if (WIKI_SPECIAL_TITLES[name]){
-        urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${WIKI_SPECIAL_TITLES[name]}`);
-      }
+      if (EXTRA_WIKI_MAP.has(name)) urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${EXTRA_WIKI_MAP.get(name)}`);
+      if (WIKI_SPECIAL_TITLES[name]) urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${WIKI_SPECIAL_TITLES[name]}`);
       if (US_STATES[name]){
         urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_${encodeURIComponent(name.replace(/\s+/g, '_'))},_${encodeURIComponent(name.replace(/\s+/g, '_'))}.svg`);
         urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_${encodeURIComponent(name.replace(/\s+/g, '_'))}.svg`);
@@ -1024,12 +1057,8 @@
       let idx = 0;
       imgEl.onerror = () => {
         idx++;
-        if (idx < urls.length){
-          imgEl.src = urls[idx];
-        } else {
-          imgEl.onerror = null;
-          imgEl.src = fallbackUrl;
-        }
+        if (idx < urls.length) imgEl.src = urls[idx];
+        else { imgEl.onerror = null; imgEl.src = fallbackUrl; }
       };
       imgEl.src = urls[0] || fallbackUrl;
     }
@@ -1120,27 +1149,14 @@
     }
 
     const byName = new Map();
-    (window.VEXILLOPIE_ATLAS||[]).forEach(r => {
-      const n = normalize(r);
-      if (n) byName.set(n.name, n);
-    });
-    WORLD_197.forEach(([name, region, capital, languages, currency, colors]) => {
-      const n = normalize({ name, entityType:'Country', region, capital, languages, currency, colors });
-      if (n) byName.set(n.name, n);
-    });
-    Object.keys(US_STATES).forEach(st => {
-      const n = normalize({ name:st });
-      if (n) byName.set(n.name, n);
-    });
-    HISTORICAL_ORGS_AND_TERRITORIES.forEach(([name, entityType, region, capital, languages, currency, colors]) => {
-      const n = normalize({ name, entityType, region, capital, languages, currency, colors });
-      if (n) byName.set(n.name, n);
-    });
+    (window.VEXILLOPIE_ATLAS||[]).forEach(r => { const n = normalize(r); if (n) byName.set(n.name, n); });
+    WORLD_197.forEach(([name, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType:'Country', region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
+    Object.keys(US_STATES).forEach(st => { const n = normalize({ name:st }); if (n) byName.set(n.name, n); });
+    HISTORICAL_ORGS_AND_TERRITORIES.forEach(([name, entityType, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType, region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
     const entries = Array.from(byName.values());
 
     const $ = id => document.getElementById(id);
     const shuf = a => [...a].sort(() => Math.random() - .5);
-
     $('hubCountPill').textContent = `${entries.length} Flags`;
 
     (function initSplash3D(){
@@ -1149,39 +1165,30 @@
       if (!canvas || !splash) return;
       const ctx = canvas.getContext('2d');
 
-      const randomizedPool = shuf(entries.filter(e => !e.isHistorical)).slice(0, 14);
-      const carouselFlags = randomizedPool.map(e => {
+      const carouselFlags = shuf(entries.filter(e => !e.isHistorical)).slice(0, 14).map(e => {
         const img = new Image();
         img.referrerPolicy = 'no-referrer';
         attachFlagFallback(img, e);
         return { img, entry: e };
       });
 
-      const texW = 512, texH = 256;
+      const texW = 256, texH = 128;
       const texCanvas = document.createElement('canvas');
       texCanvas.width = texW; texCanvas.height = texH;
       const tCtx = texCanvas.getContext('2d');
       const imgData = tCtx.createImageData(texW, texH);
       const d = imgData.data;
 
-      function hash2(x, y){
-        const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123;
-        return s - Math.floor(s);
-      }
+      function hash2(x, y){ const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453123; return s - Math.floor(s); }
       function smoothNoise(x, y){
-        const ix = Math.floor(x), iy = Math.floor(y);
-        const fx = x - ix, fy = y - iy;
+        const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
         const ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
-        const a = hash2(ix, iy), b = hash2(ix + 1, iy);
-        const c = hash2(ix, iy + 1), d1 = hash2(ix + 1, iy + 1);
-        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d1) * ux * uy;
+        return (hash2(ix, iy) + (hash2(ix+1, iy) - hash2(ix, iy)) * ux) +
+               ((hash2(ix, iy+1) - hash2(ix, iy)) + ((hash2(ix, iy) - hash2(ix+1, iy) - hash2(ix, iy+1) + hash2(ix+1, iy+1)) * ux)) * uy;
       }
       function fbm(x, y){
         let v = 0, amp = 0.5, freq = 1;
-        for (let i = 0; i < 4; i++){
-          v += amp * smoothNoise(x * freq, y * freq);
-          freq *= 2.04; amp *= 0.5;
-        }
+        for (let i = 0; i < 3; i++){ v += amp * smoothNoise(x * freq, y * freq); freq *= 2.04; amp *= 0.5; }
         return v;
       }
 
@@ -1189,38 +1196,27 @@
         const lat = (py / texH) * Math.PI - Math.PI / 2;
         for (let px = 0; px < texW; px++){
           const lon = (px / texW) * Math.PI * 2;
-          const nx = Math.cos(lat) * Math.cos(lon) * 3.2 + 4.0;
-          const ny = Math.sin(lat) * 3.2 + 4.0;
-          const nz = Math.cos(lat) * Math.sin(lon) * 3.2 + 4.0;
+          const nx = Math.cos(lat) * Math.cos(lon) * 3.0 + 4.0;
+          const ny = Math.sin(lat) * 3.0 + 4.0;
+          const nz = Math.cos(lat) * Math.sin(lon) * 3.0 + 4.0;
           const elev = fbm(nx + nz * 0.45, ny + nz * 0.35);
-          const cloud = fbm(nx * 2.1 - 1.7, nz * 2.1 + ny * 0.8);
           const idx = (py * texW + px) * 4;
-
-          let r, g, b;
           if (elev > 0.51){
             const h = Math.min(1, (elev - 0.51) * 4.2);
-            const arid = Math.max(0, 1 - Math.abs(lat) / 0.55) * 0.42;
-            r = Math.round(44 + h * 88 + arid * 70);
-            g = Math.round(108 + h * 56 + arid * 36);
-            b = Math.round(52 + h * 46 - arid * 10);
+            d[idx] = Math.round(48 + h * 92);
+            d[idx+1] = Math.round(112 + h * 58);
+            d[idx+2] = Math.round(56 + h * 46);
           } else {
             const depth = Math.max(0, Math.min(1, (0.51 - elev) * 4.4));
-            r = Math.round(14 + (1 - depth) * 26);
-            g = Math.round(54 + (1 - depth) * 76);
-            b = Math.round(122 + (1 - depth) * 95);
+            d[idx] = Math.round(14 + (1 - depth) * 26);
+            d[idx+1] = Math.round(54 + (1 - depth) * 76);
+            d[idx+2] = Math.round(122 + (1 - depth) * 95);
           }
-
-          if (cloud > 0.66 && Math.abs(lat) < 1.25){
-            const cAmt = Math.min(0.45, (cloud - 0.66) * 2.2);
-            r = Math.round(r * (1 - cAmt) + 225 * cAmt);
-            g = Math.round(g * (1 - cAmt) + 236 * cAmt);
-            b = Math.round(b * (1 - cAmt) + 248 * cAmt);
-          }
-
-          d[idx] = r; d[idx + 1] = g; d[idx + 2] = b; d[idx + 3] = 255;
+          d[idx+3] = 255;
         }
       }
       tCtx.putImageData(imgData, 0, 0);
+      const sData = tCtx.getImageData(0, 0, texW, texH).data;
 
       const globeCanvas = document.createElement('canvas');
       const gCtx = globeCanvas.getContext('2d');
@@ -1238,7 +1234,7 @@
       let finished = false;
 
       function resize(){
-        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
         canvas.width = Math.floor(window.innerWidth * dpr);
         canvas.height = Math.floor(window.innerHeight * dpr);
         ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1256,11 +1252,11 @@
       function render(now){
         if (finished) return;
         const elapsed = now - startMs;
-        if (elapsed >= 10000){ finishSplash(); return; }
+        if (elapsed >= 6000){ finishSplash(); return; }
 
         const w = window.innerWidth, h = window.innerHeight;
         const cx = w / 2, cy = h * 0.56;
-        const R = Math.round(Math.min(w * 0.34, h * 0.24));
+        const R = Math.round(Math.min(w * 0.34, h * 0.23));
         ctx.clearRect(0, 0, w, h);
 
         const dia = R * 2;
@@ -1269,7 +1265,6 @@
 
         const gImg = gCtx.createImageData(dia, dia);
         const gd = gImg.data;
-        const sData = tCtx.getImageData(0, 0, texW, texH).data;
         const lx = -0.55, ly = -0.45, lz = 0.7;
         const lLen = Math.hypot(lx, ly, lz);
         const nlx = lx / lLen, nly = ly / lLen, nlz = lz / lLen;
@@ -1281,48 +1276,29 @@
             const r2 = nx * nx + ny * ny;
             const idx = (py * dia + px) * 4;
             if (r2 > 1){ gd[idx + 3] = 0; continue; }
-
             const nz = Math.sqrt(1 - r2);
             const rx = nx * Math.cos(rot) + nz * Math.sin(rot);
             const rz = -nx * Math.sin(rot) + nz * Math.cos(rot);
             const ry = ny;
-
             const lat = Math.asin(Math.max(-1, Math.min(1, -ry)));
             let lon = Math.atan2(rz, rx);
             if (lon < 0) lon += Math.PI * 2;
-
             const tx = Math.min(texW - 1, Math.floor((lon / (Math.PI * 2)) * texW));
             const ty = Math.min(texH - 1, Math.floor(((lat + Math.PI / 2) / Math.PI) * texH));
             const sIdx = (ty * texW + tx) * 4;
-
-            const diff = Math.max(0.14, nx * nlx + ny * nly + nz * nlz);
-            const rim = Math.pow(1 - nz, 3.2) * 0.32;
-
-            gd[idx] = Math.min(255, Math.round(sData[sIdx] * diff + rim * 110));
-            gd[idx + 1] = Math.min(255, Math.round(sData[sIdx + 1] * diff + rim * 175));
-            gd[idx + 2] = Math.min(255, Math.round(sData[sIdx + 2] * diff + rim * 245));
-            gd[idx + 3] = 255;
+            const diff = Math.max(0.16, nx * nlx + ny * nly + nz * nlz);
+            gd[idx] = Math.min(255, Math.round(sData[sIdx] * diff));
+            gd[idx+1] = Math.min(255, Math.round(sData[sIdx+1] * diff));
+            gd[idx+2] = Math.min(255, Math.round(sData[sIdx+2] * diff));
+            gd[idx+3] = 255;
           }
         }
         gCtx.putImageData(gImg, 0, 0);
 
-        const specGrad = gCtx.createRadialGradient(R * 0.62, R * 0.56, R * 0.04, R * 0.65, R * 0.6, R * 0.72);
-        specGrad.addColorStop(0, '#ffffff38');
-        specGrad.addColorStop(0.45, '#ffffff0c');
-        specGrad.addColorStop(1, '#ffffff00');
-        gCtx.fillStyle = specGrad;
-        gCtx.beginPath(); gCtx.arc(R, R, R, 0, Math.PI * 2); gCtx.fill();
-
-        const atm = ctx.createRadialGradient(cx, cy, R * 0.94, cx, cy, R * 1.28);
-        atm.addColorStop(0, '#38bdf858');
-        atm.addColorStop(1, '#38bdf800');
-        ctx.beginPath(); ctx.arc(cx, cy, R * 1.28, 0, Math.PI * 2);
-        ctx.fillStyle = atm; ctx.fill();
-
         const count = carouselFlags.length;
         const radiusX = Math.min(w * 0.44, R * 1.48);
         const radiusZ = R * 0.95;
-        const pullIn = Math.min(1, elapsed / 1500);
+        const pullIn = Math.min(1, elapsed / 1200);
 
         const items = carouselFlags.map((f, i) => {
           const theta = (i / count) * Math.PI * 2 + rot * 0.75;
@@ -1336,7 +1312,7 @@
             sy: cy + y3 * persp,
             fw: R * 0.42 * persp,
             fh: R * 0.26 * persp,
-            alpha: Math.max(0.24, Math.min(0.96, 0.35 + 0.58 * ((z3 + radiusZ) / (2 * radiusZ))))
+            alpha: Math.max(0.28, Math.min(0.96, 0.35 + 0.58 * ((z3 + radiusZ) / (2 * radiusZ))))
           };
         });
 
@@ -1363,11 +1339,11 @@
           tCtx2.restore();
         }
 
-        rot += 0.012;
+        rot += 0.014;
         requestAnimationFrame(render);
       }
       requestAnimationFrame(render);
-      setTimeout(finishSplash, 10000);
+      setTimeout(finishSplash, 6000);
     })();
 
     let audioCtx = null;
@@ -1393,16 +1369,19 @@
       }
     }
 
+    function makeTrack(){
+      return { sequence:[], seqIndex:0, points:0, streak:0, bestStreak:0, missed:0, total:0, right:0 };
+    }
+
     const st = {
       mode:'choice',
+      difficulty:'medium',
       subset:'all',
-      sequence:[],
-      seqIndex:0,
-      points:0,
-      streak:0,
-      bestStreak:0,
-      missed:0,
-      history:[],
+      tracks:{
+        choice: makeTrack(),
+        typing: makeTrack(),
+        compare: makeTrack()
+      },
       solved:false,
       lastOk:null,
       revealedAll:false,
@@ -1413,6 +1392,10 @@
       cmpOk:null,
       detailIndex:0
     };
+
+    function activeTrack(){
+      return st.tracks[st.mode] || st.tracks.choice;
+    }
 
     let scoreTimer = null;
     let scoreAdvanceFn = null;
@@ -1433,14 +1416,12 @@
         t.classList.remove('show');
         const fn = scoreAdvanceFn; scoreAdvanceFn = null;
         if (fn) fn();
-      }, interactive ? 2400 : 1600);
+      }, interactive ? 2200 : 1500);
     }
 
     function filteredPool(){
       const valid = entries.filter(e => e.colors?.length);
-      if (st.subset === 'Historical Flag'){
-        return valid.filter(e => e.isHistorical);
-      }
+      if (st.subset === 'Historical Flag') return valid.filter(e => e.isHistorical);
       const currentOnly = valid.filter(e => !e.isHistorical);
       if (st.subset === 'all') return currentOnly;
       const matched = currentOnly.filter(e => e.entityType === st.subset || (e.subsets || []).includes(st.subset));
@@ -1448,8 +1429,9 @@
     }
 
     function resetSequence(announce = true){
-      st.sequence = shuf(filteredPool());
-      st.seqIndex = 0;
+      const tr = activeTrack();
+      tr.sequence = shuf(filteredPool());
+      tr.seqIndex = 0;
       st.solved = false;
       st.lastOk = null;
       st.revealedAll = false;
@@ -1458,19 +1440,25 @@
       setupComparePair();
       if (announce){
         const label = st.subset === 'all' ? 'Current Flags' : st.subset;
-        showToast(`New sequence · ${label}`);
+        showToast(`${DIFF_CONFIG[st.difficulty].label} · ${label}`);
       }
     }
 
     function currentItem(){
-      if (!st.sequence.length) st.sequence = shuf(filteredPool());
-      return st.sequence[st.seqIndex % st.sequence.length];
+      const tr = activeTrack();
+      if (!tr.sequence.length) tr.sequence = shuf(filteredPool());
+      return tr.sequence[tr.seqIndex % tr.sequence.length];
+    }
+
+    function colorSignature(item){
+      return (item.colors || []).map(c => c[2].toLowerCase()).sort().join('|');
     }
 
     function buildSmartOptions(item){
       const pool = filteredPool();
       const seen = new Set([item.name.toLowerCase()]);
       const targetHexes = new Set((item.colors || []).map(c => c[2].toLowerCase()));
+      const targetSig = colorSignature(item);
 
       const scored = pool
         .filter(x => !seen.has(x.name.toLowerCase()))
@@ -1480,32 +1468,25 @@
           targetHexes.forEach(h => { if (hexes.has(h)) sharedHex++; });
           const pctDiff = Math.abs((item.colors?.[0]?.[1] || 50) - (x.colors?.[0]?.[1] || 50));
           const sameGroup = x.entityType === item.entityType ? 1 : 0;
-          const closeness = sharedHex * 10 + sameGroup * 3 - pctDiff * 0.1 + Math.random() * 2.5;
+          const sameSig = colorSignature(x) === targetSig ? 20 : 0;
+          const closeness = sameSig + sharedHex * 10 + sameGroup * 3 - pctDiff * 0.1 + Math.random() * 2;
           return { item: x, closeness };
         })
         .sort((a, b) => b.closeness - a.closeness);
 
-      const closeCount = Math.random() < 0.55 ? 2 : 1;
+      const closeTarget = st.difficulty === 'easy' ? 0 : st.difficulty === 'medium' ? 1 : st.difficulty === 'hard' ? 2 : 3;
       const picked = [];
-      for (const cand of scored){
-        if (picked.length >= closeCount) break;
+      const candList = st.difficulty === 'easy' ? [...scored].reverse() : scored;
+      for (const cand of candList){
+        if (picked.length >= closeTarget) break;
         const k = cand.item.name.toLowerCase();
         if (!seen.has(k)){ seen.add(k); picked.push(cand.item); }
       }
-
-      const distinctPool = shuf(scored.slice(Math.max(3, Math.floor(scored.length * 0.45))).map(s => s.item));
-      for (const other of distinctPool){
+      for (const cand of scored){
         if (picked.length >= 3) break;
-        const k = other.name.toLowerCase();
-        if (!seen.has(k)){ seen.add(k); picked.push(other); break; }
+        const k = cand.item.name.toLowerCase();
+        if (!seen.has(k)){ seen.add(k); picked.push(cand.item); }
       }
-
-      for (const fallback of shuf(pool)){
-        if (picked.length >= 3) break;
-        const k = fallback.name.toLowerCase();
-        if (!seen.has(k)){ seen.add(k); picked.push(fallback); }
-      }
-
       return shuf([item, ...picked.slice(0, 3)]);
     }
 
@@ -1520,7 +1501,7 @@
     }
 
     function renderColorPills(item){
-      const showPct = st.revealedAll || st.hinted.has('ratio');
+      const showPct = st.revealedAll || st.hinted.has('ratio') || st.difficulty === 'easy';
       $('colorPills').innerHTML = item.colors.map(c => {
         const spoiler = !st.revealedAll && isSpoilerColorName(c[0], item);
         const pctPart = showPct ? ` · ${c[1]}%` : '';
@@ -1529,45 +1510,36 @@
       }).join('');
     }
 
+    function syncDifficultyButtons(){
+      document.querySelectorAll('[data-hub-diff]').forEach(b => b.classList.toggle('active', b.dataset.hubDiff === st.difficulty));
+      document.querySelectorAll('[data-menu-diff]').forEach(b => b.classList.toggle('active', b.dataset.menuDiff === st.difficulty));
+    }
+
     function updateHud(){
-      const roundNo = st.seqIndex + 1;
-      $('ptsNum').textContent = st.points;
-      $('streakNum').textContent = st.streak;
-      $('hubBestPill').textContent = `Best Streak: ${st.bestStreak}`;
-      $('hubMissedText').textContent = `Missed: ${st.missed}`;
+      const tr = activeTrack();
+      const roundNo = tr.seqIndex + 1;
+      const diff = DIFF_CONFIG[st.difficulty];
+      $('ptsNum').textContent = tr.points;
+      $('streakNum').textContent = tr.streak;
+      $('hubBestPill').textContent = `Best: ${tr.bestStreak}`;
+      $('hubMissedPill').textContent = `Missed: ${tr.missed}`;
       $('roundTag').textContent = `#${roundNo}`;
+      $('diffTag').textContent = diff.label.toUpperCase();
       $('subsetTag').textContent = (st.subset === 'all' ? 'CURRENT' : st.subset).toUpperCase();
       $('footerRoundLabel').textContent = `#${roundNo}`;
       const modeNames = { choice:'Choice', typing:'Type', compare:'Compare', atlas:'Atlas' };
-      $('activeModeBadge').textContent = `${modeNames[st.mode] || 'Choice'} · ∞`;
-    }
-
-    function recordRound(name, ok, delta){
-      st.history.unshift({
-        round: st.seqIndex + 1,
-        name,
-        ok,
-        delta,
-        mode: st.mode
-      });
-      if (st.history.length > 40) st.history.length = 40;
+      $('activeModeBadge').textContent = `${modeNames[st.mode] || 'Choice'} · ${diff.label}`;
+      $('hintsBar').style.display = st.mode === 'compare' || st.mode === 'atlas' ? 'none' : 'flex';
+      syncDifficultyButtons();
     }
 
     function openScorecard(){
-      const total = st.history.length;
-      const right = st.history.filter(h => h.ok).length;
-      const acc = total ? Math.round((right / total) * 100) : 0;
+      const tr = activeTrack();
+      const acc = tr.total ? Math.round((tr.right / tr.total) * 100) : 0;
       $('scoreKpis').innerHTML = `
-        <div class="score-kpi"><span>Points</span><strong>${st.points}</strong></div>
-        <div class="score-kpi"><span>Streak / Best</span><strong>${st.streak} / ${st.bestStreak}</strong></div>
-        <div class="score-kpi"><span>Accuracy</span><strong>${acc}% (${right}/${total})</strong></div>`;
-      $('scoreHistoryList').innerHTML = st.history.length
-        ? st.history.map(h => `
-          <div class="history-row">
-            <span><strong>#${h.round}</strong> · ${h.name}</span>
-            <span style="color:${h.ok ? '#34f5a8' : '#ff6b81'};font-weight:800;">${h.ok ? `✓ +${h.delta}` : '✕'}</span>
-          </div>`).join('')
-        : `<div style="color:var(--muted);font-size:.84rem;">No completed rounds yet.</div>`;
+        <div class="score-kpi"><span>Points</span><strong>${tr.points}</strong></div>
+        <div class="score-kpi"><span>Streak / Best</span><strong>${tr.streak} / ${tr.bestStreak}</strong></div>
+        <div class="score-kpi"><span>Accuracy</span><strong>${acc}% (${tr.right}/${tr.total})</strong></div>`;
       $('scoreModal').classList.add('open');
     }
 
@@ -1613,9 +1585,10 @@
       }
 
       const options = buildSmartOptions(item);
+      const showSub = st.difficulty === 'easy';
       $('answerArea').innerHTML = `
         <div class="ans-grid">
-          ${options.map(opt => `<button class="ans-card" data-ans="${opt.name}"><strong>${opt.name}</strong><span>${opt.entityType}</span></button>`).join('')}
+          ${options.map(opt => `<button class="ans-card" data-ans="${opt.name}"><strong>${opt.name}</strong>${showSub ? `<span>${opt.entityType}</span>` : ''}</button>`).join('')}
         </div>`;
       $('answerArea').querySelectorAll('[data-ans]').forEach(btn => {
         btn.onclick = () => handleGuess(btn.dataset.ans);
@@ -1625,21 +1598,25 @@
     function handleGuess(raw){
       if (st.solved) return;
       const item = currentItem();
+      const tr = activeTrack();
+      const diff = DIFF_CONFIG[st.difficulty];
       const ok = String(raw || '').trim().toLowerCase() === item.name.toLowerCase();
       st.solved = true;
       st.lastOk = ok;
       st.revealedAll = true;
+      tr.total++;
       let delta = 0;
       if (ok){
-        st.streak++;
-        st.bestStreak = Math.max(st.bestStreak, st.streak);
-        delta = Math.max(20, 100 - st.hinted.size * 10 + Math.min((st.streak - 1) * 15, 60));
-        st.points += delta;
+        tr.right++;
+        tr.streak++;
+        tr.bestStreak = Math.max(tr.bestStreak, tr.streak);
+        delta = Math.max(20, diff.basePts - st.hinted.size * diff.hintCost + Math.min((tr.streak - 1) * diff.streakStep, 90));
+        tr.points += delta;
       } else {
-        st.streak = 0;
-        st.missed++;
+        tr.streak = 0;
+        tr.missed++;
+        tr.points = Math.max(0, tr.points - diff.penalty);
       }
-      recordRound(item.name, ok, delta);
       triggerFeedback(ok);
       renderPlay();
       showToast(ok ? `✓ +${delta} · ${item.name}` : `✕ ${item.name}`, true, () => {
@@ -1651,11 +1628,12 @@
       clearTimeout(scoreTimer);
       scoreAdvanceFn = null;
       $('toast').classList.remove('show');
-      st.seqIndex++;
-      if (st.seqIndex >= st.sequence.length){
-        st.sequence = shuf(filteredPool());
-        st.seqIndex = 0;
-        showToast('New sequence started');
+      const tr = activeTrack();
+      tr.seqIndex++;
+      if (tr.seqIndex >= tr.sequence.length){
+        tr.sequence = shuf(filteredPool());
+        tr.seqIndex = 0;
+        showToast('New sequence');
       }
       st.solved = false;
       st.lastOk = null;
@@ -1667,8 +1645,9 @@
     }
 
     function previousRound(){
-      if (st.seqIndex <= 0) return;
-      st.seqIndex--;
+      const tr = activeTrack();
+      if (tr.seqIndex <= 0) return;
+      tr.seqIndex--;
       st.solved = true;
       st.lastOk = null;
       st.revealedAll = true;
@@ -1676,17 +1655,19 @@
     }
 
     function applyHint(kind){
-      if (st.solved || st.hinted.has(kind)) return;
+      if (st.solved || st.hinted.has(kind) || st.mode === 'compare') return;
       const item = currentItem();
+      const tr = activeTrack();
+      const cost = DIFF_CONFIG[st.difficulty].hintCost;
       st.hinted.add(kind);
-      st.points = Math.max(0, st.points - 10);
+      tr.points = Math.max(0, tr.points - cost);
       updateHud();
       document.querySelector(`[data-hint="${kind}"]`)?.classList.add('used');
 
-      if (kind === 'region') showToast(`🌐 ${item.region}`);
-      else if (kind === 'subset') showToast(`▲ ${item.entityType}`);
+      if (kind === 'region') showToast(item.region);
+      else if (kind === 'subset') showToast(item.entityType);
       else if (kind === 'ratio'){ renderColorPills(item); showToast('%'); }
-      else if (kind === 'letter') showToast(`🔤 "${item.name[0]}"`);
+      else if (kind === 'letter') showToast(`"${item.name[0]}"`);
     }
 
     function setupComparePair(){
@@ -1703,7 +1684,9 @@
     function renderCompare(){
       if (!st.cmpPair) setupComparePair();
       const { a, b, target } = st.cmpPair;
-      showToast(target.name);
+      const tr = activeTrack();
+      const diff = DIFF_CONFIG[st.difficulty];
+      $('cmpPrompt').innerHTML = `Which pie is <span>${target.name}</span>?`;
 
       const slotHtml = (item, key) => {
         const picked = st.cmpPicked === key;
@@ -1721,23 +1704,25 @@
           el.onclick = () => {
             const chosen = el.dataset.cmpSlot === 'A' ? a : b;
             const ok = chosen.name === target.name;
-            const delta = ok ? 100 : 0;
+            const delta = ok ? Math.max(20, diff.basePts + Math.min(tr.streak * diff.streakStep, 80)) : 0;
             st.cmpDone = true;
             st.cmpPicked = el.dataset.cmpSlot;
             st.cmpOk = ok;
+            tr.total++;
             if (ok){
-              st.streak++;
-              st.bestStreak = Math.max(st.bestStreak, st.streak);
-              st.points += delta;
+              tr.right++;
+              tr.streak++;
+              tr.bestStreak = Math.max(tr.bestStreak, tr.streak);
+              tr.points += delta;
             } else {
-              st.streak = 0;
-              st.missed++;
+              tr.streak = 0;
+              tr.missed++;
+              tr.points = Math.max(0, tr.points - diff.penalty);
             }
-            recordRound(target.name, ok, delta);
             triggerFeedback(ok);
             renderCompare();
             updateHud();
-            showToast(ok ? `✓ +100 · ${target.name}` : `✕ ${target.name}`, true, () => {
+            showToast(ok ? `✓ +${delta} · ${target.name}` : `✕ ${target.name}`, true, () => {
               if (st.cmpDone && st.mode === 'compare'){ setupComparePair(); renderCompare(); }
             });
           };
@@ -1802,7 +1787,8 @@
       $('menuModal').classList.remove('open');
       $('startScreen').classList.add('open');
       $('appRoot').style.display = 'none';
-      if (announce) showToast('Start / Settings');
+      updateHud();
+      if (announce) showToast('Start');
     }
 
     function launchGame(chosenMode){
@@ -1815,10 +1801,17 @@
       renderPlay();
     }
 
+    document.querySelectorAll('[data-hub-diff]').forEach(btn => {
+      btn.onclick = () => { st.difficulty = btn.dataset.hubDiff; syncDifficultyButtons(); };
+    });
+    document.querySelectorAll('[data-menu-diff]').forEach(btn => {
+      btn.onclick = () => { st.difficulty = btn.dataset.menuDiff; updateHud(); renderPlay(); };
+    });
     document.querySelectorAll('[data-hub-mode]').forEach(btn => {
       btn.onclick = () => {
         st.mode = btn.dataset.hubMode;
         document.querySelectorAll('[data-hub-mode]').forEach(b => b.classList.toggle('active', b === btn));
+        updateHud();
       };
     });
     $('playNowBtn').onclick = () => launchGame();
@@ -1826,12 +1819,12 @@
     $('scoreCardBtn').onclick = openScorecard;
     $('closeScoreBtn').onclick = () => $('scoreModal').classList.remove('open');
     $('scoreModal').onclick = e => { if (e.target.id === 'scoreModal') $('scoreModal').classList.remove('open'); };
-    $('resetScoreBtn').onclick = () => {
-      st.points = 0; st.streak = 0; st.bestStreak = 0; st.missed = 0; st.history = [];
+    $('resetModeScoreBtn').onclick = () => {
+      st.tracks[st.mode] = { ...makeTrack(), sequence: activeTrack().sequence, seqIndex: activeTrack().seqIndex };
       updateHud(); openScorecard();
     };
 
-    $('menuBtn').onclick = () => $('menuModal').classList.add('open');
+    $('menuBtn').onclick = () => { syncDifficultyButtons(); $('menuModal').classList.add('open'); };
     $('closeMenuBtn').onclick = () => $('menuModal').classList.remove('open');
     $('menuModal').onclick = e => { if (e.target.id === 'menuModal') $('menuModal').classList.remove('open'); };
     $('menuModeBtn').onclick = () => openStartHub(false);
