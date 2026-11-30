@@ -19,17 +19,43 @@
     }
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
-    .app { max-width:1280px; margin:0 auto; padding:16px; display:grid; gap:14px; }
 
-    header { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    /* 3D Splash & Start Overlays */
+    .overlay {
+      position:fixed; inset:0; z-index:50; display:none;
+      flex-direction:column; align-items:center; justify-content:center;
+      gap:18px; padding:24px; text-align:center;
+      background:radial-gradient(circle at 50% 25%,#1e2b4d 0%,#0b0e17 72%);
+    }
+    .overlay.open { display:flex; }
+    #globeCanvas {
+      width:240px; height:240px; border-radius:50%;
+      box-shadow:0 0 40px #4da3ff33, inset 0 0 28px #000b;
+    }
+    .start-card {
+      width:min(460px,100%); background:#151b2b; border:1px solid var(--line);
+      border-radius:22px; padding:22px; display:grid; gap:14px;
+    }
+
+    /* Round Toast */
+    .toast {
+      position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-20px);
+      z-index:40; background:#1b2438f2; border:1px solid #7df0c688; color:var(--text);
+      padding:8px 16px; border-radius:999px; font-size:.86rem; font-weight:700;
+      opacity:0; pointer-events:none; transition:.22s ease; box-shadow:0 10px 28px #0009;
+    }
+    .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+
+    .app { max-width:1280px; margin:0 auto; padding:14px; display:grid; gap:12px; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:10px; }
     .brand { display:flex; align-items:center; gap:10px; }
     .mark {
-      display:grid; place-items:center; width:38px; height:38px; border-radius:12px;
+      display:grid; place-items:center; width:36px; height:36px; border-radius:11px;
       background:conic-gradient(#ffce55 0 26%,#f26d7d 26% 46%,#61d2ff 46% 72%,#7df0c6 72%);
-      color:#0e111b; font-weight:900; font-size:.9rem;
+      color:#0e111b; font-weight:900; font-size:.88rem;
     }
     h1,h2,h3,p { margin:0; }
-    h1 { font-size:1.25rem; letter-spacing:-.02em; }
+    h1 { font-size:1.2rem; letter-spacing:-.02em; }
 
     .row-flex { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
     .icon-btn, .tab-btn, .pill-btn {
@@ -51,48 +77,56 @@
 
     .panel {
       background:linear-gradient(160deg,#1a2132e8,#121722f5);
-      border:1px solid var(--line); border-radius:20px; padding:18px;
+      border:1px solid var(--line); border-radius:20px; padding:16px;
     }
     .hud { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
-    .stats { display:flex; gap:8px; flex-wrap:wrap; font-size:.85rem; color:var(--muted); }
+    .stats { display:flex; gap:8px; flex-wrap:wrap; font-size:.84rem; color:var(--muted); }
     .stats strong { color:var(--text); }
 
     .stage {
       display:grid; grid-template-columns:minmax(220px,300px) minmax(0,1fr);
-      gap:22px; align-items:center; margin-top:14px;
+      gap:20px; align-items:center; margin-top:12px;
     }
-    .pie-box { display:grid; place-items:center; position:relative; padding:8px; }
+    .pie-col { display:flex; flex-direction:column; align-items:center; gap:10px; }
     .pie {
-      width:240px; aspect-ratio:1; border-radius:50%; position:relative;
+      width:228px; aspect-ratio:1; border-radius:50%;
       box-shadow:0 0 0 10px #ffffff08, 0 14px 32px #0008;
     }
-    .pie.sm { width:156px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
-    .q-title { font-size:clamp(1.2rem,2.4vw,1.7rem); letter-spacing:-.02em; margin:6px 0; }
-    .q-sub { color:var(--muted); font-size:.9rem; }
+    .pie.sm { width:152px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
 
-    .answers { display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px; }
-    .ans {
-      display:flex; justify-content:space-between; align-items:center; gap:8px;
-      text-align:left; padding:12px; border-radius:13px;
-      border:1px solid var(--line); background:#ffffff08;
+    /* Colour indicator right beneath pie chart */
+    .under-legend {
+      display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
+      max-width:300px; font-size:.78rem; color:var(--muted);
     }
-    .ans:hover { background:#ffffff14; border-color:#7889ad; }
-    .ans small { color:var(--muted); font-size:.75rem; }
+    .leg-item {
+      display:inline-flex; align-items:center; gap:5px;
+      background:#ffffff08; border:1px solid #ffffff14; padding:3px 8px; border-radius:999px;
+    }
+    .sw { width:10px; height:10px; border-radius:50%; border:1px solid #ffffff77; flex-shrink:0; }
+
+    .q-title { font-size:clamp(1.15rem,2.2vw,1.6rem); letter-spacing:-.02em; margin:6px 0 4px; }
+    .q-sub { color:var(--muted); font-size:.88rem; }
+
+    /* Always 2x2 pill answer grid */
+    .answers-2x2 {
+      display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px;
+    }
+    .ans-pill {
+      display:flex; justify-content:space-between; align-items:center; gap:8px;
+      text-align:left; padding:11px 14px; border-radius:999px;
+      border:1px solid var(--line); background:#ffffff09;
+    }
+    .ans-pill:hover { background:#ffffff16; border-color:#7889ad; }
+    .ans-pill small { color:var(--muted); font-size:.72rem; }
 
     .type-row { display:flex; gap:8px; margin-top:14px; }
     .type-row input {
       flex:1; background:#0b0f18; border:1px solid var(--line);
-      border-radius:12px; padding:11px 13px; outline:none;
+      border-radius:999px; padding:10px 14px; outline:none;
     }
 
-    .legend { display:flex; gap:7px; flex-wrap:wrap; margin-top:12px; font-size:.8rem; color:var(--muted); }
-    .leg-item {
-      display:inline-flex; align-items:center; gap:5px;
-      background:#ffffff07; border:1px solid #ffffff12; padding:3px 8px; border-radius:8px;
-    }
-    .sw { width:11px; height:11px; border-radius:3px; border:1px solid #ffffff66; }
-
-    /* Compare: always 2 pie charts + full info */
+    /* Compare (always 2 pie charts + details) */
     .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
     .cmp-card {
       background:#ffffff06; border:1px solid var(--line); border-radius:16px;
@@ -108,7 +142,7 @@
     .meta-box span { display:block; font-size:.7rem; color:var(--muted); }
     .meta-box strong { font-size:.84rem; }
 
-    /* Atlas grid */
+    /* Atlas */
     .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-top:14px; }
     .atlas-card {
       background:#ffffff07; border:1px solid var(--line); border-radius:15px;
@@ -120,7 +154,6 @@
     }
     .bars { display:flex; height:9px; border-radius:6px; overflow:hidden; }
 
-    /* Drawer & Detail Modal */
     .backdrop {
       position:fixed; inset:0; background:#02040ab8; display:none;
       place-items:center; padding:14px; z-index:30; overflow-y:auto;
@@ -141,13 +174,41 @@
       .compare-grid { grid-template-columns:1fr; }
     }
     @media (max-width:540px) {
-      .answers { grid-template-columns:1fr; }
       .modal-split { grid-template-columns:1fr; }
       .meta-grid { grid-template-columns:1fr; }
     }
   </style>
 </head>
 <body>
+  <!-- 3D GLOBE SPLASH SCREEN -->
+  <div class="overlay open" id="splashScreen">
+    <div class="mark" style="width:52px;height:52px;border-radius:16px;font-size:1.1rem;">VP</div>
+    <canvas id="globeCanvas" width="240" height="240"></canvas>
+    <div>
+      <h2 style="font-size:1.5rem;">VexilloPie</h2>
+      <p class="q-sub">3D Globe · Flag Colour Atlas</p>
+    </div>
+    <button class="pill-btn primary" id="splashEnterBtn">Continue</button>
+  </div>
+
+  <!-- START SCREEN -->
+  <div class="overlay" id="startScreen">
+    <div class="start-card">
+      <div class="brand" style="justify-content:center;">
+        <div class="mark">VP</div>
+        <h2>VexilloPie</h2>
+      </div>
+      <p class="q-sub">Unlimited rounds · Catalogued Countries, US States &amp; Subsets</p>
+      <div class="row-flex" style="justify-content:center;">
+        <button class="pill-btn primary" id="startPlayBtn">🎯 Play</button>
+        <button class="pill-btn" id="startCompareBtn">⚖️ Compare</button>
+        <button class="pill-btn" id="startAtlasBtn">🗺️ Atlas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Identify the flag</div>
+
   <div class="app">
     <header>
       <div class="brand">
@@ -155,9 +216,9 @@
         <h1>VexilloPie</h1>
       </div>
       <div class="row-flex">
-        <button class="icon-btn" id="shareBtn" title="Share streak">📤</button>
-        <button class="icon-btn" id="settingsBtn" title="Filters & Options">⚙️</button>
-        <button class="pill-btn primary" id="nextTopBtn" title="Next round">⏭️</button>
+        <button class="icon-btn" id="shareBtn" title="Share">📤</button>
+        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
+        <button class="pill-btn primary" id="nextTopBtn" title="Next">⏭️</button>
       </div>
     </header>
 
@@ -184,21 +245,21 @@
       </div>
 
       <div class="stage">
-        <div class="pie-box">
+        <div class="pie-col">
           <div class="pie" id="mainPie"></div>
+          <div class="under-legend" id="underPieLegend"></div>
         </div>
         <div>
           <span class="badge" id="qTag">Flag</span>
-          <h2 class="q-title" id="qTitle">Identify the flag profile</h2>
-          <p class="q-sub" id="qSub">Match the colour proportions to the right entry.</p>
+          <h2 class="q-title" id="qTitle"></h2>
+          <p class="q-sub" id="qSub"></p>
           <div id="answerBox"></div>
           <div class="row-flex" style="margin-top:12px;">
             <button class="pill-btn" data-hint="fifty" title="50/50">✂️</button>
-            <button class="pill-btn" data-hint="pct" title="Show percentages">%</button>
+            <button class="pill-btn" data-hint="pct" title="Exact shades & %">%</button>
             <button class="pill-btn" data-hint="letter" title="First letter">🔤</button>
             <button class="pill-btn" data-hint="subset" title="Subset clue">🧩</button>
           </div>
-          <div class="legend" id="mainLegend"></div>
         </div>
       </div>
     </main>
@@ -246,7 +307,7 @@
         <img id="mFlag" alt="" onerror="this.style.opacity='.2'" />
         <div class="pie sm" id="mPie"></div>
       </div>
-      <div class="legend" id="mLegend"></div>
+      <div class="under-legend" style="max-width:none;justify-content:flex-start;" id="mLegend"></div>
       <div class="meta-grid" id="mFacts"></div>
       <p class="q-sub" id="mNote"></p>
     </div>
@@ -289,83 +350,133 @@
 
   <script src="atlas-data.js"></script>
   <script>
+    // 3D Rotating Globe on Splash Screen
+    (function initGlobe(){
+      const canvas = document.getElementById('globeCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let angle = 0;
+      const continents = [
+        {lat:0.35, lon:0.2, r:0.42, color:'#2dd4bf'},
+        {lat:-0.25, lon:1.4, r:0.48, color:'#34d399'},
+        {lat:0.55, lon:2.5, r:0.38, color:'#60a5fa'},
+        {lat:-0.4, lon:4.1, r:0.35, color:'#2dd4bf'}
+      ];
+      function draw(){
+        const w = canvas.width, h = canvas.height, cx = w/2, cy = h/2, R = w*0.44;
+        ctx.clearRect(0,0,w,h);
+        const grad = ctx.createRadialGradient(cx-R*0.35, cy-R*0.35, R*0.1, cx, cy, R);
+        grad.addColorStop(0, '#2563eb');
+        grad.addColorStop(0.7, '#172554');
+        grad.addColorStop(1, '#090d1a');
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.clip();
+        ctx.strokeStyle = '#93c5fd28'; ctx.lineWidth = 1;
+        for (let i=-2;i<=2;i++){
+          ctx.beginPath(); ctx.ellipse(cx, cy, R, Math.abs(i)*R*0.32, 0, 0, Math.PI*2); ctx.stroke();
+        }
+        for (let m=0;m<6;m++){
+          const lon = m*(Math.PI/3) + angle;
+          const rx = Math.abs(Math.cos(lon))*R;
+          ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(2,rx), R, 0, 0, Math.PI*2); ctx.stroke();
+        }
+        continents.forEach(c => {
+          const rotLon = c.lon + angle;
+          const x3 = Math.cos(c.lat)*Math.sin(rotLon);
+          const y3 = Math.sin(c.lat);
+          const z3 = Math.cos(c.lat)*Math.cos(rotLon);
+          if (z3 > -0.15){
+            ctx.beginPath();
+            ctx.arc(cx + x3*R, cy - y3*R, c.r*R*(0.45+0.55*Math.max(0,z3)), 0, Math.PI*2);
+            ctx.fillStyle = c.color + '88'; ctx.fill();
+          }
+        });
+        ctx.restore();
+        angle += 0.018;
+        if (document.getElementById('splashScreen')?.classList.contains('open')) requestAnimationFrame(draw);
+      }
+      draw();
+    })();
+
     const US_STATES = {
-      'Alabama':['Montgomery',['Cross','Americas','US State'],[['White',68,'#ffffff'],['Crimson',32,'#b10021']]],
-      'Alaska':['Juneau',['Celestial','Americas','US State'],[['Navy Blue',95,'#0f204b'],['Gold',5,'#ffb612']]],
-      'Arizona':['Phoenix',['Celestial','Americas','US State'],[['Blue',34,'#002868'],['Red',28,'#bf0a30'],['Gold',28,'#fed700'],['Copper',10,'#ce5c17']]],
-      'Arkansas':['Little Rock',['Celestial','Americas','US State'],[['Red',64,'#bf0a30'],['White',24,'#ffffff'],['Blue',12,'#002868']]],
-      'California':['Sacramento',['Celestial','Americas','US State'],[['White',66,'#ffffff'],['Red',18,'#b71234'],['Brown',11,'#6b4423'],['Green',5,'#008542']]],
-      'Colorado':['Denver',['Stripes','Americas','US State'],[['Blue',48,'#002868'],['White',28,'#ffffff'],['Red',15,'#bf0a30'],['Gold',9,'#ffd700']]],
-      'Connecticut':['Hartford',['Americas','US State'],[['Blue',74,'#002868'],['White',14,'#ffffff'],['Gold',7,'#fcd116'],['Green',5,'#008542']]],
-      'Delaware':['Dover',['Americas','US State'],[['Blue',66,'#5b92e5'],['Buff',26,'#e8d3a3'],['Gold',8,'#fcd116']]],
-      'Florida':['Tallahassee',['Cross','Americas','US State'],[['White',64,'#ffffff'],['Red',26,'#c8102e'],['Gold',10,'#fcd116']]],
-      'Georgia':['Atlanta',['Canton','Celestial','Stripes','Americas','US State'],[['Red',46,'#bf0a30'],['White',32,'#ffffff'],['Blue',16,'#002868'],['Gold',6,'#fcd116']]],
-      'Hawaii':['Honolulu',['Canton','Stripes','Island','Americas','Oceania','US State'],[['White',34,'#ffffff'],['Red',33,'#c8102e'],['Blue',33,'#012169']]],
-      'Idaho':['Boise',['Americas','US State'],[['Navy Blue',76,'#002868'],['Gold',14,'#fcd116'],['Red',10,'#c8102e']]],
-      'Illinois':['Springfield',['Americas','US State'],[['White',78,'#ffffff'],['Brown',9,'#7c4d25'],['Blue',7,'#002868'],['Gold',6,'#fcd116']]],
-      'Indiana':['Indianapolis',['Celestial','Americas','US State'],[['Navy Blue',85,'#002868'],['Gold',15,'#ffb612']]],
-      'Iowa':['Des Moines',['Tricolour','Americas','US State'],[['White',42,'#ffffff'],['Blue',29,'#002868'],['Red',29,'#bf0a30']]],
-      'Kansas':['Topeka',['Americas','US State'],[['Blue',75,'#002868'],['Gold',15,'#fcd116'],['Green',10,'#2e7d32']]],
-      'Kentucky':['Frankfort',['Americas','US State'],[['Navy Blue',78,'#002868'],['Gold',12,'#fcd116'],['White',10,'#ffffff']]],
-      'Louisiana':['Baton Rouge',['Americas','US State'],[['Blue',74,'#002868'],['White',18,'#ffffff'],['Gold',8,'#fcd116']]],
-      'Maine':['Augusta',['Americas','US State'],[['Blue',76,'#002868'],['Gold',12,'#fcd116'],['Green',12,'#2e7d32']]],
-      'Maryland':['Annapolis',['Cross','Americas','US State'],[['Gold',27,'#eaab00'],['Black',27,'#111827'],['Red',23,'#9e1b32'],['White',23,'#ffffff']]],
-      'Massachusetts':['Boston',['Americas','US State'],[['White',82,'#ffffff'],['Blue',11,'#002868'],['Gold',7,'#fcd116']]],
-      'Michigan':['Lansing',['Americas','US State'],[['Navy Blue',76,'#002868'],['Light Blue',12,'#4a90e2'],['Gold',12,'#fcd116']]],
-      'Minnesota':['Saint Paul',['Celestial','Americas','US State'],[['Dark Blue',54,'#002d5d'],['Sky Blue',38,'#52c9e8'],['White',8,'#ffffff']]],
-      'Mississippi':['Jackson',['Celestial','Americas','US State'],[['Navy Blue',52,'#002868'],['Red',28,'#bf0a30'],['Gold',12,'#fcd116'],['White',8,'#ffffff']]],
-      'Missouri':['Jefferson City',['Tricolour','Celestial','Americas','US State'],[['Red',31,'#bf0a30'],['White',35,'#ffffff'],['Blue',34,'#002868']]],
-      'Montana':['Helena',['Americas','US State'],[['Navy Blue',76,'#002868'],['Gold',14,'#fcd116'],['Green',10,'#2e7d32']]],
-      'Nebraska':['Lincoln',['Americas','US State'],[['Navy Blue',78,'#002868'],['Gold',16,'#fcd116'],['White',6,'#ffffff']]],
-      'Nevada':['Carson City',['Celestial','Americas','US State'],[['Cobalt Blue',88,'#0033a0'],['Silver',7,'#c0c0c0'],['Gold',5,'#fcd116']]],
-      'New Hampshire':['Concord',['Americas','US State'],[['Navy Blue',76,'#002868'],['Gold',16,'#fcd116'],['White',8,'#ffffff']]],
-      'New Jersey':['Trenton',['Americas','US State'],[['Buff',78,'#e5c17b'],['Blue',14,'#002868'],['White',8,'#ffffff']]],
-      'New Mexico':['Santa Fe',['Celestial','Americas','US State'],[['Gold',86,'#ffd700'],['Red',14,'#bf0a30']]],
-      'New York':['Albany',['Americas','US State'],[['Dark Blue',75,'#002868'],['Gold',15,'#fcd116'],['White',10,'#ffffff']]],
-      'North Carolina':['Raleigh',['Celestial','Americas','US State'],[['Blue',34,'#002868'],['Red',33,'#bf0a30'],['White',30,'#ffffff'],['Gold',3,'#fcd116']]],
+      'Alabama':['Montgomery',['Cross','Americas','US State'],[['Pure White',68,'#ffffff'],['Crimson Red',32,'#b10021']]],
+      'Alaska':['Juneau',['Celestial','Americas','US State'],[['Navy Blue',95,'#0f204b'],['Gold Yellow',5,'#ffb612']]],
+      'Arizona':['Phoenix',['Celestial','Americas','US State'],[['Liberty Blue',34,'#002868'],['Crimson Red',28,'#bf0a30'],['Sunburst Gold',28,'#fed700'],['Copper',10,'#ce5c17']]],
+      'Arkansas':['Little Rock',['Celestial','Americas','US State'],[['Cardinal Red',64,'#bf0a30'],['Pure White',24,'#ffffff'],['Royal Blue',12,'#002868']]],
+      'California':['Sacramento',['Celestial','Americas','US State'],[['Snow White',66,'#ffffff'],['Bear Red',18,'#b71234'],['Grizzly Brown',11,'#6b4423'],['Turf Green',5,'#008542']]],
+      'Colorado':['Denver',['Stripes','Americas','US State'],[['Sky Blue',48,'#002868'],['Snow White',28,'#ffffff'],['Scarlet Red',15,'#bf0a30'],['Sunshine Gold',9,'#ffd700']]],
+      'Connecticut':['Hartford',['Americas','US State'],[['Azure Blue',74,'#002868'],['Ivory White',14,'#ffffff'],['Vineyard Gold',7,'#fcd116'],['Foliage Green',5,'#008542']]],
+      'Delaware':['Dover',['Americas','US State'],[['Colonial Blue',66,'#5b92e5'],['Cream Buff',26,'#e8d3a3'],['Gilded Gold',8,'#fcd116']]],
+      'Florida':['Tallahassee',['Cross','Americas','US State'],[['Ivory White',64,'#ffffff'],['Crimson Red',26,'#c8102e'],['Marigold Gold',10,'#fcd116']]],
+      'Georgia':['Atlanta',['Canton','Celestial','Stripes','Americas','US State'],[['Scarlet Red',46,'#bf0a30'],['Pure White',32,'#ffffff'],['Navy Blue',16,'#002868'],['Gilded Gold',6,'#fcd116']]],
+      'Hawaii':['Honolulu',['Canton','Stripes','Island','Americas','Oceania','US State'],[['Pure White',34,'#ffffff'],['Crimson Red',33,'#c8102e'],['Royal Blue',33,'#012169']]],
+      'Idaho':['Boise',['Americas','US State'],[['Navy Blue',76,'#002868'],['Miner Gold',14,'#fcd116'],['Crimson Red',10,'#c8102e']]],
+      'Illinois':['Springfield',['Americas','US State'],[['Pure White',78,'#ffffff'],['Earth Brown',9,'#7c4d25'],['Navy Blue',7,'#002868'],['Prairie Gold',6,'#fcd116']]],
+      'Indiana':['Indianapolis',['Celestial','Americas','US State'],[['Navy Blue',85,'#002868'],['Torch Gold',15,'#ffb612']]],
+      'Iowa':['Des Moines',['Tricolour','Americas','US State'],[['Pure White',42,'#ffffff'],['Royal Blue',29,'#002868'],['Scarlet Red',29,'#bf0a30']]],
+      'Kansas':['Topeka',['Americas','US State'],[['Cobalt Blue',75,'#002868'],['Sunflower Gold',15,'#fcd116'],['Meadow Green',10,'#2e7d32']]],
+      'Kentucky':['Frankfort',['Americas','US State'],[['Navy Blue',78,'#002868'],['Goldenrod',12,'#fcd116'],['Pure White',10,'#ffffff']]],
+      'Louisiana':['Baton Rouge',['Americas','US State'],[['Pelican Blue',74,'#002868'],['Pure White',18,'#ffffff'],['Creole Gold',8,'#fcd116']]],
+      'Maine':['Augusta',['Americas','US State'],[['Pine Blue',76,'#002868'],['Harvest Gold',12,'#fcd116'],['Forest Green',12,'#2e7d32']]],
+      'Maryland':['Annapolis',['Cross','Americas','US State'],[['Calvert Gold',27,'#eaab00'],['Sable Black',27,'#111827'],['Crossland Red',23,'#9e1b32'],['Argente White',23,'#ffffff']]],
+      'Massachusetts':['Boston',['Americas','US State'],[['Pure White',82,'#ffffff'],['Navy Blue',11,'#002868'],['Colonial Gold',7,'#fcd116']]],
+      'Michigan':['Lansing',['Americas','US State'],[['Navy Blue',76,'#002868'],['Baby Blue',12,'#4a90e2'],['Elk Gold',12,'#fcd116']]],
+      'Minnesota':['Saint Paul',['Celestial','Americas','US State'],[['Deep Navy',54,'#002d5d'],['Sky Blue',38,'#52c9e8'],['Snow White',8,'#ffffff']]],
+      'Mississippi':['Jackson',['Celestial','Americas','US State'],[['Navy Blue',52,'#002868'],['Magnolia Red',28,'#bf0a30'],['Gold',12,'#fcd116'],['White',8,'#ffffff']]],
+      'Missouri':['Jefferson City',['Tricolour','Celestial','Americas','US State'],[['Scarlet Red',31,'#bf0a30'],['Pure White',35,'#ffffff'],['Navy Blue',34,'#002868']]],
+      'Montana':['Helena',['Americas','US State'],[['Navy Blue',76,'#002868'],['Gold',14,'#fcd116'],['Emerald Green',10,'#2e7d32']]],
+      'Nebraska':['Lincoln',['Americas','US State'],[['Navy Blue',78,'#002868'],['Goldenrod',16,'#fcd116'],['White',6,'#ffffff']]],
+      'Nevada':['Carson City',['Celestial','Americas','US State'],[['Cobalt Blue',88,'#0033a0'],['Silver Sage',7,'#c0c0c0'],['Gold',5,'#fcd116']]],
+      'New Hampshire':['Concord',['Americas','US State'],[['Navy Blue',76,'#002868'],['Granite Gold',16,'#fcd116'],['White',8,'#ffffff']]],
+      'New Jersey':['Trenton',['Americas','US State'],[['Jersey Buff',78,'#e5c17b'],['Navy Blue',14,'#002868'],['White',8,'#ffffff']]],
+      'New Mexico':['Santa Fe',['Celestial','Americas','US State'],[['Zia Gold',86,'#ffd700'],['Crimson Red',14,'#bf0a30']]],
+      'New York':['Albany',['Americas','US State'],[['Navy Blue',75,'#002868'],['Gold',15,'#fcd116'],['White',10,'#ffffff']]],
+      'North Carolina':['Raleigh',['Celestial','Americas','US State'],[['Indigo Blue',34,'#002868'],['Cardinal Red',33,'#bf0a30'],['Pure White',30,'#ffffff'],['Gold',3,'#fcd116']]],
       'North Dakota':['Bismarck',['Americas','US State'],[['Navy Blue',74,'#002868'],['Gold',14,'#fcd116'],['Red',12,'#bf0a30']]],
-      'Ohio':['Columbus',['Stripes','Celestial','Americas','US State'],[['Red',44,'#bf0a30'],['White',34,'#ffffff'],['Blue',22,'#002868']]],
-      'Oklahoma':['Oklahoma City',['Americas','US State'],[['Sky Blue',76,'#5b92e5'],['Tan',12,'#d2b48c'],['White',12,'#ffffff']]],
-      'Oregon':['Salem',['Americas','US State'],[['Navy Blue',78,'#002868'],['Gold',22,'#fcd116']]],
-      'Pennsylvania':['Harrisburg',['Americas','US State'],[['Navy Blue',75,'#002868'],['Gold',15,'#fcd116'],['Black',10,'#111827']]],
-      'Rhode Island':['Providence',['Celestial','Americas','US State'],[['White',84,'#ffffff'],['Gold',11,'#fcd116'],['Blue',5,'#002868']]],
-      'South Carolina':['Columbia',['Celestial','Americas','US State'],[['Indigo Blue',88,'#003366'],['White',12,'#ffffff']]],
-      'South Dakota':['Pierre',['Celestial','Americas','US State'],[['Sky Blue',74,'#3b82f6'],['Gold',16,'#fcd116'],['White',10,'#ffffff']]],
-      'Tennessee':['Nashville',['Celestial','Americas','US State'],[['Crimson Red',80,'#cc0000'],['Blue',12,'#002868'],['White',8,'#ffffff']]],
-      'Texas':['Austin',['Celestial','Americas','US State'],[['Blue',34,'#002868'],['White',33,'#ffffff'],['Red',33,'#bf0a30']]],
-      'Utah':['Salt Lake City',['Celestial','Americas','US State'],[['Navy Blue',42,'#071d49'],['Red',30,'#aa0200'],['White',22,'#ffffff'],['Gold',6,'#ffb81d']]],
-      'Vermont':['Montpelier',['Americas','US State'],[['Navy Blue',76,'#002868'],['Green',12,'#2e7d32'],['Gold',12,'#fcd116']]],
-      'Virginia':['Richmond',['Americas','US State'],[['Navy Blue',78,'#002868'],['White',14,'#ffffff'],['Red',8,'#bf0a30']]],
-      'Washington':['Olympia',['Americas','US State'],[['Dark Green',78,'#00843d'],['Gold',14,'#fcd116'],['White',8,'#ffffff']]],
-      'West Virginia':['Charleston',['Americas','US State'],[['White',62,'#ffffff'],['Navy Blue',24,'#002868'],['Gold',14,'#fcd116']]],
-      'Wisconsin':['Madison',['Americas','US State'],[['Navy Blue',78,'#002868'],['Gold',12,'#fcd116'],['White',10,'#ffffff']]],
-      'Wyoming':['Cheyenne',['Americas','US State'],[['Navy Blue',62,'#002868'],['Red',22,'#bf0a30'],['White',16,'#ffffff']]]
+      'Ohio':['Columbus',['Stripes','Celestial','Americas','US State'],[['Crimson Red',44,'#bf0a30'],['Pure White',34,'#ffffff'],['Navy Blue',22,'#002868']]],
+      'Oklahoma':['Oklahoma City',['Americas','US State'],[['Sky Blue',76,'#5b92e5'],['Buckskin Tan',12,'#d2b48c'],['Pure White',12,'#ffffff']]],
+      'Oregon':['Salem',['Americas','US State'],[['Navy Blue',78,'#002868'],['Beaver Gold',22,'#fcd116']]],
+      'Pennsylvania':['Harrisburg',['Americas','US State'],[['Navy Blue',75,'#002868'],['Gold',15,'#fcd116'],['Charcoal Black',10,'#111827']]],
+      'Rhode Island':['Providence',['Celestial','Americas','US State'],[['Pure White',84,'#ffffff'],['Anchor Gold',11,'#fcd116'],['Navy Blue',5,'#002868']]],
+      'South Carolina':['Columbia',['Celestial','Americas','US State'],[['Indigo Blue',88,'#003366'],['Palmetto White',12,'#ffffff']]],
+      'South Dakota':['Pierre',['Celestial','Americas','US State'],[['Sky Blue',74,'#3b82f6'],['Sun Gold',16,'#fcd116'],['White',10,'#ffffff']]],
+      'Tennessee':['Nashville',['Celestial','Americas','US State'],[['Crimson Red',80,'#cc0000'],['Navy Blue',12,'#002868'],['White',8,'#ffffff']]],
+      'Texas':['Austin',['Celestial','Americas','US State'],[['Indigo Blue',34,'#002868'],['Pure White',33,'#ffffff'],['Crimson Red',33,'#bf0a30']]],
+      'Utah':['Salt Lake City',['Celestial','Americas','US State'],[['Navy Blue',42,'#071d49'],['Crimson Red',30,'#aa0200'],['White',22,'#ffffff'],['Gold',6,'#ffb81d']]],
+      'Vermont':['Montpelier',['Americas','US State'],[['Navy Blue',76,'#002868'],['Forest Green',12,'#2e7d32'],['Gold',12,'#fcd116']]],
+      'Virginia':['Richmond',['Americas','US State'],[['Navy Blue',78,'#002868'],['Pure White',14,'#ffffff'],['Crimson Red',8,'#bf0a30']]],
+      'Washington':['Olympia',['Americas','US State'],[['Evergreen',78,'#00843d'],['Gold',14,'#fcd116'],['White',8,'#ffffff']]],
+      'West Virginia':['Charleston',['Americas','US State'],[['Pure White',62,'#ffffff'],['Navy Blue',24,'#002868'],['Gold',14,'#fcd116']]],
+      'Wisconsin':['Madison',['Americas','US State'],[['Navy Blue',78,'#002868'],['Badger Gold',12,'#fcd116'],['White',10,'#ffffff']]],
+      'Wyoming':['Cheyenne',['Americas','US State'],[['Navy Blue',62,'#002868'],['Bison Red',22,'#bf0a30'],['Pure White',16,'#ffffff']]]
     };
 
     const BASE_COUNTRIES = [
-      {name:'France',entityType:'Country',capital:'Paris',region:'Europe',subsets:['Europe','Tricolour'],languages:'French',currency:'Euro (EUR)',colors:[['Blue',33.33,'#1d4ed8'],['White',33.34,'#f8fafc'],['Red',33.33,'#ef4444']]},
-      {name:'Ireland',entityType:'Country',capital:'Dublin',region:'Europe',subsets:['Europe','Tricolour','Island'],languages:'Irish, English',currency:'Euro (EUR)',colors:[['Green',33.33,'#16a34a'],['White',33.34,'#f8fafc'],['Orange',33.33,'#f59e0b']]},
-      {name:'Italy',entityType:'Country',capital:'Rome',region:'Europe',subsets:['Europe','Tricolour'],languages:'Italian',currency:'Euro (EUR)',colors:[['Green',33.33,'#16a34a'],['White',33.34,'#f8fafc'],['Red',33.33,'#ef4444']]},
-      {name:'Belgium',entityType:'Country',capital:'Brussels',region:'Europe',subsets:['Europe','Tricolour'],languages:'Dutch, French, German',currency:'Euro (EUR)',colors:[['Black',33.33,'#111827'],['Yellow',33.34,'#facc15'],['Red',33.33,'#dc2626']]},
-      {name:'Germany',entityType:'Country',capital:'Berlin',region:'Europe',subsets:['Europe','Tricolour'],languages:'German',currency:'Euro (EUR)',colors:[['Black',33.33,'#111827'],['Red',33.34,'#dc2626'],['Gold',33.33,'#facc15']]},
-      {name:'Netherlands',entityType:'Country',capital:'Amsterdam',region:'Europe',subsets:['Europe','Tricolour'],languages:'Dutch',currency:'Euro (EUR)',colors:[['Red',33.33,'#ef4444'],['White',33.34,'#f8fafc'],['Blue',33.33,'#2563eb']]},
-      {name:'Romania',entityType:'Country',capital:'Bucharest',region:'Europe',subsets:['Europe','Tricolour'],languages:'Romanian',currency:'Romanian leu (RON)',colors:[['Blue',33.33,'#2563eb'],['Yellow',33.34,'#facc15'],['Red',33.33,'#dc2626']]},
-      {name:'Sweden',entityType:'Country',capital:'Stockholm',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Swedish',currency:'Swedish krona (SEK)',colors:[['Blue',68,'#006aa7'],['Yellow',32,'#fecc02']]},
-      {name:'Norway',entityType:'Country',capital:'Oslo',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Norwegian',currency:'Norwegian krone (NOK)',colors:[['Red',64,'#ba0c2f'],['White',18,'#ffffff'],['Blue',18,'#00205b']]},
-      {name:'Finland',entityType:'Country',capital:'Helsinki',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Finnish, Swedish',currency:'Euro (EUR)',colors:[['White',66,'#ffffff'],['Blue',34,'#003580']]},
-      {name:'Denmark',entityType:'Country',capital:'Copenhagen',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Danish',currency:'Danish krone (DKK)',colors:[['Red',72,'#c8102e'],['White',28,'#ffffff']]},
-      {name:'Ukraine',entityType:'Country',capital:'Kyiv',region:'Europe',subsets:['Europe','Bicolour'],languages:'Ukrainian',currency:'Ukrainian hryvnia (UAH)',colors:[['Blue',50,'#2563eb'],['Yellow',50,'#facc15']]},
-      {name:'Poland',entityType:'Country',capital:'Warsaw',region:'Europe',subsets:['Europe','Bicolour'],languages:'Polish',currency:'Polish złoty (PLN)',colors:[['White',50,'#f8fafc'],['Red',50,'#ef4444']]},
-      {name:'Japan',entityType:'Country',capital:'Tokyo',region:'Asia',subsets:['Asia','Island','Celestial'],languages:'Japanese',currency:'Japanese yen (JPY)',colors:[['White',87.5,'#f8fafc'],['Red',12.5,'#ef4444']]},
-      {name:'South Korea',entityType:'Country',capital:'Seoul',region:'Asia',subsets:['Asia','Celestial'],languages:'Korean',currency:'South Korean won (KRW)',colors:[['White',86,'#f8fafc'],['Red',7,'#ef4444'],['Blue',7,'#2563eb']]},
-      {name:'India',entityType:'Country',capital:'New Delhi',region:'Asia',subsets:['Asia','Tricolour'],languages:'Hindi, English',currency:'Indian rupee (INR)',colors:[['Saffron',33.33,'#f97316'],['White',33.34,'#f8fafc'],['Green',33.33,'#16a34a']]},
-      {name:'Nigeria',entityType:'Country',capital:'Abuja',region:'Africa',subsets:['Africa','Tricolour'],languages:'English',currency:'Nigerian naira (NGN)',colors:[['Green',66.67,'#16a34a'],['White',33.33,'#f8fafc']]},
-      {name:'Ghana',entityType:'Country',capital:'Accra',region:'Africa',subsets:['Africa','Tricolour','Celestial'],languages:'English',currency:'Ghanaian cedi (GHS)',colors:[['Red',33.33,'#ef4444'],['Yellow',33.34,'#facc15'],['Green',33.33,'#16a34a']]},
-      {name:'United States',entityType:'Country',capital:'Washington, D.C.',region:'Americas',subsets:['Americas','Canton','Stripes','Celestial'],languages:'English (de facto)',currency:'United States dollar (USD)',colors:[['Red',42,'#ef4444'],['White',43,'#f8fafc'],['Blue',15,'#1d4ed8']]},
-      {name:'Canada',entityType:'Country',capital:'Ottawa',region:'Americas',subsets:['Americas','Tricolour'],languages:'English, French',currency:'Canadian dollar (CAD)',colors:[['Red',50,'#ef4444'],['White',50,'#f8fafc']]},
-      {name:'Brazil',entityType:'Country',capital:'Brasília',region:'Americas',subsets:['Americas','Celestial'],languages:'Portuguese',currency:'Brazilian real (BRL)',colors:[['Green',70,'#16a34a'],['Yellow',16,'#facc15'],['Blue',10,'#2563eb'],['White',4,'#f8fafc']]},
-      {name:'Australia',entityType:'Country',capital:'Canberra',region:'Oceania',subsets:['Oceania','Canton','Celestial','Island'],languages:'English (de facto)',currency:'Australian dollar (AUD)',colors:[['Blue',80,'#1d4ed8'],['White',15,'#f8fafc'],['Red',5,'#ef4444']]},
-      {name:'New Zealand',entityType:'Country',capital:'Wellington',region:'Oceania',subsets:['Oceania','Canton','Celestial','Island'],languages:'English, Māori',currency:'New Zealand dollar (NZD)',colors:[['Blue',82,'#1d4ed8'],['White',13,'#f8fafc'],['Red',5,'#ef4444']]}
+      {name:'France',entityType:'Country',capital:'Paris',region:'Europe',subsets:['Europe','Tricolour'],languages:'French',currency:'Euro (EUR)',colors:[['Cobalt Blue',33.33,'#1d4ed8'],['Snow White',33.34,'#f8fafc'],['Vermilion Red',33.33,'#ef4444']]},
+      {name:'Ireland',entityType:'Country',capital:'Dublin',region:'Europe',subsets:['Europe','Tricolour','Island'],languages:'Irish, English',currency:'Euro (EUR)',colors:[['Emerald Green',33.33,'#16a34a'],['Pure White',33.34,'#f8fafc'],['Amber Orange',33.33,'#f59e0b']]},
+      {name:'Italy',entityType:'Country',capital:'Rome',region:'Europe',subsets:['Europe','Tricolour'],languages:'Italian',currency:'Euro (EUR)',colors:[['Fern Green',33.33,'#16a34a'],['Snow White',33.34,'#f8fafc'],['Scarlet Red',33.33,'#ef4444']]},
+      {name:'Belgium',entityType:'Country',capital:'Brussels',region:'Europe',subsets:['Europe','Tricolour'],languages:'Dutch, French, German',currency:'Euro (EUR)',colors:[['Jet Black',33.33,'#111827'],['Canary Yellow',33.34,'#facc15'],['Crimson Red',33.33,'#dc2626']]},
+      {name:'Germany',entityType:'Country',capital:'Berlin',region:'Europe',subsets:['Europe','Tricolour'],languages:'German',currency:'Euro (EUR)',colors:[['Jet Black',33.33,'#111827'],['Crimson Red',33.34,'#dc2626'],['Sun Gold',33.33,'#facc15']]},
+      {name:'Netherlands',entityType:'Country',capital:'Amsterdam',region:'Europe',subsets:['Europe','Tricolour'],languages:'Dutch',currency:'Euro (EUR)',colors:[['Vermilion Red',33.33,'#ef4444'],['Snow White',33.34,'#f8fafc'],['Royal Blue',33.33,'#2563eb']]},
+      {name:'Romania',entityType:'Country',capital:'Bucharest',region:'Europe',subsets:['Europe','Tricolour'],languages:'Romanian',currency:'Romanian leu (RON)',colors:[['Cobalt Blue',33.33,'#2563eb'],['Chrome Yellow',33.34,'#facc15'],['Crimson Red',33.33,'#dc2626']]},
+      {name:'Sweden',entityType:'Country',capital:'Stockholm',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Swedish',currency:'Swedish krona (SEK)',colors:[['Cerulean Blue',68,'#006aa7'],['Golden Yellow',32,'#fecc02']]},
+      {name:'Norway',entityType:'Country',capital:'Oslo',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Norwegian',currency:'Norwegian krone (NOK)',colors:[['Cardinal Red',64,'#ba0c2f'],['Pure White',18,'#ffffff'],['Navy Blue',18,'#00205b']]},
+      {name:'Finland',entityType:'Country',capital:'Helsinki',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Finnish, Swedish',currency:'Euro (EUR)',colors:[['Snow White',66,'#ffffff'],['Deep Blue',34,'#003580']]},
+      {name:'Denmark',entityType:'Country',capital:'Copenhagen',region:'Europe',subsets:['Europe','Nordic','Cross'],languages:'Danish',currency:'Danish krone (DKK)',colors:[['Crimson Red',72,'#c8102e'],['Pure White',28,'#ffffff']]},
+      {name:'Ukraine',entityType:'Country',capital:'Kyiv',region:'Europe',subsets:['Europe','Bicolour'],languages:'Ukrainian',currency:'Ukrainian hryvnia (UAH)',colors:[['Azure Blue',50,'#2563eb'],['Sunflower Yellow',50,'#facc15']]},
+      {name:'Poland',entityType:'Country',capital:'Warsaw',region:'Europe',subsets:['Europe','Bicolour'],languages:'Polish',currency:'Polish złoty (PLN)',colors:[['Snow White',50,'#f8fafc'],['Carmine Red',50,'#ef4444']]},
+      {name:'Japan',entityType:'Country',capital:'Tokyo',region:'Asia',subsets:['Asia','Island','Celestial'],languages:'Japanese',currency:'Japanese yen (JPY)',colors:[['Snow White',87.5,'#f8fafc'],['Crimson Red',12.5,'#ef4444']]},
+      {name:'South Korea',entityType:'Country',capital:'Seoul',region:'Asia',subsets:['Asia','Celestial'],languages:'Korean',currency:'South Korean won (KRW)',colors:[['Snow White',86,'#f8fafc'],['Crimson Red',7,'#ef4444'],['Cobalt Blue',7,'#2563eb']]},
+      {name:'India',entityType:'Country',capital:'New Delhi',region:'Asia',subsets:['Asia','Tricolour'],languages:'Hindi, English',currency:'Indian rupee (INR)',colors:[['Deep Saffron',33.33,'#f97316'],['Snow White',33.34,'#f8fafc'],['India Green',33.33,'#16a34a']]},
+      {name:'Nigeria',entityType:'Country',capital:'Abuja',region:'Africa',subsets:['Africa','Tricolour'],languages:'English',currency:'Nigerian naira (NGN)',colors:[['Forest Green',66.67,'#16a34a'],['Snow White',33.33,'#f8fafc']]},
+      {name:'Ghana',entityType:'Country',capital:'Accra',region:'Africa',subsets:['Africa','Tricolour','Celestial'],languages:'English',currency:'Ghanaian cedi (GHS)',colors:[['Scarlet Red',33.33,'#ef4444'],['Gold Yellow',33.34,'#facc15'],['Emerald Green',33.33,'#16a34a']]},
+      {name:'United States',entityType:'Country',capital:'Washington, D.C.',region:'Americas',subsets:['Americas','Canton','Stripes','Celestial'],languages:'English (de facto)',currency:'United States dollar (USD)',colors:[['Scarlet Red',42,'#ef4444'],['Snow White',43,'#f8fafc'],['Old Glory Blue',15,'#1d4ed8']]},
+      {name:'Canada',entityType:'Country',capital:'Ottawa',region:'Americas',subsets:['Americas','Tricolour'],languages:'English, French',currency:'Canadian dollar (CAD)',colors:[['Maple Red',50,'#ef4444'],['Snow White',50,'#f8fafc']]},
+      {name:'Brazil',entityType:'Country',capital:'Brasília',region:'Americas',subsets:['Americas','Celestial'],languages:'Portuguese',currency:'Brazilian real (BRL)',colors:[['Emerald Green',70,'#16a34a'],['Solar Yellow',16,'#facc15'],['Celestial Blue',10,'#2563eb'],['Snow White',4,'#f8fafc']]},
+      {name:'Australia',entityType:'Country',capital:'Canberra',region:'Oceania',subsets:['Oceania','Canton','Celestial','Island'],languages:'English (de facto)',currency:'Australian dollar (AUD)',colors:[['Ensign Blue',80,'#1d4ed8'],['Snow White',15,'#f8fafc'],['Scarlet Red',5,'#ef4444']]},
+      {name:'New Zealand',entityType:'Country',capital:'Wellington',region:'Oceania',subsets:['Oceania','Canton','Celestial','Island'],languages:'English, Māori',currency:'New Zealand dollar (NZD)',colors:[['Ensign Blue',82,'#1d4ed8'],['Snow White',13,'#f8fafc'],['Crimson Red',5,'#ef4444']]}
     ];
 
     const SUBSET_PROMPTS = {
@@ -379,6 +490,31 @@
       'Island': 'Which flag belongs to an island nation or island state?',
       'US State': (c) => `Which U.S. state has ${c.capital} as its capital?`
     };
+
+    function exactShadeName(label, hex) {
+      if (label && !/^(Blue|Red|Green|Yellow|White|Black|Gold)$/i.test(label.trim())) return label.trim();
+      const h = (hex || '').replace('#','').toLowerCase();
+      if (h.length !== 6) return label || 'Colour';
+      const r = parseInt(h.slice(0,2),16)/255, g = parseInt(h.slice(2,4),16)/255, b = parseInt(h.slice(4,6),16)/255;
+      const max = Math.max(r,g,b), min = Math.min(r,g,b), l = (max+min)/2;
+      if (max - min < 0.08) return l > 0.88 ? 'Snow White' : l < 0.14 ? 'Jet Black' : 'Slate Grey';
+      let hue = 0;
+      if (max === r) hue = ((g-b)/(max-min) + (g < b ? 6 : 0)) * 60;
+      else if (max === g) hue = ((b-r)/(max-min) + 2) * 60;
+      else hue = ((r-g)/(max-min) + 4) * 60;
+      if (hue >= 185 && hue < 260) {
+        if (l > 0.65) return 'Baby Blue';
+        if (hue < 215 && l > 0.45) return 'Sky Blue';
+        if (hue >= 235 && l < 0.35) return 'Indigo Blue';
+        if (l < 0.25) return 'Navy Blue';
+        return 'Cobalt Blue';
+      }
+      if (hue < 20 || hue >= 340) return l < 0.38 ? 'Crimson Red' : 'Scarlet Red';
+      if (hue < 45) return l > 0.55 ? 'Amber Gold' : 'Saffron';
+      if (hue < 70) return l < 0.5 ? 'Olive Gold' : 'Golden Yellow';
+      if (hue < 165) return l < 0.35 ? 'Forest Green' : 'Emerald Green';
+      return 'Royal Blue';
+    }
 
     function wikiUrl(name) {
       if (name.startsWith('Signal Flag ')) {
@@ -437,12 +573,20 @@
 
     const st = {
       mode:'choice', round:0, streak:0, solved:0, correct:0,
-      cur:null, q:null, prev:null, done:false, showPct:false,
+      cur:null, q:null, prev:null, done:false, revealed:false,
       cmpA:entries[0]?.name||'Romania', cmpB:entries[1]?.name||'Sweden'
     };
 
     const $ = id => document.getElementById(id);
     const shuf = a => [...a].sort(() => Math.random() - .5);
+
+    function showToast(msg){
+      const t = $('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
+    }
 
     function pool() {
       const f = $('poolFilter').value;
@@ -467,11 +611,12 @@
       };
     }
 
-    function curItem() {
+    function curItem(isNewRound = false) {
       if (!st.cur) {
         const p = pool().filter(x => x.name !== st.prev);
         st.cur = shuf(p.length ? p : pool())[0];
         st.q = makeQuestion(st.cur);
+        if (isNewRound) showToast('Identify the flag');
       }
       return st.cur;
     }
@@ -486,16 +631,22 @@
       }).join(',') + ')';
     }
 
-    function renderPlay() {
-      const c = curItem();
+    function renderUnderPieLegend(item, showExact) {
+      $('underPieLegend').innerHTML = item.colors.map(x => {
+        const shade = exactShadeName(x[0], x[2]);
+        const detail = showExact ? `${shade} · ${x[1]}% · ${x[2]}` : `${x[2]}`;
+        return `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${detail}</span>`;
+      }).join('');
+    }
+
+    function renderPlay(isNewRound = false) {
+      const c = curItem(isNewRound);
       $('roundNum').textContent = String(st.round + 1).padStart(2, '0');
       $('streakNum').textContent = st.streak;
       $('scoreNum').textContent = st.correct;
       $('accNum').textContent = st.solved ? Math.round((st.correct / st.solved) * 100) + '%' : '—';
       $('mainPie').style.background = pieCss(c);
-      $('mainLegend').innerHTML = c.colors.map(x =>
-        `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${x[0]}${st.showPct?` ${x[1]}%`:''}</span>`
-      ).join('');
+      renderUnderPieLegend(c, st.revealed);
 
       if (st.done) {
         $('qTag').textContent = c.entityType;
@@ -513,7 +664,7 @@
         $('qSub').textContent = st.q.sub;
       } else {
         $('qTag').textContent = c.entityType;
-        $('qTitle').textContent = 'Identify the flag profile';
+        $('qTitle').textContent = '';
         $('qSub').textContent = `Region: ${c.region}`;
       }
 
@@ -523,8 +674,8 @@
         $('tInput').onkeydown = e => { if (e.key === 'Enter') checkAns(e.target.value); };
       } else {
         const list = st.mode === 'subset' ? st.q.opts : shuf([c, ...shuf(pool().filter(x => x.name!==c.name)).slice(0,3)]);
-        $('answerBox').innerHTML = `<div class="answers">${list.map(x =>
-          `<button class="ans" data-a="${x.name}"><span>${x.name}</span><small>${x.entityType}</small></button>`
+        $('answerBox').innerHTML = `<div class="answers-2x2">${list.slice(0,4).map(x =>
+          `<button class="ans-pill" data-a="${x.name}"><span>${x.name}</span><small>${x.entityType}</small></button>`
         ).join('')}</div>`;
         $('answerBox').querySelectorAll('[data-a]').forEach(b => b.onclick = () => checkAns(b.dataset.a));
       }
@@ -534,15 +685,15 @@
       if (st.done) return;
       const c = curItem();
       const ok = val.trim().toLowerCase() === c.name.toLowerCase();
-      st.solved++; st.done = true; st.showPct = true;
+      st.solved++; st.done = true; st.revealed = true;
       if (ok) { st.correct++; st.streak++; } else { st.streak = 0; }
-      renderPlay();
+      renderPlay(false);
     }
 
     function nextRound() {
       st.prev = st.cur?.name || null;
-      st.round++; st.cur = null; st.done = false; st.showPct = false;
-      renderPlay();
+      st.round++; st.cur = null; st.done = false; st.revealed = false;
+      renderPlay(true);
     }
 
     function applyHint(kind) {
@@ -550,7 +701,8 @@
       if (kind === 'fifty' && st.mode !== 'typing') {
         shuf([...document.querySelectorAll('[data-a]')].filter(b => b.dataset.a !== c.name)).slice(0,2).forEach(b => b.remove());
       } else if (kind === 'pct') {
-        st.showPct = true; renderPlay();
+        st.revealed = true;
+        renderUnderPieLegend(c, true);
       } else if (kind === 'letter') {
         $('qSub').textContent = `Starts with "${c.name[0]}" (${c.entityType})`;
       } else if (kind === 'subset') {
@@ -570,7 +722,9 @@
               <img src="${it.flag}" alt="${it.name}" onerror="this.style.opacity='.2'" />
               <div class="pie sm" style="background:${pieCss(it)}"></div>
             </div>
-            <div class="legend">${it.colors.map(x => `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${x[0]} ${x[1]}%</span>`).join('')}</div>
+            <div class="under-legend" style="max-width:none;justify-content:flex-start;">
+              ${it.colors.map(x => `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${exactShadeName(x[0],x[2])} ${x[1]}% ${x[2]}</span>`).join('')}
+            </div>
             <div class="meta-grid">
               <div class="meta-box"><span>Capital</span><strong>${it.capital}</strong></div>
               <div class="meta-box"><span>Currency</span><strong>${it.currency}</strong></div>
@@ -613,7 +767,7 @@
       $('mBadge').className = `badge ${it.entityType==='US State'?'state':it.entityType==='Maritime Signal'?'signal':''}`;
       $('mFlag').src = it.flag; $('mFlag').alt = it.name;
       $('mPie').style.background = pieCss(it);
-      $('mLegend').innerHTML = it.colors.map(x => `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${x[0]} ${x[1]}% (${x[2]})</span>`).join('');
+      $('mLegend').innerHTML = it.colors.map(x => `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${exactShadeName(x[0],x[2])} · ${x[1]}% · ${x[2]}</span>`).join('');
       $('mFacts').innerHTML = `
         <div class="meta-box"><span>Type</span><strong>${it.entityType}</strong></div>
         <div class="meta-box"><span>Capital</span><strong>${it.capital}</strong></div>
@@ -625,19 +779,28 @@
       $('detailModal').classList.add('open');
     }
 
-    document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => {
-      document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x === b));
-      const v = b.dataset.view;
+    function switchView(v) {
+      document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === v));
       $('playView').style.display = v === 'play' ? 'block' : 'none';
       $('compareView').style.display = v === 'compare' ? 'block' : 'none';
       $('atlasView').style.display = v === 'atlas' ? 'block' : 'none';
       if (v === 'compare') renderCompare();
       if (v === 'atlas') renderAtlas();
-    });
+    }
+
+    $('splashEnterBtn').onclick = () => {
+      $('splashScreen').classList.remove('open');
+      $('startScreen').classList.add('open');
+    };
+    $('startPlayBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('play'); renderPlay(true); };
+    $('startCompareBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('compare'); };
+    $('startAtlasBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('atlas'); };
+
+    document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => switchView(b.dataset.view));
     document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
-      st.mode = b.dataset.mode; st.cur = null; st.done = false; st.showPct = false;
+      st.mode = b.dataset.mode; st.cur = null; st.done = false; st.revealed = false;
       document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
-      renderPlay();
+      renderPlay(true);
     });
     document.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => applyHint(b.dataset.hint));
     $('nextTopBtn').onclick = nextRound;
@@ -645,13 +808,13 @@
     $('settingsBtn').onclick = () => $('settingsModal').classList.add('open');
     $('closeSettings').onclick = () => $('settingsModal').classList.remove('open');
     $('closeDetail').onclick = () => $('detailModal').classList.remove('open');
-    $('poolFilter').onchange = () => { st.cur = null; st.done = false; renderPlay(); };
-    $('microCheck').onchange = renderPlay;
+    $('poolFilter').onchange = () => { st.cur = null; st.done = false; st.revealed = false; renderPlay(true); };
+    $('microCheck').onchange = () => renderPlay(false);
     $('atlasSearch').oninput = renderAtlas;
     $('atlasType').onchange = renderAtlas;
     $('shareBtn').onclick = () => navigator.clipboard?.writeText(`VexilloPie 🔥${st.streak} ✓${st.correct}/${st.solved}`).catch(()=>{});
 
-    renderPlay();
+    renderPlay(true);
   </script>
 </body>
 </html>
