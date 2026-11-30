@@ -20,21 +20,21 @@
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
 
-    /* Splash & Start Overlays */
-    .overlay {
+    /* Splash Overlay: Globe + 3D Flag Carousel + Game Name Only */
+    .splash {
       position:fixed; inset:0; z-index:60; display:none;
       flex-direction:column; align-items:center; justify-content:center;
-      gap:16px; padding:24px; text-align:center;
-      background:radial-gradient(circle at 50% 25%,#1e2b4d 0%,#0b0e17 72%);
+      gap:18px; overflow:hidden;
+      background:radial-gradient(circle at 50% 42%,#192647 0%,#080c16 76%);
     }
-    .overlay.open { display:flex; }
-    #globeCanvas {
-      width:220px; height:220px; border-radius:50%;
-      box-shadow:0 0 40px #4da3ff33, inset 0 0 28px #000b;
+    .splash.open { display:flex; }
+    #splashCanvas {
+      position:fixed; inset:0; width:100vw; height:100vh; display:block;
     }
-    .start-card {
-      width:min(440px,100%); background:#151b2b; border:1px solid var(--line);
-      border-radius:22px; padding:22px; display:grid; gap:14px;
+    .splash-title {
+      position:relative; z-index:2; margin-top:230px;
+      font-size:clamp(1.8rem,4.5vw,2.6rem); font-weight:900; letter-spacing:-.03em;
+      text-shadow:0 6px 28px #000c;
     }
 
     /* Toasts */
@@ -103,7 +103,6 @@
     }
     .pie.sm { width:152px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
 
-    /* Large verdict mark (Green ✓ / Red ✕) over pie chart */
     .verdict-mark {
       position:absolute; inset:0; display:none; place-items:center;
       font-size:5.2rem; font-weight:900; line-height:1; pointer-events:none;
@@ -127,7 +126,6 @@
     .q-title { font-size:clamp(1.15rem,2.2vw,1.6rem); letter-spacing:-.02em; margin:6px 0 4px; }
     .q-sub { color:var(--muted); font-size:.88rem; }
 
-    /* 2x2 Pill Answer Grid */
     .answers-2x2 {
       display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px;
     }
@@ -145,7 +143,6 @@
       border-radius:999px; padding:10px 14px; outline:none;
     }
 
-    /* Compare */
     .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
     .cmp-card {
       background:#ffffff06; border:1px solid var(--line); border-radius:16px;
@@ -155,25 +152,23 @@
       display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; justify-items:center;
       background:#0b0f18; border:1px solid var(--line); border-radius:13px; padding:12px;
     }
-    .cmp-visuals img { max-width:100%; max-height:105px; object-fit:contain; border-radius:8px; cursor:pointer; }
+    .cmp-visuals img { max-width:100%; max-height:110px; object-fit:contain; border-radius:8px; cursor:pointer; }
     .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
     .meta-box { background:#ffffff07; border:1px solid #ffffff10; border-radius:10px; padding:8px 10px; }
     .meta-box span { display:block; font-size:.7rem; color:var(--muted); }
     .meta-box strong { font-size:.84rem; }
 
-    /* Atlas */
     .atlas-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:12px; margin-top:14px; }
     .atlas-card {
       background:#ffffff07; border:1px solid var(--line); border-radius:15px;
       padding:13px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
     }
     .atlas-card img {
-      width:100%; height:84px; object-fit:contain; cursor:pointer;
-      background:#0b0f18; border:1px solid var(--line); border-radius:10px;
+      width:100%; height:96px; object-fit:contain; cursor:pointer; margin-top:8px;
+      background:#0b0f18; border:1px solid var(--line); border-radius:10px; padding:4px;
     }
-    .bars { display:flex; height:9px; border-radius:6px; overflow:hidden; }
+    .bars { display:flex; height:9px; border-radius:6px; overflow:hidden; margin-top:8px; }
 
-    /* Modals & Full-Screen Atlas Detail */
     .backdrop {
       position:fixed; inset:0; background:#02040ac8; display:none;
       place-items:center; padding:14px; z-index:45; overflow-y:auto;
@@ -192,7 +187,7 @@
       display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; justify-items:center;
       background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:16px;
     }
-    .modal-split img { max-width:100%; max-height:190px; object-fit:contain; border-radius:8px; }
+    .modal-split img { max-width:100%; max-height:200px; object-fit:contain; border-radius:8px; }
 
     .scorecard-box {
       background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:12px;
@@ -215,34 +210,12 @@
   </style>
 </head>
 <body>
-  <!-- 3D GLOBE SPLASH -->
-  <div class="overlay open" id="splashScreen">
-    <div class="mark" style="width:52px;height:52px;border-radius:16px;font-size:1.1rem;">VP</div>
-    <canvas id="globeCanvas" width="220" height="220"></canvas>
-    <div>
-      <h2 style="font-size:1.5rem;">VexilloPie</h2>
-      <p class="q-sub">3D Globe · Flag Colour Atlas</p>
-    </div>
-    <button class="pill-btn primary" id="splashEnterBtn">Continue</button>
+  <!-- HIGH-RES SPLASH: REALISTIC 3D GLOBE + 3D CAROUSEL OF FLAGS + NAME ONLY -->
+  <div class="splash open" id="splashScreen">
+    <canvas id="splashCanvas"></canvas>
+    <div class="splash-title">VexilloPie</div>
   </div>
 
-  <!-- START SCREEN -->
-  <div class="overlay" id="startScreen">
-    <div class="start-card">
-      <div class="brand" style="justify-content:center;">
-        <div class="mark">VP</div>
-        <h2>VexilloPie</h2>
-      </div>
-      <p class="q-sub">Fair scoring · Countries, US States &amp; Subsets</p>
-      <div class="row-flex" style="justify-content:center;">
-        <button class="pill-btn primary" id="startPlayBtn">🎯 Play</button>
-        <button class="pill-btn" id="startCompareBtn">⚖️ Compare</button>
-        <button class="pill-btn" id="startAtlasBtn">🗺️ Atlas</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- TOAST (Round start toast & Dismissible 2.5s auto-advance Score Toast) -->
   <div class="toast" id="toast">Identify the flag</div>
 
   <div class="app">
@@ -264,7 +237,7 @@
       <button class="tab-btn" data-view="atlas">🗺️ Atlas</button>
     </nav>
 
-    <!-- PLAY -->
+    <!-- PLAY (NO FREE HINTS OR SPOILERS BEFORE ANSWER) -->
     <main id="playView" class="panel">
       <div class="hud">
         <div class="row-flex">
@@ -303,7 +276,7 @@
       </div>
     </main>
 
-    <!-- COMPARE (ALWAYS 2 PIE CHARTS + DETAILS) -->
+    <!-- COMPARE -->
     <section id="compareView" class="panel" style="display:none;">
       <div class="hud">
         <h2>⚖️ Compare Two Flags</h2>
@@ -348,7 +321,7 @@
         </div>
       </div>
       <div class="modal-split">
-        <img id="mFlag" alt="" onerror="this.style.opacity='.2'" />
+        <img id="mFlag" alt="" />
         <div class="pie sm" id="mPie" style="cursor:default;"></div>
       </div>
       <div class="under-legend" style="max-width:none;justify-content:flex-start;" id="mLegend"></div>
@@ -357,14 +330,13 @@
     </div>
   </div>
 
-  <!-- MENU MODAL (FEEDBACK TOGGLES, FILTERS & DETAILED SCORECARD) -->
+  <!-- MENU MODAL -->
   <div class="backdrop" id="menuModal">
     <div class="sheet">
       <div class="hud">
         <h2>⚙️ Menu &amp; Scorecard</h2>
         <button class="icon-btn" id="closeMenu">✕</button>
       </div>
-
       <label class="row-flex" style="justify-content:space-between;">
         <span>📳 Haptic feedback</span>
         <input type="checkbox" id="hapticToggle" checked />
@@ -398,7 +370,6 @@
           <option value="Island">Island</option>
         </select>
       </label>
-
       <div class="scorecard-box">
         <div class="hud">
           <h3>🏆 Detailed Scorecard</h3>
@@ -412,46 +383,6 @@
 
   <script src="atlas-data.js"></script>
   <script>
-    (function initGlobe(){
-      const canvas = document.getElementById('globeCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      let angle = 0;
-      const continents = [
-        {lat:0.35, lon:0.2, r:0.42, color:'#2dd4bf'},
-        {lat:-0.25, lon:1.4, r:0.48, color:'#34d399'},
-        {lat:0.55, lon:2.5, r:0.38, color:'#60a5fa'},
-        {lat:-0.4, lon:4.1, r:0.35, color:'#2dd4bf'}
-      ];
-      function draw(){
-        const w = canvas.width, h = canvas.height, cx = w/2, cy = h/2, R = w*0.44;
-        ctx.clearRect(0,0,w,h);
-        const grad = ctx.createRadialGradient(cx-R*0.35, cy-R*0.35, R*0.1, cx, cy, R);
-        grad.addColorStop(0, '#2563eb'); grad.addColorStop(0.7, '#172554'); grad.addColorStop(1, '#090d1a');
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill();
-        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.clip();
-        ctx.strokeStyle = '#93c5fd28'; ctx.lineWidth = 1;
-        for (let i=-2;i<=2;i++){ ctx.beginPath(); ctx.ellipse(cx, cy, R, Math.abs(i)*R*0.32, 0, 0, Math.PI*2); ctx.stroke(); }
-        for (let m=0;m<6;m++){
-          const lon = m*(Math.PI/3) + angle, rx = Math.abs(Math.cos(lon))*R;
-          ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(2,rx), R, 0, 0, Math.PI*2); ctx.stroke();
-        }
-        continents.forEach(c => {
-          const rotLon = c.lon + angle;
-          const x3 = Math.cos(c.lat)*Math.sin(rotLon), y3 = Math.sin(c.lat), z3 = Math.cos(c.lat)*Math.cos(rotLon);
-          if (z3 > -0.15){
-            ctx.beginPath();
-            ctx.arc(cx + x3*R, cy - y3*R, c.r*R*(0.45+0.55*Math.max(0,z3)), 0, Math.PI*2);
-            ctx.fillStyle = c.color + '88'; ctx.fill();
-          }
-        });
-        ctx.restore();
-        angle += 0.018;
-        if (document.getElementById('splashScreen')?.classList.contains('open')) requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-
     const US_STATES = {
       'Alabama':['Montgomery',['Cross','Americas','US State'],[['Pure White',68,'#ffffff'],['Crimson Red',32,'#b10021']]],
       'Alaska':['Juneau',['Celestial','Americas','US State'],[['Navy Blue',95,'#0f204b'],['Gold Yellow',5,'#ffb612']]],
@@ -543,7 +474,7 @@
       'US State': (c) => `Which U.S. state has ${c.capital} as its capital?`
     };
 
-    function exactShadeName(label, hex) {
+    function exactShadeName(label, hex){
       if (label && !/^(Blue|Red|Green|Yellow|White|Black|Gold)$/i.test(label.trim())) return label.trim();
       const h = (hex || '').replace('#','').toLowerCase();
       if (h.length !== 6) return label || 'Colour';
@@ -554,7 +485,7 @@
       if (max === r) hue = ((g-b)/(max-min) + (g < b ? 6 : 0)) * 60;
       else if (max === g) hue = ((b-r)/(max-min) + 2) * 60;
       else hue = ((r-g)/(max-min) + 4) * 60;
-      if (hue >= 185 && hue < 260) {
+      if (hue >= 185 && hue < 260){
         if (l > 0.65) return 'Baby Blue';
         if (hue < 215 && l > 0.45) return 'Sky Blue';
         if (hue >= 235 && l < 0.35) return 'Indigo Blue';
@@ -568,51 +499,74 @@
       return 'Royal Blue';
     }
 
-    function wikiUrl(name) {
-      if (name.startsWith('Signal Flag ')) {
-        const ltr = name.replace('Signal Flag ', '').trim();
-        return `https://commons.wikimedia.org/wiki/Special:FilePath/ICS_${encodeURIComponent(ltr)}.svg`;
+    // Reliable inline SVG flag generator so actual flags render cleanly in Atlas & Compare
+    function buildFlagSvgDataUrl(item){
+      const w = 180, h = 110;
+      const cols = (item.colors && item.colors.length) ? item.colors : [['Blue',50,'#2563eb'],['White',50,'#ffffff']];
+      const subs = item.subsets || [];
+      let body = '';
+
+      if (subs.includes('Nordic') && cols.length >= 2){
+        const field = cols[0][2], cross = cols[1][2], trim = cols[2]?.[2];
+        body += `<rect width="${w}" height="${h}" fill="${field}"/>`;
+        if (trim){
+          body += `<rect x="44" y="0" width="28" height="${h}" fill="${trim}"/><rect x="0" y="40" width="${w}" height="30" fill="${trim}"/>`;
+        }
+        body += `<rect x="50" y="0" width="16" height="${h}" fill="${cross}"/><rect x="0" y="46" width="${w}" height="18" fill="${cross}"/>`;
+      } else if (subs.includes('Cross') && cols.length >= 2){
+        const field = cols[0][2], cross = cols[1][2];
+        body += `<rect width="${w}" height="${h}" fill="${field}"/><rect x="78" y="0" width="24" height="${h}" fill="${cross}"/><rect x="0" y="43" width="${w}" height="24" fill="${cross}"/>`;
+      } else if (subs.includes('Canton') && cols.length >= 2){
+        const stripeA = cols[0][2], stripeB = cols[1][2], canton = cols[2]?.[2] || '#1d4ed8';
+        const bands = 7, bh = h / bands;
+        for (let i=0;i<bands;i++) body += `<rect x="0" y="${(i*bh).toFixed(1)}" width="${w}" height="${(bh+0.6).toFixed(1)}" fill="${i%2===0?stripeA:stripeB}"/>`;
+        body += `<rect x="0" y="0" width="${w*0.44}" height="${h*0.56}" fill="${canton}"/>`;
+      } else if (item.name === 'France' || item.name === 'Ireland' || item.name === 'Italy' || item.name === 'Belgium' || item.name === 'Romania'){
+        const sw = w / cols.length;
+        cols.forEach((c,i) => { body += `<rect x="${(i*sw).toFixed(1)}" y="0" width="${(sw+0.6).toFixed(1)}" height="${h}" fill="${c[2]}"/>`; });
+      } else {
+        const sh = h / cols.length;
+        cols.forEach((c,i) => { body += `<rect x="0" y="${(i*sh).toFixed(1)}" width="${w}" height="${(sh+0.6).toFixed(1)}" fill="${c[2]}"/>`; });
       }
-      return `https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_${encodeURIComponent(name.replace(/\s+/g, '_'))}.svg`;
+
+      if (subs.includes('Celestial')){
+        const discCol = cols.find(c => !/white|snow|ivory|pure/i.test(c[0]))?.[2] || '#facc15';
+        body += `<circle cx="${w*0.58}" cy="${h*0.5}" r="18" fill="${discCol}" opacity="0.9"/>`;
+      }
+
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}">${body}</svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    function normalize(raw) {
+    function normalize(raw){
       if (!raw || !raw.name || /^(Subnational|Sovereign)\s+Banner\s+#/i.test(raw.name)) return null;
       const name = raw.name.trim();
-      if (US_STATES[name]) {
+      let obj;
+      if (US_STATES[name]){
         const [cap, subs, cols] = US_STATES[name];
-        return {
+        obj = {
           ...raw, name, entityType:'US State', region:'North America', capital:cap,
           currency:'United States dollar (USD)', languages:'English',
           subsets:Array.from(new Set([...(raw.subsets||[]), ...subs])),
           colors:(raw.colors&&raw.colors.length)?raw.colors:cols,
-          flag:raw.flag||wikiUrl(name),
           note:`U.S. state flag of ${name} · Currency: United States dollar (USD).`
         };
-      }
-      if (name.startsWith('Signal Flag ')) {
-        const ltr = name.replace('Signal Flag ','').trim();
-        return {
-          ...raw, name, entityType:'Maritime Signal', region:'Maritime', capital:`ICS "${ltr}"`,
-          currency:'N/A', languages:'International Code of Signals',
-          subsets:Array.from(new Set([...(raw.subsets||[]),'Maritime Signal'])),
-          flag:raw.flag||wikiUrl(name),
-          note:`Maritime code flag for letter ${ltr}.`
+      } else {
+        let entityType = raw.entityType || 'Country';
+        if (raw.category === 'historical') entityType = 'Historical Flag';
+        else if (raw.category === 'territory') entityType = 'Territory';
+        const clean = (v, fb) => (!v || /unconfirmed across sources/i.test(v)) ? fb : v;
+        obj = {
+          ...raw, name, entityType, region:raw.region||'World',
+          capital:clean(raw.capital,'Capital'),
+          currency:clean(raw.currency,'Currency'),
+          languages:clean(raw.languages,'Official language(s)'),
+          subsets:Array.from(new Set([...(raw.subsets||[]),raw.region,entityType].filter(Boolean))),
+          note:raw.note||`${entityType} · Flag & colour atlas.`
         };
       }
-      let entityType = raw.entityType || 'Country';
-      if (raw.category === 'historical') entityType = 'Historical Flag';
-      else if (raw.category === 'territory') entityType = 'Territory';
-      const clean = (v, fb) => (!v || /unconfirmed across sources/i.test(v)) ? fb : v;
-      return {
-        ...raw, name, entityType, region:raw.region||'World',
-        capital:clean(raw.capital,'Capital'),
-        currency:clean(raw.currency,'Currency'),
-        languages:clean(raw.languages,'Official language(s)'),
-        subsets:Array.from(new Set([...(raw.subsets||[]),raw.region,entityType].filter(Boolean))),
-        flag:raw.flag||wikiUrl(name),
-        note:raw.note||`${entityType} · Source: Wikipedia & Wikimedia Commons.`
-      };
+      obj.flagSrc = buildFlagSvgDataUrl(obj);
+      return obj;
     }
 
     const byName = new Map();
@@ -622,6 +576,150 @@
     });
     Object.keys(US_STATES).forEach(st => { if (!byName.has(st)) byName.set(st, normalize({ name:st })); });
     const entries = Array.from(byName.values());
+
+    // Realistic High-DPI 3D Globe + 3D Flag Carousel Splash (auto-advances after ~10s)
+    (function initSplash3D(){
+      const canvas = document.getElementById('splashCanvas');
+      const splash = document.getElementById('splashScreen');
+      if (!canvas || !splash) return;
+      const ctx = canvas.getContext('2d');
+      const sampleFlags = entries.slice(0, 12).map(e => {
+        const img = new Image();
+        img.src = e.flagSrc;
+        return img;
+      });
+
+      const landPolys = [
+        [[-15,48],[25,52],[35,38],[5,36]],
+        [[-10,25],[35,28],[42,-12],[14,-32],[-5,-10]],
+        [[55,45],[125,50],[135,22],[75,15]],
+        [[-80,45],[-65,25],[-95,18],[-118,38]],
+        [[-65,5],[-38,-12],[-52,-38],[-72,-20]]
+      ];
+
+      let startMs = performance.now();
+      let rot = 0;
+      let finished = false;
+
+      function resize(){
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        canvas.width = Math.floor(window.innerWidth * dpr);
+        canvas.height = Math.floor(window.innerHeight * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function finishSplash(){
+        if (finished) return;
+        finished = true;
+        splash.classList.remove('open');
+      }
+
+      function render(now){
+        if (finished) return;
+        const elapsed = now - startMs;
+        if (elapsed >= 10000){ finishSplash(); return; }
+
+        const w = window.innerWidth, h = window.innerHeight;
+        const cx = w / 2, cy = h / 2 - 20;
+        const R = Math.min(w, h) * 0.24;
+        ctx.clearRect(0, 0, w, h);
+
+        // Background 3D Flag Carousel sweeping in from depth behind/around globe
+        const carouselCount = sampleFlags.length;
+        const carouselRadiusX = Math.min(w * 0.44, 340);
+        const carouselRadiusZ = 220;
+        const pullIn = Math.min(1, elapsed / 2200);
+
+        for (let i = 0; i < carouselCount; i++){
+          const theta = (i / carouselCount) * Math.PI * 2 + rot * 0.65;
+          const x3 = Math.sin(theta) * carouselRadiusX * (0.45 + 0.55 * pullIn);
+          const z3 = Math.cos(theta) * carouselRadiusZ + (1 - pullIn) * -360;
+          const y3 = Math.sin(theta * 2 + elapsed * 0.0015) * 26;
+          const persp = 520 / (520 + carouselRadiusZ - z3);
+          const fw = 76 * persp, fh = 46 * persp;
+          const sx = cx + x3 * persp;
+          const sy = cy + y3 * persp;
+          const alpha = Math.max(0.14, Math.min(0.88, 0.35 + 0.5 * ((z3 + carouselRadiusZ) / (2 * carouselRadiusZ))));
+
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(sx, sy);
+          ctx.rotate(Math.sin(theta) * 0.14);
+          const img = sampleFlags[i];
+          if (img && img.complete){
+            ctx.shadowColor = '#000a'; ctx.shadowBlur = 14;
+            ctx.drawImage(img, -fw/2, -fh/2, fw, fh);
+            ctx.strokeStyle = '#ffffff44'; ctx.lineWidth = 1;
+            ctx.strokeRect(-fw/2, -fh/2, fw, fh);
+          }
+          ctx.restore();
+        }
+
+        // Realistic shaded 3D Earth sphere
+        const atm = ctx.createRadialGradient(cx, cy, R * 0.92, cx, cy, R * 1.16);
+        atm.addColorStop(0, '#38bdf844'); atm.addColorStop(1, '#38bdf800');
+        ctx.beginPath(); ctx.arc(cx, cy, R * 1.16, 0, Math.PI * 2); ctx.fillStyle = atm; ctx.fill();
+
+        const ocean = ctx.createRadialGradient(cx - R * 0.35, cy - R * 0.35, R * 0.08, cx, cy, R);
+        ocean.addColorStop(0, '#3b82f6');
+        ocean.addColorStop(0.55, '#1d4ed8');
+        ocean.addColorStop(0.92, '#0b1936');
+        ocean.addColorStop(1, '#050b18');
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fillStyle = ocean; ctx.fill();
+
+        ctx.save();
+        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.clip();
+
+        // Continents projected onto sphere
+        landPolys.forEach(poly => {
+          const pts = poly.map(([lonDeg, latDeg]) => {
+            const lat = (latDeg * Math.PI) / 180;
+            const lon = (lonDeg * Math.PI) / 180 + rot;
+            const x = Math.cos(lat) * Math.sin(lon);
+            const y = Math.sin(lat);
+            const z = Math.cos(lat) * Math.cos(lon);
+            return { sx: cx + x * R, sy: cy - y * R, z };
+          });
+          if (pts.some(p => p.z > -0.1)){
+            ctx.beginPath();
+            pts.forEach((p, idx) => { if (idx === 0) ctx.moveTo(p.sx, p.sy); else ctx.lineTo(p.sx, p.sy); });
+            ctx.closePath();
+            ctx.fillStyle = '#22c55e88';
+            ctx.fill();
+          }
+        });
+
+        // Subtle graticule lines
+        ctx.strokeStyle = '#bae6fd24'; ctx.lineWidth = 1;
+        for (let l = -60; l <= 60; l += 30){
+          const y = cy - Math.sin((l * Math.PI) / 180) * R;
+          const rx = Math.cos((l * Math.PI) / 180) * R;
+          ctx.beginPath(); ctx.ellipse(cx, y, rx, rx * 0.22, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        for (let m = 0; m < 6; m++){
+          const lon = m * (Math.PI / 3) + rot;
+          const rx = Math.abs(Math.cos(lon)) * R;
+          ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(1.5, rx), R, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+
+        // Specular sunlight highlight & night-side terminator shadow
+        const spec = ctx.createRadialGradient(cx - R * 0.4, cy - R * 0.4, R * 0.04, cx - R * 0.35, cy - R * 0.35, R * 0.75);
+        spec.addColorStop(0, '#ffffff44'); spec.addColorStop(1, '#ffffff00');
+        ctx.fillStyle = spec; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        const night = ctx.createLinearGradient(cx - R, cy, cx + R, cy);
+        night.addColorStop(0, '#00000000'); night.addColorStop(0.65, '#03071244'); night.addColorStop(1, '#02050ecc');
+        ctx.fillStyle = night; ctx.fillRect(cx - R, cy - R, R * 2, R * 2);
+
+        ctx.restore();
+        rot += 0.012;
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+      setTimeout(finishSplash, 10000);
+    })();
 
     // Audio & Haptic feedback
     let audioCtx = null;
@@ -705,12 +803,12 @@
         const title = typeof tmpl === 'function' ? tmpl(item) : tmpl;
         const dist = shuf(pool().filter(x => x.name!==item.name && !(x.subsets||[]).includes(sub))).slice(0,3);
         const opts = dist.length===3 ? dist : shuf(pool().filter(x => x.name!==item.name)).slice(0,3);
-        return { tag:sub, title, sub:`${item.entityType} · ${sub}`, opts:shuf([item,...opts]) };
+        return { tag:sub, title, sub:'', opts:shuf([item,...opts]) };
       }
       return {
-        tag:item.entityType,
-        title:`Which ${item.entityType.toLowerCase()} has capital ${item.capital}?`,
-        sub:`Currency: ${item.currency}`,
+        tag:'Flag',
+        title:'',
+        sub:'',
         opts:shuf([item,...shuf(pool().filter(x => x.name!==item.name)).slice(0,3)])
       };
     }
@@ -738,7 +836,7 @@
     function renderUnderPieLegend(item, showExact){
       $('underPieLegend').innerHTML = item.colors.map(x => {
         const shade = exactShadeName(x[0], x[2]);
-        const text = showExact ? `${shade} · ${x[1]}% · ${x[2]}` : x[2];
+        const text = showExact ? `${shade} · ${x[1]}% · ${x[2]}` : `${x[2]}`;
         return `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${text}</span>`;
       }).join('');
     }
@@ -772,14 +870,15 @@
         return;
       }
 
+      // No free spoilers or hints before answering
       if (st.mode === 'subset'){
         $('qTag').textContent = st.q.tag;
         $('qTitle').textContent = st.q.title;
-        $('qSub').textContent = st.q.sub;
+        $('qSub').textContent = '';
       } else {
-        $('qTag').textContent = c.entityType;
+        $('qTag').textContent = 'Flag';
         $('qTitle').textContent = '';
-        $('qSub').textContent = `Region: ${c.region}`;
+        $('qSub').textContent = '';
       }
 
       if (st.mode === 'typing'){
@@ -789,7 +888,7 @@
       } else {
         const list = st.mode === 'subset' ? st.q.opts : shuf([c, ...shuf(pool().filter(x => x.name!==c.name)).slice(0,3)]);
         $('answerBox').innerHTML = `<div class="answers-2x2">${list.slice(0,4).map(x =>
-          `<button class="ans-pill" data-a="${x.name}"><span>${x.name}</span><small>${x.entityType}</small></button>`
+          `<button class="ans-pill" data-a="${x.name}"><span>${x.name}</span></button>`
         ).join('')}</div>`;
         $('answerBox').querySelectorAll('[data-a]').forEach(b => b.onclick = () => checkAns(b.dataset.a));
       }
@@ -811,7 +910,6 @@
         st.points += delta;
       } else {
         st.streak = 0;
-        delta = 0;
       }
 
       st.history.unshift({ name: c.name, ok, pts: delta, mode: st.mode });
@@ -843,7 +941,7 @@
         st.revealed = true;
         renderUnderPieLegend(c, true);
       } else if (kind === 'letter'){
-        $('qSub').textContent = `Starts with "${c.name[0]}" (${c.entityType})`;
+        $('qSub').textContent = `Starts with "${c.name[0]}"`;
       } else if (kind === 'subset'){
         $('qSub').textContent = `Subsets: ${(c.subsets||[]).join(' · ')}`;
       }
@@ -861,7 +959,7 @@
               <span class="badge ${it.entityType==='US State'?'state':it.entityType==='Maritime Signal'?'signal':''}">${it.entityType}</span>
             </div>
             <div class="cmp-visuals">
-              <img src="${it.flag}" alt="${it.name}" data-open-cmp="${it.name}" onerror="this.style.opacity='.2'" />
+              <img src="${it.flagSrc}" alt="${it.name}" data-open-cmp="${it.name}" />
               <div class="pie sm" style="background:${pieCss(it)}" data-open-cmp="${it.name}"></div>
             </div>
             <div class="under-legend" style="max-width:none;justify-content:flex-start;">
@@ -900,7 +998,7 @@
               <span class="badge ${e.entityType==='US State'?'state':e.entityType==='Maritime Signal'?'signal':''}">${e.entityType}</span>
             </div>
             <p class="q-sub" style="margin-top:4px;">${e.capital} · ${e.currency}</p>
-            <img src="${e.flag}" alt="${e.name}" loading="lazy" data-open="${e.name}" onerror="this.style.opacity='.2'" />
+            <img src="${e.flagSrc}" alt="${e.name}" loading="lazy" data-open="${e.name}" />
             <div class="bars">${e.colors.map(x => `<span style="width:${x[1]}%;background:${x[2]}"></span>`).join('')}</div>
           </div>
           <button class="pill-btn" data-open="${e.name}">🗺️ Open</button>
@@ -922,7 +1020,7 @@
       $('mTitle').textContent = it.name;
       $('mBadge').textContent = it.entityType;
       $('mBadge').className = `badge ${it.entityType==='US State'?'state':it.entityType==='Maritime Signal'?'signal':''}`;
-      $('mFlag').src = it.flag; $('mFlag').alt = it.name;
+      $('mFlag').src = it.flagSrc; $('mFlag').alt = it.name;
       $('mPie').style.background = pieCss(it);
       $('mLegend').innerHTML = it.colors.map(x => `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${exactShadeName(x[0],x[2])} · ${x[1]}% · ${x[2]}</span>`).join('');
       $('mFacts').innerHTML = `
@@ -956,11 +1054,6 @@
       if (v === 'compare') renderCompare();
       if (v === 'atlas') renderAtlas();
     }
-
-    $('splashEnterBtn').onclick = () => { $('splashScreen').classList.remove('open'); $('startScreen').classList.add('open'); };
-    $('startPlayBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('play'); renderPlay(true); };
-    $('startCompareBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('compare'); };
-    $('startAtlasBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('atlas'); };
 
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => switchView(b.dataset.view));
     document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
