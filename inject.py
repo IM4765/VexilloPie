@@ -1,137 +1,57 @@
+import json
 from pathlib import Path
 
-target = Path("templates/my-app/index.html")
-text = target.read_text(encoding="utf-8")
+root = Path(".")
+target = root / "templates" / "my-app" / "index.html"
+pack_path = root / "packs" / "flags-pack.json"
 
-if "VexilloPieOfflineDB" in text:
-    print("Already present in templates/my-app/index.html")
-else:
-    script_block = """
-<script>
-(function () {
-  const DB_NAME = "VexilloPieOfflineDB";
-  const DB_VERSION = 1;
-  const STORE_NAME = "flagPacks";
-  const PACK_ID = "global_extended_v1";
-  const PACK_URL = "https://raw.githubusercontent.com/IM4765/android-html-packager/main/packs/flags-pack.json";
+if not target.exists():
+    raise FileNotFoundError(f"Missing {target}")
 
-  function toRawTuple(item, idx) {
-    if (Array.isArray(item) && item.length >= 7) return item;
-    const code = String(item.code || item.iso3 || item.id || `EXT${idx + 1}`).toUpperCase().slice(0, 6);
-    const name = String(item.name || `Flag ${idx + 1}`);
-    const region = String(item.region || item.category || "Extended");
-    const capital = String(item.capital || item.era || "—");
-    const languages = String(item.languages || item.language || "—");
-    const currency = String(item.currency || item.category || "—");
-    const colors = Array.isArray(item.colors) && item.colors.length
-      ? item.colors.map((c) => [
-          String(c.name || "Color"),
-          String(c.hex || "#38bdf8"),
-          String(c.pantone || "—"),
-          Number(c.pct) || 0
-        ])
-      : [["Flag", "#38bdf8", "—", 100]];
-    return [code, name, region, capital, languages, currency, colors];
-  }
+html = target.read_text(encoding="utf-8")
 
-  function mergeIntoRawCountries(items) {
-    if (typeof RAW_COUNTRIES === "undefined" || !Array.isArray(RAW_COUNTRIES) || !Array.isArray(items)) return 0;
-    const existingNames = new Set(RAW_COUNTRIES.map((row) => String(row[1] || "").trim().toLowerCase()));
-    let added = 0;
-    items.forEach((rawItem, i) => {
-      const tuple = toRawTuple(rawItem, i);
-      const key = String(tuple[1] || "").trim().toLowerCase();
-      if (key && !existingNames.has(key)) {
-        RAW_COUNTRIES.push(tuple);
-        existingNames.add(key);
-        added += 1;
-      }
-    });
-    if (added > 0 && typeof render === "function") {
-      render();
-    }
-    return added;
-  }
+pack_entries = []
+if pack_path.exists():
+    raw_pack = json.loads(pack_path.read_text(encoding="utf-8"))
+    items = raw_pack if isinstance(raw_pack, list) else next(
+        (v for v in raw_pack.values() if isinstance(v, list)), []
+    )
+    for idx, item in enumerate(items, start=1000):
+        colors = item.get("colors") or []
+        norm_colors = []
+        for c in colors:
+            norm_colors.append({
+                "hue": c.get("hue") or c.get("name") or c.get("label") or "Color",
+                "hex": c.get("hex") or "#38BDF8",
+                "pct": int(c.get("pct") or c.get("percentage") or c.get("share") or 25),
+                "meaning": c.get("meaning") or f"{item.get('name', 'Flag')} color share."
+            })
+        if not norm_colors:
+            norm_colors = [{"hue": "Primary", "hex": "#38BDF8", "pct": 100, "meaning": "Flag field."}]
+        pack_entries.append({
+            "id": item.get("id", idx),
+            "name": item.get("name", f"Flag {idx}"),
+            "region": item.get("region") or item.get("continent") or "Europe",
+            "capital": item.get("capital") or item.get("era") or "Capital",
+            "ciaSlug": item.get("ciaSlug") or str(item.get("name", "country")).lower().replace(" ", "-"),
+            "iso2": item.get("iso2") or "un",
+            "adopted": item.get("adopted") or item.get("era") or "Modern",
+            "ratio": item.get("ratio") or "2:3",
+            "layout": item.get("layout") or "triband_chakra",
+            "colors": norm_colors,
+            "symbols": item.get("symbols") or [{"name": item.get("category") or "Emblem", "meaning": "National emblem."}],
+            "context": item.get("context") or f"{item.get('name', 'Flag')} entry from offline flag pack."
+        })
 
-  function openDB() {
-    return new Promise((resolve, reject) => {
-      const req = indexedDB.open(DB_NAME, DB_VERSION);
-      req.onupgradeneeded = (e) => {
-        const db = e.target.result;
-        if (!db.objectStoreNames.contains(STORE_NAME)) {
-          db.createObjectStore(STORE_NAME, { keyPath: "id" });
-        }
-      };
-      req.onsuccess = () => resolve(req.result);
-      req.onerror = () => reject(req.error);
-    });
-  }
+marker = "const RAW_DATASET = ["
+pos = html.find(marker)
+if pos == -1:
+    raise RuntimeError("Could not find 'const RAW_DATASET = [' in templates/my-app/index.html")
 
-  function getCached(db) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readonly");
-      const req = tx.objectStore(STORE_NAME).get(PACK_ID);
-      req.onsuccess = () => resolve(req.result ? req.result.items : null);
-      req.onerror = () => reject(req.error);
-    });
-  }
+insert_pos = pos + len(marker)
+if pack_entries:
+    snippet = "\n" + ",\n".join(json.dumps(e, ensure_ascii=False) for e in pack_entries) + ","
+    html = html[:insert_pos] + snippet + html[insert_pos:]
 
-  function setCached(db, items) {
-    return new Promise((resolve, reject) => {
-      const tx = db.transaction(STORE_NAME, "readwrite");
-      tx.objectStore(STORE_NAME).put({ id: PACK_ID, items, savedAt: Date.now() });
-      tx.oncomplete = () => resolve(true);
-      tx.onerror = () => reject(tx.error);
-    });
-  }
-
-  async function syncPack(forceRefresh = false) {
-    try {
-      const db = await openDB();
-      if (!forceRefresh) {
-        const cached = await getCached(db);
-        if (Array.isArray(cached) && cached.length) {
-          mergeIntoRawCountries(cached);
-          return;
-        }
-      }
-      if (navigator.onLine) {
-        const res = await fetch(PACK_URL, { cache: "no-store" });
-        if (res.ok) {
-          const items = await res.json();
-          if (Array.isArray(items)) {
-            await setCached(db, items);
-            mergeIntoRawCountries(items);
-          }
-        }
-      }
-    } catch (err) {
-      console.warn("VexilloPie offline pack sync:", err);
-    }
-  }
-
-  window.VexilloOfflinePack = {
-    syncNow: () => syncPack(true),
-    loadCached: () => syncPack(false)
-  };
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => syncPack(false));
-  } else {
-    syncPack(false);
-  }
-})();
-</script>
-"""
-
-    lower = text.lower()
-    pos = lower.rfind("</body>")
-    if pos == -1:
-        pos = lower.rfind("</html>")
-    if pos == -1:
-        updated = text + script_block
-    else:
-        updated = text[:pos] + script_block + text[pos:]
-
-    target.write_text(updated, encoding="utf-8")
-    print("Successfully updated templates/my-app/index.html")
+target.write_text(html, encoding="utf-8")
+print(f"Injected {len(pack_entries)} entries from packs/flags-pack.json into {target}")
