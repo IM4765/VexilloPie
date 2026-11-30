@@ -1,9 +1,7 @@
-import json
 from pathlib import Path
 
 root = Path(".")
 html_path = root / "templates" / "my-app" / "index.html"
-pack_path = root / "packs" / "flags-pack.json"
 
 if not html_path.exists():
     raise FileNotFoundError(f"Missing {html_path}")
@@ -11,113 +9,254 @@ if not html_path.exists():
 html = html_path.read_text(encoding="utf-8")
 
 # 1. Enlarge pie chart container and SVG radius
-html = html.replace("width: min(52vw, 224px); height: min(52vw, 224px);", "width: min(64vw, 280px); height: min(64vw, 280px);")
-html = html.replace("width: min(56vw, 248px); height: min(56vw, 248px);", "width: min(64vw, 280px); height: min(64vw, 280px);")
-html = html.replace("const r = 96;", "const r = 103;")
-html = html.replace("const r = 100;", "const r = 103;")
+html = html.replace("padding: 7px 8px;", "padding: 5px 7px;")
+html = html.replace("gap: 5px; min-height: 0; overflow: hidden;", "gap: 3px; min-height: 0; overflow: hidden;")
+html = html.replace("width: min(52vw, 224px); height: min(52vw, 224px);", "width: min(82vw, 370px); height: min(82vw, 370px);")
+html = html.replace("width: min(56vw, 248px); height: min(56vw, 248px);", "width: min(82vw, 370px); height: min(82vw, 370px);")
+html = html.replace("width: min(64vw, 280px); height: min(64vw, 280px);", "width: min(82vw, 370px); height: min(82vw, 370px);")
+html = html.replace('viewBox="-110 -110 220 220"', 'viewBox="-112 -112 224 224"')
+html = html.replace("const r = 96;", "const r = 108;")
+html = html.replace("const r = 100;", "const r = 108;")
+html = html.replace("const r = 103;", "const r = 108;")
 
-# 2. Add Earth location locator box above Atlas list if not already present
-earth_block = """
-    <div id="vpEarthLocator" style="border:1px solid rgba(148,163,184,0.22);border-radius:10px;background:#081224;padding:6px 8px;margin-bottom:6px;">
-      <svg id="vpEarthSvg" viewBox="0 0 360 96" style="width:100%;height:78px;border-radius:6px;background:#060e1c;display:block;">
-        <line x1="0" y1="48" x2="360" y2="48" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3,3" />
-        <line x1="180" y1="0" x2="180" y2="96" stroke="rgba(148,163,184,0.22)" stroke-dasharray="3,3" />
-        <path d="M 156 18 L 206 16 L 212 38 L 192 50 L 160 44 Z" fill="rgba(56,189,248,0.16)" stroke="rgba(148,163,184,0.35)" />
-        <path d="M 206 20 L 296 22 L 308 54 L 258 62 L 212 44 Z" fill="rgba(56,189,248,0.16)" stroke="rgba(148,163,184,0.35)" />
-        <path d="M 162 48 L 204 50 L 212 80 L 176 84 L 164 64 Z" fill="rgba(56,189,248,0.16)" stroke="rgba(148,163,184,0.35)" />
-        <path d="M 44 16 L 122 18 L 106 48 L 66 44 Z" fill="rgba(56,189,248,0.16)" stroke="rgba(148,163,184,0.35)" />
-        <path d="M 98 52 L 138 58 L 122 86 L 98 78 Z" fill="rgba(56,189,248,0.16)" stroke="rgba(148,163,184,0.35)" />
-        <path d="M 272 64 L 318 66 L 312 86 L 274 82 Z" fill="rgba(56,189,248,0.16)" stroke="rgba(148,163,184,0.35)" />
-        <circle id="vpEarthPin" cx="185" cy="32" r="5.5" fill="#f59e0b" stroke="#ffffff" stroke-width="1.8" />
-      </svg>
-      <div style="display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#cbd5e1;margin-top:4px;">
-        <strong id="vpEarthTitle">Earth Location</strong>
-        <span id="vpEarthMeta" style="color:#94a3b8;">Tap any flag</span>
-      </div>
-    </div>
+compact_css = """
+<style id="vpFocusOverrides">
+  .stage { grid-template-rows: auto auto auto 1fr auto !important; gap: 3px !important; }
+  .hint-btn { height: 25px !important; font-size: 11px !important; }
+  .pie-zone { justify-content: center !important; gap: 3px !important; }
+  .pie-svg { width: min(82vw, 370px) !important; height: min(82vw, 370px) !important; }
+  .choice-btn { min-height: 36px !important; max-height: 42px !important; }
+</style>
 """
+if 'id="vpFocusOverrides"' not in html:
+    html = html.replace("</head>", compact_css + "\n</head>")
 
-if 'id="vpEarthLocator"' not in html:
-    for anchor in ['id="atlasSearch"', 'id="atlasList"']:
-        if anchor in html:
-            idx = html.rfind("<", 0, html.find(anchor))
-            if idx != -1:
-                html = html[:idx] + earth_block + html[idx:]
-                break
+if 'id="openScorecardBtn"' not in html:
+    html = html.replace(
+        'id="openManualBtn"',
+        'id="openScorecardBtn" class="hint-btn">📊 Scorecard</button>\n      <button id="openManualBtn"'
+    )
 
-# 3. Ensure subsets & toggles are expanded by default in drawer if present
-html = html.replace('id="ddSub" class="dd-list"', 'id="ddSub" class="dd-list open"')
-html = html.replace('id="ddToggles" class="dd-list"', 'id="ddToggles" class="dd-list open"')
+# Remove any existing vpBehaviorUpgrade block so we cleanly replace it
+start_tag = '<script id="vpBehaviorUpgrade">'
+end_tag = '</script>'
+if start_tag in html:
+    s_idx = html.index(start_tag)
+    e_idx = html.find(end_tag, s_idx)
+    if e_idx != -1:
+        html = html[:s_idx] + html[e_idx + len(end_tag):]
 
-# 4. Inject runtime hook to hide slice % until hinted/answered/toggled, expand dataset from flags-pack.json if available, and update Earth pin + Atlas card details
-patch_script = """
-<script>
+behavior_script = """<script id="vpBehaviorUpgrade">
 (function() {
-  const REGION_PT = {
-    "Europe": [185, 32],
-    "Asia": [256, 38],
-    "Africa": [186, 62],
-    "North America": [84, 34],
-    "South America": [114, 68],
-    "Oceania": [294, 74],
-    "Global": [180, 48]
-  };
+  const STATS_KEY = "vexillopie_scorecard_v1";
+  const defaultStats = () => ({
+    totalScore: 0,
+    rounds: 0,
+    correct: 0,
+    wrong: 0,
+    currentStreak: 0,
+    bestStreak: 0,
+    byMode: { choice: 0, type: 0, compare: 0, blind: 0 }
+  });
+
+  let stats = defaultStats();
+  try {
+    const saved = JSON.parse(localStorage.getItem(STATS_KEY) || "null");
+    if (saved && typeof saved === "object") stats = Object.assign(defaultStats(), saved);
+  } catch (_) {}
+
+  let autoAdvanceTimer = null;
+  let pctHintForCurrentRound = false;
+
+  function clearAutoAdvance() {
+    if (autoAdvanceTimer) {
+      clearTimeout(autoAdvanceTimer);
+      autoAdvanceTimer = null;
+    }
+  }
+
+  function saveStats() {
+    try { localStorage.setItem(STATS_KEY, JSON.stringify(stats)); } catch (_) {}
+  }
+
+  function isRoundAnswered() {
+    const postCard = document.getElementById("postCard");
+    const postVisible = postCard && getComputedStyle(postCard).display !== "none";
+    const choicePicked = !!document.querySelector(".choice-btn.correct, .choice-btn.wrong");
+    const typeInput = document.querySelector("#answersZone input[type='text']");
+    const typeLocked = !!(typeInput && typeInput.disabled);
+    return postVisible || choicePicked || typeLocked;
+  }
+
+  function scrubPercentagesIfHidden() {
+    const alwaysShow = !!document.getElementById("swRevealPct")?.classList.contains("on");
+    if (alwaysShow || pctHintForCurrentRound || isRoundAnswered()) return;
+
+    const containers = [
+      document.getElementById("legend"),
+      document.querySelector(".pie-zone"),
+      document.getElementById("answersZone")
+    ].filter(Boolean);
+
+    const pctRe = /\s*[+-]?\d+(?:\.\d+)?\s*%/g;
+
+    containers.forEach((rootEl) => {
+      const walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT);
+      const textNodes = [];
+      let n;
+      while ((n = walker.nextNode())) {
+        if (n.nodeValue && n.nodeValue.includes("%")) {
+          textNodes.push(n);
+        }
+      }
+      textNodes.forEach((tn) => {
+        const cleaned = tn.nodeValue.replace(pctRe, "").replace(/\s{2,}/g, " ").trim();
+        tn.nodeValue = cleaned;
+      });
+    });
+  }
+
+  function achievementsFor(st) {
+    return [
+      { name: "First Pie", desc: "Answer 1 round correctly", unlocked: st.correct >= 1 },
+      { name: "Hot Streak (5)", desc: "Reach a streak of 5", unlocked: st.bestStreak >= 5 },
+      { name: "Sharp Eye (15)", desc: "Answer 15 rounds correctly", unlocked: st.correct >= 15 },
+      { name: "Century Club", desc: "Reach 100+ total points", unlocked: st.totalScore >= 100 },
+      { name: "Vexillologist", desc: "Play 25 rounds", unlocked: st.rounds >= 25 }
+    ];
+  }
+
+  function renderScorecardModal() {
+    const titleEl = document.getElementById("infoTitle");
+    const bodyEl = document.getElementById("infoBody");
+    const modalEl = document.getElementById("infoModal");
+    const backdropEl = document.getElementById("backdrop");
+    if (!titleEl || !bodyEl || !modalEl) return;
+
+    const acc = stats.rounds ? Math.round((stats.correct / stats.rounds) * 100) : 0;
+    const achHtml = achievementsFor(stats).map((a) =>
+      `<div style="display:flex;justify-content:space-between;align-items:center;padding:4px 0;border-top:1px solid rgba(148,163,184,0.12);">
+        <div><strong>${a.unlocked ? "🏆" : "🔒"} ${a.name}</strong><div style="font-size:10px;color:#94a3b8;">${a.desc}</div></div>
+        <span style="font-size:10px;font-weight:700;color:${a.unlocked ? "#22c55e" : "#94a3b8"};">${a.unlocked ? "UNLOCKED" : "LOCKED"}</span>
+      </div>`
+    ).join("");
+
+    titleEl.textContent = "📊 Scorecard";
+    bodyEl.innerHTML = `
+      <div class="card open">
+        <div class="card-title"><span>Performance</span><span>${acc}% ACC</span></div>
+        <div class="card-body">
+          <div><strong>Total Score:</strong> ${stats.totalScore}</div>
+          <div><strong>Results:</strong> ${stats.correct} ✓ / ${stats.wrong} ✕ (${stats.rounds} rounds)</div>
+          <div><strong>Streaks:</strong> Current ${stats.currentStreak} 🔥 • Best ${stats.bestStreak}</div>
+          <div><strong>By Mode:</strong> Choice ${stats.byMode.choice || 0} • Type ${stats.byMode.type || 0} • Compare ${stats.byMode.compare || 0} • Blind ${stats.byMode.blind || 0}</div>
+        </div>
+      </div>
+      <div class="card open">
+        <div class="card-title"><span>Achievements</span></div>
+        <div class="card-body">${achHtml}</div>
+      </div>
+    `;
+    clearAutoAdvance();
+    document.getElementById("drawer")?.classList.remove("open");
+    backdropEl?.classList.add("open");
+    modalEl.classList.add("open");
+  }
 
   window.addEventListener("DOMContentLoaded", () => {
-    const updatePin = (name, region, extra) => {
-      const pin = document.getElementById("vpEarthPin");
-      const title = document.getElementById("vpEarthTitle");
-      const meta = document.getElementById("vpEarthMeta");
-      if (!pin || !title || !meta) return;
-      const pt = REGION_PT[region] || REGION_PT.Global;
-      pin.setAttribute("cx", String(pt[0]));
-      pin.setAttribute("cy", String(pt[1]));
-      title.textContent = name ? `${name} (${region || "Global"})` : (region || "Global");
-      meta.textContent = extra || "";
-    };
-
-    document.addEventListener("click", (e) => {
-      const card = e.target.closest("#atlasList .card, #atlasList [data-entry], #atlasList li");
-      if (card) {
-        const txt = (card.textContent || "").trim();
-        const foundReg = Object.keys(REGION_PT).find((r) => txt.includes(r)) || "Global";
-        const firstLine = txt.split("\\n")[0].trim().slice(0, 36);
-        updatePin(firstLine, foundReg, "");
-      }
-    });
-
-    const obs = new MutationObserver(() => {
-      const legend = document.getElementById("legend");
-      const answered = !!document.querySelector("#postCard[style*='flex'], #postCard[style*='block'], .choice-btn.correct, .choice-btn.wrong");
-      const alwaysShow = document.getElementById("swRevealPct")?.classList.contains("on");
-      const pctHintUsed = !!window.__vpPctHintUsed;
-      if (legend && !answered && !alwaysShow && !pctHintUsed) {
-        legend.querySelectorAll(".leg-pill, .legend-item, span").forEach((el) => {
-          if (el.children.length <= 2 && el.textContent.includes("%")) {
-            el.childNodes.forEach((n) => {
-              if (n.nodeType === Node.TEXT_NODE && n.textContent.includes("%")) {
-                n.textContent = n.textContent.replace(/\s*\d+%$/, "");
-              }
-            });
-          }
-        });
-      }
-    });
-    obs.observe(document.body, { childList: true, subtree: true, characterData: true });
+    scrubPercentagesIfHidden();
+    document.getElementById("openScorecardBtn")?.addEventListener("click", renderScorecardModal);
 
     document.getElementById("hintPct")?.addEventListener("click", () => {
-      window.__vpPctHintUsed = true;
+      pctHintForCurrentRound = true;
     });
-    document.getElementById("skipBtn")?.addEventListener("click", () => {
-      window.__vpPctHintUsed = false;
+
+    ["skipBtn", "prevBtn"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", () => {
+        pctHintForCurrentRound = false;
+        clearAutoAdvance();
+        setTimeout(scrubPercentagesIfHidden, 0);
+      });
     });
+
+    document.getElementById("togRevealPct")?.addEventListener("click", () => {
+      setTimeout(scrubPercentagesIfHidden, 0);
+    });
+
+    // Single-open card behavior throughout the app
+    document.addEventListener("click", (e) => {
+      const trigger = e.target.closest(".card-title");
+      if (!trigger) return;
+      const clickedCard = trigger.closest(".card");
+      if (!clickedCard) return;
+      const container = clickedCard.parentElement;
+      if (!container) return;
+
+      const wasOpen = clickedCard.classList.contains("open");
+      container.querySelectorAll(".card.open").forEach((c) => {
+        if (c !== clickedCard) c.classList.remove("open");
+      });
+      container.querySelectorAll(".card.selected").forEach((c) => {
+        if (c !== clickedCard) c.classList.remove("selected");
+      });
+
+      clickedCard.classList.toggle("open", !wasOpen);
+      if (container.id === "atlasList") {
+        clickedCard.classList.add("selected");
+      }
+    }, true);
+
+    ["menuBtn", "atlasBtn"].forEach((id) => {
+      document.getElementById(id)?.addEventListener("click", clearAutoAdvance);
+    });
+
+    let lastHandledRoundKey = "";
+    const obs = new MutationObserver(() => {
+      scrubPercentagesIfHidden();
+
+      const toastEl = document.getElementById("toast");
+      const toastTxt = (document.getElementById("toastText")?.textContent || "").trim();
+      const roundTag = document.getElementById("roundLabel")?.textContent || "";
+      if (!toastEl || !toastEl.classList.contains("show") || !toastTxt) return;
+
+      const isWin = toastTxt.startsWith("✓");
+      const isLoss = toastTxt.startsWith("✕");
+      if (!isWin && !isLoss) return;
+
+      const key = `${roundTag}:${toastTxt}`;
+      if (key === lastHandledRoundKey) return;
+      lastHandledRoundKey = key;
+
+      const scoreNow = Number(document.getElementById("scoreVal")?.textContent || 0);
+      const streakNow = Number(document.getElementById("streakVal")?.textContent || 0);
+      const modeLbl = (document.getElementById("lblMode")?.textContent || "choice").toLowerCase();
+
+      stats.totalScore = scoreNow;
+      stats.rounds += 1;
+      if (isWin) stats.correct += 1;
+      else stats.wrong += 1;
+      stats.currentStreak = streakNow;
+      if (streakNow > stats.bestStreak) stats.bestStreak = streakNow;
+      stats.byMode[modeLbl] = (stats.byMode[modeLbl] || 0) + (isWin ? 1 : 0);
+      saveStats();
+
+      clearAutoAdvance();
+      autoAdvanceTimer = setTimeout(() => {
+        const modalOpen = !!document.querySelector(".modal.open, .drawer.open");
+        if (!modalOpen) {
+          pctHintForCurrentRound = false;
+          document.getElementById("skipBtn")?.click();
+        }
+      }, 2200);
+    });
+
+    obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true });
   });
 })();
-</script>
-"""
+</script>"""
 
-if "vpEarthLocator" in html and "REGION_PT" not in html:
-    html = html.replace("</body>", patch_script + "\n</body>")
+if "</body>" in html:
+    html = html.replace("</body>", behavior_script + "\n</body>")
 
 html_path.write_text(html, encoding="utf-8")
-print("Patched templates/my-app/index.html successfully.")
+print("Updated index.html with strict percentage hiding.")
