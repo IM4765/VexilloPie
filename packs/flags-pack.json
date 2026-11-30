@@ -7388,5 +7388,1791 @@
       }
     ],
     "context": "Sovereign flag entry for Zimbabwe (Africa), capital Harare."
+  },
+  {
+    "id": 501,
+    "name": "Greenland",
+    "region": "North America",
+    "capital": "Nuuk",
+    "ciaSlug": "greenland",
+    "iso2": "gl",
+    "adopted": "Nuuk",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D00C33",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Greenland (Territory)",
+        "meaning": "Territory flag design for Greenland."
+      }
+    ],
+    "context": "Territory flag entry for Greenland in North America."
+  },
+  {
+    "id": 502,
+    "name": "Faroe Islands",
+    "region": "Europe",
+    "capital": "Tórshavn",
+    "ciaSlug": "faroe-islands",
+    "iso2": "fo",
+    "adopted": "Tórshavn",
+    "ratio": "8:11",
+    "layout": "nordic_fimbriated",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 68,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#0065BD",
+        "pct": 16,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#ED2939",
+        "pct": 16,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Faroe Islands (Territory)",
+        "meaning": "Territory flag design for Faroe Islands."
+      }
+    ],
+    "context": "Territory flag entry for Faroe Islands in Europe."
+  },
+  {
+    "id": 503,
+    "name": "Puerto Rico",
+    "region": "North America",
+    "capital": "San Juan",
+    "ciaSlug": "puerto-rico",
+    "iso2": "pr",
+    "adopted": "San Juan",
+    "ratio": "2:3",
+    "layout": "sa_y_pall",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#ED0000",
+        "pct": 42,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 32,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#0050F0",
+        "pct": 26,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Puerto Rico (Territory)",
+        "meaning": "Territory flag design for Puerto Rico."
+      }
+    ],
+    "context": "Territory flag entry for Puerto Rico in North America."
+  },
+  {
+    "id": 504,
+    "name": "Guam",
+    "region": "Oceania",
+    "capital": "Hagåtña",
+    "ciaSlug": "guam",
+    "iso2": "gu",
+    "adopted": "Hagåtña",
+    "ratio": "22:41",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002F6C",
+        "pct": 72,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 14,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Sky Blue",
+        "hex": "#0077C8",
+        "pct": 14,
+        "meaning": "Sky Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Guam (Territory)",
+        "meaning": "Territory flag design for Guam."
+      }
+    ],
+    "context": "Territory flag entry for Guam in Oceania."
+  },
+  {
+    "id": 505,
+    "name": "Bermuda",
+    "region": "North America",
+    "capital": "Hamilton",
+    "ciaSlug": "bermuda",
+    "iso2": "bm",
+    "adopted": "Hamilton",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#CF142B",
+        "pct": 74,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 14,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#012169",
+        "pct": 12,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Bermuda (Territory)",
+        "meaning": "Territory flag design for Bermuda."
+      }
+    ],
+    "context": "Territory flag entry for Bermuda in North America."
+  },
+  {
+    "id": 506,
+    "name": "Cayman Islands",
+    "region": "North America",
+    "capital": "George Town",
+    "ciaSlug": "cayman-islands",
+    "iso2": "ky",
+    "adopted": "George Town",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Royal Blue",
+        "hex": "#00247D",
+        "pct": 76,
+        "meaning": "Royal Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 14,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Cayman Islands (Territory)",
+        "meaning": "Territory flag design for Cayman Islands."
+      }
+    ],
+    "context": "Territory flag entry for Cayman Islands in North America."
+  },
+  {
+    "id": 507,
+    "name": "Gibraltar",
+    "region": "Europe",
+    "capital": "Gibraltar",
+    "ciaSlug": "gibraltar",
+    "iso2": "gi",
+    "adopted": "Gibraltar",
+    "ratio": "1:2",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 66,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#DC143C",
+        "pct": 28,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FFD700",
+        "pct": 6,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Gibraltar (Territory)",
+        "meaning": "Territory flag design for Gibraltar."
+      }
+    ],
+    "context": "Territory flag entry for Gibraltar in Europe."
+  },
+  {
+    "id": 508,
+    "name": "Hong Kong",
+    "region": "Asia",
+    "capital": "Hong Kong",
+    "ciaSlug": "hong-kong",
+    "iso2": "hk",
+    "adopted": "Hong Kong",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#DE2910",
+        "pct": 78,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 22,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Hong Kong (Territory)",
+        "meaning": "Territory flag design for Hong Kong."
+      }
+    ],
+    "context": "Territory flag entry for Hong Kong in Asia."
+  },
+  {
+    "id": 509,
+    "name": "Macau",
+    "region": "Asia",
+    "capital": "Macau",
+    "ciaSlug": "macau",
+    "iso2": "mo",
+    "adopted": "Macau",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Green",
+        "hex": "#067662",
+        "pct": 78,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 22,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Macau (Territory)",
+        "meaning": "Territory flag design for Macau."
+      }
+    ],
+    "context": "Territory flag entry for Macau in Asia."
+  },
+  {
+    "id": 510,
+    "name": "Aruba",
+    "region": "North America",
+    "capital": "Oranjestad",
+    "ciaSlug": "aruba",
+    "iso2": "aw",
+    "adopted": "Oranjestad",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Cerulean Blue",
+        "hex": "#418FDE",
+        "pct": 76,
+        "meaning": "Cerulean Blue share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#FFD100",
+        "pct": 14,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D52B1E",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Aruba (Territory)",
+        "meaning": "Territory flag design for Aruba."
+      }
+    ],
+    "context": "Territory flag entry for Aruba in North America."
+  },
+  {
+    "id": 511,
+    "name": "Curacao",
+    "region": "North America",
+    "capital": "Willemstad",
+    "ciaSlug": "curacao",
+    "iso2": "cw",
+    "adopted": "Willemstad",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Sapphire Blue",
+        "hex": "#002B7F",
+        "pct": 76,
+        "meaning": "Sapphire Blue share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#F9E814",
+        "pct": 14,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 10,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Curacao (Territory)",
+        "meaning": "Territory flag design for Curacao."
+      }
+    ],
+    "context": "Territory flag entry for Curacao in North America."
+  },
+  {
+    "id": 512,
+    "name": "Sint Maarten",
+    "region": "North America",
+    "capital": "Philipsburg",
+    "ciaSlug": "sint-maarten",
+    "iso2": "sx",
+    "adopted": "Philipsburg",
+    "ratio": "2:3",
+    "layout": "sa_y_pall",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 38,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#21468B",
+        "pct": 38,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 24,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Sint Maarten (Territory)",
+        "meaning": "Territory flag design for Sint Maarten."
+      }
+    ],
+    "context": "Territory flag entry for Sint Maarten in North America."
+  },
+  {
+    "id": 513,
+    "name": "American Samoa",
+    "region": "Oceania",
+    "capital": "Pago Pago",
+    "ciaSlug": "american-samoa",
+    "iso2": "as",
+    "adopted": "Pago Pago",
+    "ratio": "1:2",
+    "layout": "seychelles_rays",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#00205B",
+        "pct": 54,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BA0C2F",
+        "pct": 24,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 22,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "American Samoa (Territory)",
+        "meaning": "Territory flag design for American Samoa."
+      }
+    ],
+    "context": "Territory flag entry for American Samoa in Oceania."
+  },
+  {
+    "id": 514,
+    "name": "Northern Mariana Islands",
+    "region": "Oceania",
+    "capital": "Saipan",
+    "ciaSlug": "northern-mariana-islands",
+    "iso2": "mp",
+    "adopted": "Saipan",
+    "ratio": "1:2",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Sky Blue",
+        "hex": "#4D88C7",
+        "pct": 80,
+        "meaning": "Sky Blue share on the flag."
+      },
+      {
+        "hue": "Grey Stone",
+        "hex": "#8C9298",
+        "pct": 12,
+        "meaning": "Grey Stone share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 8,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Northern Mariana Islands (Territory)",
+        "meaning": "Territory flag design for Northern Mariana Islands."
+      }
+    ],
+    "context": "Territory flag entry for Northern Mariana Islands in Oceania."
+  },
+  {
+    "id": 515,
+    "name": "New Caledonia",
+    "region": "Oceania",
+    "capital": "Nouméa",
+    "ciaSlug": "new-caledonia",
+    "iso2": "nc",
+    "adopted": "Nouméa",
+    "ratio": "1:2",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#003594",
+        "pct": 34,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#DE2110",
+        "pct": 33,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#009543",
+        "pct": 33,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "New Caledonia (Territory)",
+        "meaning": "Territory flag design for New Caledonia."
+      }
+    ],
+    "context": "Territory flag entry for New Caledonia in Oceania."
+  },
+  {
+    "id": 516,
+    "name": "French Polynesia",
+    "region": "Oceania",
+    "capital": "Papeete",
+    "ciaSlug": "french-polynesia",
+    "iso2": "pf",
+    "adopted": "Papeete",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#E0112D",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 36,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "French Polynesia (Territory)",
+        "meaning": "Territory flag design for French Polynesia."
+      }
+    ],
+    "context": "Territory flag entry for French Polynesia in Oceania."
+  },
+  {
+    "id": 517,
+    "name": "Cook Islands",
+    "region": "Oceania",
+    "capital": "Avarua",
+    "ciaSlug": "cook-islands",
+    "iso2": "ck",
+    "adopted": "Avarua",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Royal Blue",
+        "hex": "#00247D",
+        "pct": 74,
+        "meaning": "Royal Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 26,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Cook Islands (Territory)",
+        "meaning": "Territory flag design for Cook Islands."
+      }
+    ],
+    "context": "Territory flag entry for Cook Islands in Oceania."
+  },
+  {
+    "id": 518,
+    "name": "Niue",
+    "region": "Oceania",
+    "capital": "Alofi",
+    "ciaSlug": "niue",
+    "iso2": "nu",
+    "adopted": "Alofi",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Golden Yellow",
+        "hex": "#FCD116",
+        "pct": 74,
+        "meaning": "Golden Yellow share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#00247D",
+        "pct": 16,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#CE1126",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Niue (Territory)",
+        "meaning": "Territory flag design for Niue."
+      }
+    ],
+    "context": "Territory flag entry for Niue in Oceania."
+  },
+  {
+    "id": 519,
+    "name": "Falkland Islands",
+    "region": "South America",
+    "capital": "Stanley",
+    "ciaSlug": "falkland-islands",
+    "iso2": "fk",
+    "adopted": "Stanley",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#00247D",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 14,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Falkland Islands (Territory)",
+        "meaning": "Territory flag design for Falkland Islands."
+      }
+    ],
+    "context": "Territory flag entry for Falkland Islands in South America."
+  },
+  {
+    "id": 520,
+    "name": "Aland Islands",
+    "region": "Europe",
+    "capital": "Mariehamn",
+    "ciaSlug": "aland-islands",
+    "iso2": "ax",
+    "adopted": "Mariehamn",
+    "ratio": "17:26",
+    "layout": "nordic_fimbriated",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#0053A5",
+        "pct": 68,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#FFCE00",
+        "pct": 16,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D21034",
+        "pct": 16,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Aland Islands (Territory)",
+        "meaning": "Territory flag design for Aland Islands."
+      }
+    ],
+    "context": "Territory flag entry for Aland Islands in Europe."
+  },
+  {
+    "id": 521,
+    "name": "California",
+    "region": "North America",
+    "capital": "Sacramento",
+    "ciaSlug": "california",
+    "iso2": "us",
+    "adopted": "Sacramento",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 68,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#B8292F",
+        "pct": 18,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Brown Bear",
+        "hex": "#7A4928",
+        "pct": 10,
+        "meaning": "Brown Bear share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#3D7A38",
+        "pct": 4,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "California (Subnational)",
+        "meaning": "Subnational flag design for California."
+      }
+    ],
+    "context": "Subnational flag entry for California in North America."
+  },
+  {
+    "id": 522,
+    "name": "Texas",
+    "region": "North America",
+    "capital": "Austin",
+    "ciaSlug": "texas",
+    "iso2": "us",
+    "adopted": "Austin",
+    "ratio": "2:3",
+    "layout": "sa_y_pall",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 36,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 32,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 32,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Texas (Subnational)",
+        "meaning": "Subnational flag design for Texas."
+      }
+    ],
+    "context": "Subnational flag entry for Texas in North America."
+  },
+  {
+    "id": 523,
+    "name": "Bavaria",
+    "region": "Europe",
+    "capital": "Munich",
+    "ciaSlug": "bavaria",
+    "iso2": "de",
+    "adopted": "Munich",
+    "ratio": "3:5",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Bavarian Blue",
+        "hex": "#00A3E0",
+        "pct": 50,
+        "meaning": "Bavarian Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Bavaria (Subnational)",
+        "meaning": "Subnational flag design for Bavaria."
+      }
+    ],
+    "context": "Subnational flag entry for Bavaria in Europe."
+  },
+  {
+    "id": 524,
+    "name": "Catalonia",
+    "region": "Europe",
+    "capital": "Barcelona",
+    "ciaSlug": "catalonia",
+    "iso2": "es",
+    "adopted": "Barcelona",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Yellow",
+        "hex": "#FCDD09",
+        "pct": 54,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#DA121A",
+        "pct": 46,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Catalonia (Subnational)",
+        "meaning": "Subnational flag design for Catalonia."
+      }
+    ],
+    "context": "Subnational flag entry for Catalonia in Europe."
+  },
+  {
+    "id": 525,
+    "name": "Scotland",
+    "region": "Europe",
+    "capital": "Edinburgh",
+    "ciaSlug": "scotland",
+    "iso2": "gb",
+    "adopted": "Edinburgh",
+    "ratio": "3:5",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "Saltire Blue",
+        "hex": "#005EB8",
+        "pct": 66,
+        "meaning": "Saltire Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 34,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Scotland (Subnational)",
+        "meaning": "Subnational flag design for Scotland."
+      }
+    ],
+    "context": "Subnational flag entry for Scotland in Europe."
+  },
+  {
+    "id": 526,
+    "name": "Wales",
+    "region": "Europe",
+    "capital": "Cardiff",
+    "ciaSlug": "wales",
+    "iso2": "gb",
+    "adopted": "Cardiff",
+    "ratio": "3:5",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#00AB39",
+        "pct": 36,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "Red Dragon",
+        "hex": "#D21034",
+        "pct": 14,
+        "meaning": "Red Dragon share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Wales (Subnational)",
+        "meaning": "Subnational flag design for Wales."
+      }
+    ],
+    "context": "Subnational flag entry for Wales in Europe."
+  },
+  {
+    "id": 527,
+    "name": "Quebec",
+    "region": "North America",
+    "capital": "Quebec City",
+    "ciaSlug": "quebec",
+    "iso2": "ca",
+    "adopted": "Quebec City",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "Azure Blue",
+        "hex": "#003DA5",
+        "pct": 74,
+        "meaning": "Azure Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 26,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Quebec (Subnational)",
+        "meaning": "Subnational flag design for Quebec."
+      }
+    ],
+    "context": "Subnational flag entry for Quebec in North America."
+  },
+  {
+    "id": 528,
+    "name": "Ontario",
+    "region": "North America",
+    "capital": "Toronto",
+    "ciaSlug": "ontario",
+    "iso2": "ca",
+    "adopted": "Toronto",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#CE1126",
+        "pct": 70,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 18,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#00247D",
+        "pct": 12,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Ontario (Subnational)",
+        "meaning": "Subnational flag design for Ontario."
+      }
+    ],
+    "context": "Subnational flag entry for Ontario in North America."
+  },
+  {
+    "id": 529,
+    "name": "Tokyo",
+    "region": "Asia",
+    "capital": "Tokyo",
+    "ciaSlug": "tokyo",
+    "iso2": "jp",
+    "adopted": "Tokyo",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Tokyo Purple",
+        "hex": "#6A2C91",
+        "pct": 76,
+        "meaning": "Tokyo Purple share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 24,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Tokyo (Subnational)",
+        "meaning": "Subnational flag design for Tokyo."
+      }
+    ],
+    "context": "Subnational flag entry for Tokyo in Asia."
+  },
+  {
+    "id": 530,
+    "name": "Kyoto",
+    "region": "Asia",
+    "capital": "Kyoto",
+    "ciaSlug": "kyoto",
+    "iso2": "jp",
+    "adopted": "Kyoto",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Royal Purple",
+        "hex": "#5B2C6F",
+        "pct": 76,
+        "meaning": "Royal Purple share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#D4AF37",
+        "pct": 24,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Kyoto (Subnational)",
+        "meaning": "Subnational flag design for Kyoto."
+      }
+    ],
+    "context": "Subnational flag entry for Kyoto in Asia."
+  },
+  {
+    "id": 531,
+    "name": "Hokkaido",
+    "region": "Asia",
+    "capital": "Sapporo",
+    "ciaSlug": "hokkaido",
+    "iso2": "jp",
+    "adopted": "Sapporo",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Indigo Blue",
+        "hex": "#1B365D",
+        "pct": 72,
+        "meaning": "Indigo Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D92B2B",
+        "pct": 16,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 12,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Hokkaido (Subnational)",
+        "meaning": "Subnational flag design for Hokkaido."
+      }
+    ],
+    "context": "Subnational flag entry for Hokkaido in Asia."
+  },
+  {
+    "id": 532,
+    "name": "Western Australia",
+    "region": "Oceania",
+    "capital": "Perth",
+    "ciaSlug": "western-australia",
+    "iso2": "au",
+    "adopted": "Perth",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Royal Blue",
+        "hex": "#00008B",
+        "pct": 74,
+        "meaning": "Royal Blue share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#FFCD00",
+        "pct": 14,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 12,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Western Australia (Subnational)",
+        "meaning": "Subnational flag design for Western Australia."
+      }
+    ],
+    "context": "Subnational flag entry for Western Australia in Oceania."
+  },
+  {
+    "id": 533,
+    "name": "Sao Paulo State",
+    "region": "South America",
+    "capital": "São Paulo",
+    "ciaSlug": "sao-paulo-state",
+    "iso2": "br",
+    "adopted": "São Paulo",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 44,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 36,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#CC092F",
+        "pct": 20,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Sao Paulo State (Subnational)",
+        "meaning": "Subnational flag design for Sao Paulo State."
+      }
+    ],
+    "context": "Subnational flag entry for Sao Paulo State in South America."
+  },
+  {
+    "id": 534,
+    "name": "Buenos Aires Province",
+    "region": "South America",
+    "capital": "La Plata",
+    "ciaSlug": "buenos-aires-province",
+    "iso2": "ar",
+    "adopted": "La Plata",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Sky Blue",
+        "hex": "#74ACDF",
+        "pct": 44,
+        "meaning": "Sky Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 44,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 12,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Buenos Aires Province (Subnational)",
+        "meaning": "Subnational flag design for Buenos Aires Province."
+      }
+    ],
+    "context": "Subnational flag entry for Buenos Aires Province in South America."
+  },
+  {
+    "id": 535,
+    "name": "Brittany",
+    "region": "Europe",
+    "capital": "Rennes",
+    "ciaSlug": "brittany",
+    "iso2": "fr",
+    "adopted": "Rennes",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 56,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 36,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "Ermine",
+        "hex": "#000000",
+        "pct": 8,
+        "meaning": "Ermine share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Brittany (Subnational)",
+        "meaning": "Subnational flag design for Brittany."
+      }
+    ],
+    "context": "Subnational flag entry for Brittany in Europe."
+  },
+  {
+    "id": 536,
+    "name": "Sicily",
+    "region": "Europe",
+    "capital": "Palermo",
+    "ciaSlug": "sicily",
+    "iso2": "it",
+    "adopted": "Palermo",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 44,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#FCD116",
+        "pct": 44,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Trinacria",
+        "hex": "#E6B89C",
+        "pct": 12,
+        "meaning": "Trinacria share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Sicily (Subnational)",
+        "meaning": "Subnational flag design for Sicily."
+      }
+    ],
+    "context": "Subnational flag entry for Sicily in Europe."
+  },
+  {
+    "id": 537,
+    "name": "United Nations",
+    "region": "Europe",
+    "capital": "1947",
+    "ciaSlug": "united-nations",
+    "iso2": "un",
+    "adopted": "1947",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "UN Blue",
+        "hex": "#4B92DB",
+        "pct": 78,
+        "meaning": "UN Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 22,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "United Nations (International)",
+        "meaning": "International flag design for United Nations."
+      }
+    ],
+    "context": "International flag entry for United Nations in Europe."
+  },
+  {
+    "id": 538,
+    "name": "European Union",
+    "region": "Europe",
+    "capital": "1955",
+    "ciaSlug": "european-union",
+    "iso2": "eu",
+    "adopted": "1955",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "EU Blue",
+        "hex": "#003399",
+        "pct": 84,
+        "meaning": "EU Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FFCC00",
+        "pct": 16,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "European Union (International)",
+        "meaning": "International flag design for European Union."
+      }
+    ],
+    "context": "International flag entry for European Union in Europe."
+  },
+  {
+    "id": 539,
+    "name": "Olympic Flag",
+    "region": "Europe",
+    "capital": "1913",
+    "ciaSlug": "olympic-flag",
+    "iso2": "ch",
+    "adopted": "1913",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 76,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#0085C7",
+        "pct": 5,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#F4C300",
+        "pct": 5,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 5,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#009F3D",
+        "pct": 5,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#DF0024",
+        "pct": 4,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Olympic Flag (International)",
+        "meaning": "International flag design for Olympic Flag."
+      }
+    ],
+    "context": "International flag entry for Olympic Flag in Europe."
+  },
+  {
+    "id": 540,
+    "name": "Jolly Roger (Classic)",
+    "region": "North America",
+    "capital": "1700s",
+    "ciaSlug": "jolly-roger-classic",
+    "iso2": "bs",
+    "adopted": "1700s",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 82,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "Bone White",
+        "hex": "#F8FAFC",
+        "pct": 18,
+        "meaning": "Bone White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Jolly Roger (Classic) (Maritime)",
+        "meaning": "Maritime flag design for Jolly Roger (Classic)."
+      }
+    ],
+    "context": "Maritime flag entry for Jolly Roger (Classic) in North America."
+  },
+  {
+    "id": 541,
+    "name": "Naval Ensign Red",
+    "region": "Europe",
+    "capital": "1707",
+    "ciaSlug": "naval-ensign-red",
+    "iso2": "gb",
+    "adopted": "1707",
+    "ratio": "1:2",
+    "layout": "union_jack",
+    "colors": [
+      {
+        "hue": "Ensign Red",
+        "hex": "#C8102E",
+        "pct": 74,
+        "meaning": "Ensign Red share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#012169",
+        "pct": 14,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 12,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Naval Ensign Red (Maritime)",
+        "meaning": "Maritime flag design for Naval Ensign Red."
+      }
+    ],
+    "context": "Maritime flag entry for Naval Ensign Red in Europe."
+  },
+  {
+    "id": 542,
+    "name": "Signal Flag Alpha",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-alpha",
+    "iso2": "no",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "canada_leaf",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#005EB8",
+        "pct": 50,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Alpha (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Alpha."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Alpha in Europe."
+  },
+  {
+    "id": 543,
+    "name": "Signal Flag Bravo",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-bravo",
+    "iso2": "gb",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 100,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Bravo (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Bravo."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Bravo in Europe."
+  },
+  {
+    "id": 544,
+    "name": "Signal Flag Charlie",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-charlie",
+    "iso2": "fr",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#005EB8",
+        "pct": 60,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 40,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Charlie (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Charlie."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Charlie in Europe."
+  },
+  {
+    "id": 545,
+    "name": "Signal Flag Delta",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-delta",
+    "iso2": "se",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Yellow",
+        "hex": "#FFCD00",
+        "pct": 60,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#005EB8",
+        "pct": 40,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Delta (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Delta."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Delta in Europe."
+  },
+  {
+    "id": 546,
+    "name": "Signal Flag Echo",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-echo",
+    "iso2": "nl",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#005EB8",
+        "pct": 50,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Echo (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Echo."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Echo in Europe."
+  },
+  {
+    "id": 547,
+    "name": "Signal Flag Foxtrot",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-foxtrot",
+    "iso2": "ch",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "brazil_lozenge",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 64,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 36,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Foxtrot (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Foxtrot."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Foxtrot in Europe."
+  },
+  {
+    "id": 548,
+    "name": "Signal Flag Golf",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-golf",
+    "iso2": "de",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "canada_leaf",
+    "colors": [
+      {
+        "hue": "Yellow",
+        "hex": "#FFCD00",
+        "pct": 50,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#005EB8",
+        "pct": 50,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Golf (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Golf."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Golf in Europe."
+  },
+  {
+    "id": 549,
+    "name": "Signal Flag Hotel",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-hotel",
+    "iso2": "mc",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "canada_leaf",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag Hotel (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag Hotel."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag Hotel in Europe."
+  },
+  {
+    "id": 550,
+    "name": "Signal Flag India",
+    "region": "Europe",
+    "capital": "International Code",
+    "ciaSlug": "signal-flag-india",
+    "iso2": "jp",
+    "adopted": "International Code",
+    "ratio": "1:1",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Yellow",
+        "hex": "#FFCD00",
+        "pct": 76,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 24,
+        "meaning": "Black share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Signal Flag India (Maritime)",
+        "meaning": "Maritime flag design for Signal Flag India."
+      }
+    ],
+    "context": "Maritime flag entry for Signal Flag India in Europe."
   }
 ]
