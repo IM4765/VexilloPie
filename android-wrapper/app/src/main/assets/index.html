@@ -67,11 +67,6 @@
       box-shadow:0 0 0 10px #ffffff08, 0 14px 32px #0008;
     }
     .pie.sm { width:156px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
-    .pie-center {
-      position:absolute; inset:0; margin:auto; width:86px; height:34px;
-      display:grid; place-items:center; border-radius:999px;
-      background:#0e111bd9; border:1px solid #ffffff22; font-weight:800; font-size:.9rem;
-    }
     .q-title { font-size:clamp(1.2rem,2.4vw,1.7rem); letter-spacing:-.02em; margin:6px 0; }
     .q-sub { color:var(--muted); font-size:.9rem; }
 
@@ -190,9 +185,7 @@
 
       <div class="stage">
         <div class="pie-box">
-          <div class="pie" id="mainPie">
-            <div class="pie-center" id="pieCenter">?</div>
-          </div>
+          <div class="pie" id="mainPie"></div>
         </div>
         <div>
           <span class="badge" id="qTag">Flag</span>
@@ -387,7 +380,7 @@
       'US State': (c) => `Which U.S. state has ${c.capital} as its capital?`
     };
 
-    function wikiUrl(name, type) {
+    function wikiUrl(name) {
       if (name.startsWith('Signal Flag ')) {
         const ltr = name.replace('Signal Flag ', '').trim();
         return `https://commons.wikimedia.org/wiki/Special:FilePath/ICS_${encodeURIComponent(ltr)}.svg`;
@@ -405,7 +398,7 @@
           currency:'United States dollar (USD)', languages:'English',
           subsets:Array.from(new Set([...(raw.subsets||[]), ...subs])),
           colors:(raw.colors&&raw.colors.length)?raw.colors:cols,
-          flag:raw.flag||wikiUrl(name,'US State'),
+          flag:raw.flag||wikiUrl(name),
           note:`U.S. state flag of ${name} · Currency: United States dollar (USD).`
         };
       }
@@ -415,7 +408,7 @@
           ...raw, name, entityType:'Maritime Signal', region:'Maritime', capital:`ICS "${ltr}"`,
           currency:'N/A', languages:'International Code of Signals',
           subsets:Array.from(new Set([...(raw.subsets||[]),'Maritime Signal'])),
-          flag:raw.flag||wikiUrl(name,'Maritime Signal'),
+          flag:raw.flag||wikiUrl(name),
           note:`Maritime code flag for letter ${ltr}.`
         };
       }
@@ -429,7 +422,7 @@
         currency:clean(raw.currency,'Currency'),
         languages:clean(raw.languages,'Official language(s)'),
         subsets:Array.from(new Set([...(raw.subsets||[]),raw.region,entityType].filter(Boolean))),
-        flag:raw.flag||wikiUrl(name,entityType),
+        flag:raw.flag||wikiUrl(name),
         note:raw.note||`${entityType} · Source: Wikipedia & Wikimedia Commons.`
       };
     }
@@ -500,7 +493,6 @@
       $('scoreNum').textContent = st.correct;
       $('accNum').textContent = st.solved ? Math.round((st.correct / st.solved) * 100) + '%' : '—';
       $('mainPie').style.background = pieCss(c);
-      $('pieCenter').textContent = st.showPct ? '100%' : '?';
       $('mainLegend').innerHTML = c.colors.map(x =>
         `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${x[0]}${st.showPct?` ${x[1]}%`:''}</span>`
       ).join('');
