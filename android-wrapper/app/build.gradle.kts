@@ -13,7 +13,7 @@ android {
         applicationId = "com.irol.vexillopie"
         minSdk = 30
         targetSdk = 37
-        versionCode = 11
+        versionCode = 12
         versionName = "1.01.00"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
