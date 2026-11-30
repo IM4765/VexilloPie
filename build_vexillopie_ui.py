@@ -5,221 +5,242 @@ root = Path(".")
 out_html = root / "templates" / "my-app" / "index.html"
 pack_path = root / "packs" / "flags-pack.json"
 
-# (Name, Category, Region, Capital, Currency, OfficialLanguages, Ratio, Lat, Lon, Hex1, Hex2, Hex3, Symbol)
+# (Name, Category, Region, Capital, Currency, OfficialLanguages, Ratio, Lat, Lon, ColorList, Symbol)
+# ColorList items: (ColorName, Hex, Pct)
 RAW_FLAGS = [
-    ("Afghanistan", "Country", "Asia", "Kabul", "Afghani (AFN)", "Pashto, Dari", "2:3", 33.94, 67.71, "#000000", "#BF0000", "#007A36", "Vertical black, red, and green bands with national emblem."),
-    ("Albania", "Country", "Europe", "Tirana", "Albanian lek (ALL)", "Albanian", "5:7", 41.15, 20.17, "#E41E20", "#000000", "#E41E20", "Crimson field with centered double-headed black eagle."),
-    ("Algeria", "Country", "Africa", "Algiers", "Algerian dinar (DZD)", "Arabic, Tamazight", "2:3", 28.03, 1.66, "#006233", "#FFFFFF", "#D21034", "Green and white vertical halves with red star and crescent."),
-    ("Andorra", "Country", "Europe", "Andorra la Vella", "Euro (EUR)", "Catalan", "7:10", 42.55, 1.60, "#10069F", "#FEDA00", "#D50032", "Blue, yellow, and red vertical tricolour with coat of arms."),
-    ("Angola", "Country", "Africa", "Luanda", "Kwanza (AOA)", "Portuguese", "2:3", -11.20, 17.87, "#CC092F", "#000000", "#FFCB00", "Red and black horizontal halves with yellow gear, machete, and star."),
-    ("Antigua and Barbuda", "Country", "North America", "Saint John's", "East Caribbean dollar (XCD)", "English", "2:3", 17.06, -61.80, "#CE1126", "#000000", "#0072C6", "Rising sun, blue band, black field, and red flanking triangles."),
-    ("Argentina", "Country", "South America", "Buenos Aires", "Argentine peso (ARS)", "Spanish", "9:14", -38.42, -63.62, "#74ACDF", "#FFFFFF", "#F6B40E", "Sky-blue and white horizontal bands with Sun of May."),
-    ("Armenia", "Country", "Asia", "Yerevan", "Dram (AMD)", "Armenian", "1:2", 40.07, 45.04, "#D90012", "#0033A0", "#F2A800", "Horizontal red, blue, and apricot bands."),
-    ("Australia", "Country", "Oceania", "Canberra", "Australian dollar (AUD)", "None constitutional (English de facto)", "1:2", -25.27, 133.78, "#00008B", "#FFFFFF", "#FF0000", "Blue ensign with Union Jack, Commonwealth Star, and Southern Cross."),
-    ("Austria", "Country", "Europe", "Vienna", "Euro (EUR)", "German", "2:3", 47.52, 14.55, "#ED2939", "#FFFFFF", "#ED2939", "Red-white-red horizontal tricolour."),
-    ("Azerbaijan", "Country", "Asia", "Baku", "Azerbaijani manat (AZN)", "Azerbaijani", "1:2", 40.14, 47.58, "#00B5E2", "#EF3340", "#509E2F", "Blue, red, and green horizontal bands with white crescent and star."),
-    ("Bahamas", "Country", "North America", "Nassau", "Bahamian dollar (BSD)", "English", "1:2", 25.03, -77.40, "#00778B", "#FFC72C", "#000000", "Aquamarine and gold horizontal stripes with black hoist triangle."),
-    ("Bahrain", "Country", "Asia", "Manama", "Bahraini dinar (BHD)", "Arabic", "3:5", 26.07, 50.56, "#CE1126", "#FFFFFF", "#CE1126", "White hoist band with five-point serrated edge beside crimson field."),
-    ("Bangladesh", "Country", "Asia", "Dhaka", "Taka (BDT)", "Bengali", "3:5", 23.68, 90.36, "#006A4E", "#F42A41", "#006A4E", "Crimson disc slightly offset toward hoist on dark green field."),
-    ("Barbados", "Country", "North America", "Bridgetown", "Barbadian dollar (BBD)", "English", "2:3", 13.19, -59.54, "#00267F", "#FFC726", "#00267F", "Ultramarine and gold vertical bands with black trident head."),
-    ("Belarus", "Country", "Europe", "Minsk", "Belarusian ruble (BYN)", "Belarusian, Russian", "1:2", 53.71, 27.95, "#C8313E", "#4AA657", "#FFFFFF", "Red and green horizontal bands with traditional ornament."),
-    ("Belgium", "Country", "Europe", "Brussels", "Euro (EUR)", "Dutch, French, German", "13:15", 50.50, 4.47, "#000000", "#FDDA24", "#EF3340", "Vertical black, yellow, and red tricolour."),
-    ("Belize", "Country", "North America", "Belmopan", "Belize dollar (BZD)", "English", "2:3", 17.19, -88.50, "#003F87", "#D90F19", "#FFFFFF", "Royal blue field with red borders and central coat of arms."),
-    ("Benin", "Country", "Africa", "Porto-Novo", "West African CFA franc (XOF)", "French", "2:3", 9.31, 2.32, "#008751", "#FCD116", "#E8112D", "Green hoist band with yellow and red horizontal fly bands."),
-    ("Bhutan", "Country", "Asia", "Thimphu", "Ngultrum (BTN)", "Dzongkha", "2:3", 27.51, 90.43, "#FF4E12", "#FFD520", "#FFFFFF", "Diagonally divided yellow and orange field with white Thunder Dragon."),
-    ("Bolivia", "Country", "South America", "Sucre (constitutional); La Paz (seat of government)", "Boliviano (BOB)", "Spanish, Quechua, Aymara, 34 others", "15:22", -16.29, -63.59, "#D52B1E", "#F9E300", "#007934", "Horizontal red, yellow, and green bands."),
-    ("Bosnia and Herzegovina", "Country", "Europe", "Sarajevo", "Convertible mark (BAM)", "Bosnian, Croatian, Serbian", "1:2", 43.92, 17.68, "#002395", "#FECB00", "#FFFFFF", "Blue field with yellow triangle and white stars."),
-    ("Botswana", "Country", "Africa", "Gaborone", "Pula (BWP)", "English, Setswana", "2:3", -22.33, 24.68, "#75AADB", "#000000", "#FFFFFF", "Light blue field with black horizontal stripe fimbriated in white."),
-    ("Brazil", "Country", "South America", "Brasília", "Real (BRL)", "Portuguese", "7:10", -14.24, -51.93, "#009B3A", "#FFDF00", "#002776", "Green field, yellow lozenge, starry blue celestial globe."),
-    ("Brunei", "Country", "Asia", "Bandar Seri Begawan", "Brunei dollar (BND)", "Malay", "1:2", 4.54, 114.73, "#F7E017", "#FFFFFF", "#000000", "Yellow field with white and black diagonal bands and red crest."),
-    ("Bulgaria", "Country", "Europe", "Sofia", "Lev (BGN)", "Bulgarian", "3:5", 42.73, 25.49, "#FFFFFF", "#00966E", "#D62612", "Horizontal white, green, and red bands."),
-    ("Burkina Faso", "Country", "Africa", "Ouagadougou", "West African CFA franc (XOF)", "French", "2:3", 12.24, -1.56, "#EF2B2D", "#009E49", "#FCD116", "Red and green horizontal halves with centered yellow five-point star."),
-    ("Burundi", "Country", "Africa", "Gitega", "Burundian franc (BIF)", "Kirundi, French, English", "3:5", -3.37, 29.92, "#1EB53A", "#CE1126", "#FFFFFF", "White saltire dividing red and green quarters with central disc and stars."),
-    ("Cabo Verde", "Country", "Africa", "Praia", "Cape Verdean escudo (CVE)", "Portuguese", "3:5", 16.00, -24.01, "#003893", "#FFFFFF", "#CF2027", "Blue field with white-bordered red stripe and circle of ten gold stars."),
-    ("Cambodia", "Country", "Asia", "Phnom Penh", "Riel (KHR)", "Khmer", "2:3", 12.57, 104.99, "#032EA1", "#E00025", "#FFFFFF", "Blue and red horizontal bands with white three-towered Angkor Wat."),
-    ("Cameroon", "Country", "Africa", "Yaoundé", "Central African CFA franc (XAF)", "French, English", "2:3", 7.37, 12.35, "#007A5E", "#CE1126", "#FCD116", "Vertical green, red, and yellow bands with gold star on center stripe."),
-    ("Canada", "Country", "North America", "Ottawa", "Canadian dollar (CAD)", "English, French", "1:2", 56.13, -106.35, "#D80621", "#FFFFFF", "#D80621", "Canadian pale with 11-point red maple leaf."),
-    ("Central African Republic", "Country", "Africa", "Bangui", "Central African CFA franc (XAF)", "Sango, French", "3:5", 6.61, 20.94, "#003082", "#289728", "#FFCE00", "Four horizontal stripes with red vertical band and yellow star."),
-    ("Chad", "Country", "Africa", "N'Djamena", "Central African CFA franc (XAF)", "French, Arabic", "2:3", 15.45, 18.73, "#002664", "#FECB00", "#C60C30", "Vertical blue, gold, and red tricolour."),
-    ("Chile", "Country", "South America", "Santiago", "Chilean peso (CLP)", "Spanish", "2:3", -35.68, -71.54, "#FFFFFF", "#D52B1E", "#0039A6", "White upper and red lower fields with blue canton star."),
-    ("China", "Country", "Asia", "Beijing", "Renminbi / Yuan (CNY)", "Standard Chinese", "2:3", 35.86, 104.20, "#DE2910", "#FFDE00", "#DE2910", "Red field with large gold star and four smaller stars."),
-    ("Colombia", "Country", "South America", "Bogotá", "Colombian peso (COP)", "Spanish", "2:3", 4.57, -74.30, "#FCD116", "#003893", "#CE1126", "Wide yellow upper band over blue and red lower bands."),
-    ("Comoros", "Country", "Africa", "Moroni", "Comorian franc (KMF)", "Comorian, Arabic, French", "3:5", -11.88, 43.87, "#FCD116", "#FFFFFF", "#EF2B2D", "Four horizontal stripes with green hoist triangle, crescent, and stars."),
-    ("Congo, Democratic Republic of the", "Country", "Africa", "Kinshasa", "Congolese franc (CDF)", "French", "3:4", -4.04, 21.76, "#007FFF", "#F7D618", "#CE1021", "Sky-blue field with diagonal red stripe bordered in yellow and star."),
-    ("Congo, Republic of the", "Country", "Africa", "Brazzaville", "Central African CFA franc (XAF)", "French", "2:3", -0.23, 15.83, "#009543", "#FBDE4A", "#DC241F", "Green and red triangles divided by a diagonal yellow band."),
-    ("Costa Rica", "Country", "North America", "San José", "Costa Rican colón (CRC)", "Spanish", "3:5", 9.75, -83.75, "#002B7F", "#FFFFFF", "#CE1126", "Blue, white, wider red, white, and blue horizontal stripes."),
-    ("Côte d'Ivoire", "Country", "Africa", "Yamoussoukro", "West African CFA franc (XOF)", "French", "2:3", 7.54, -5.55, "#F77F00", "#FFFFFF", "#009E60", "Vertical orange, white, and green tricolour."),
-    ("Croatia", "Country", "Europe", "Zagreb", "Euro (EUR)", "Croatian", "1:2", 45.10, 15.20, "#FF0000", "#FFFFFF", "#171796", "Red, white, and blue horizontal tricolour with checkered shield."),
-    ("Cuba", "Country", "North America", "Havana", "Cuban peso (CUP)", "Spanish", "1:2", 21.52, -77.78, "#002A8F", "#FFFFFF", "#CF142B", "Blue and white stripes with red hoist triangle and white star."),
-    ("Cyprus", "Country", "Europe", "Nicosia", "Euro (EUR)", "Greek, Turkish", "3:5", 35.13, 33.43, "#FFFFFF", "#D47600", "#4E5B31", "White field with copper-orange island map and olive branches."),
-    ("Czechia", "Country", "Europe", "Prague", "Czech koruna (CZK)", "Czech, Slovak", "2:3", 49.82, 15.47, "#FFFFFF", "#D7141A", "#11457E", "White and red horizontal halves with blue hoist triangle."),
-    ("Denmark", "Country", "Europe", "Copenhagen", "Danish krone (DKK)", "Danish", "28:37", 56.26, 9.50, "#C8102E", "#FFFFFF", "#C8102E", "Dannebrog red field with white Nordic cross."),
-    ("Djibouti", "Country", "Africa", "Djibouti", "Djiboutian franc (DJF)", "Arabic, French", "2:3", 11.83, 42.59, "#6AB2E7", "#12AD2B", "#D7141A", "Light blue and green halves with white triangle and red star."),
-    ("Dominica", "Country", "North America", "Roseau", "East Caribbean dollar (XCD)", "English", "1:2", 15.41, -61.37, "#006B3F", "#FCD116", "#D41C30", "Green field with cross stripes, red disc, ten stars, and Sisserou parrot."),
-    ("Dominican Republic", "Country", "North America", "Santo Domingo", "Dominican peso (DOP)", "Spanish", "2:3", 18.74, -70.16, "#002D62", "#CE1126", "#FFFFFF", "Quartered blue and red panels divided by white cross and coat of arms."),
-    ("Ecuador", "Country", "South America", "Quito", "US dollar (USD)", "Spanish", "2:3", -1.83, -78.18, "#FFD100", "#034EA2", "#ED1C24", "Wide yellow band over blue and red bands with central coat of arms."),
-    ("Egypt", "Country", "Africa", "Cairo", "Egyptian pound (EGP)", "Arabic", "2:3", 26.82, 30.80, "#CE1126", "#FFFFFF", "#000000", "Horizontal red, white, and black bands with Eagle of Saladin."),
-    ("El Salvador", "Country", "North America", "San Salvador", "US dollar (USD); Bitcoin legal tender", "Spanish", "189:335", 13.79, -88.90, "#0F47AF", "#FFFFFF", "#0F47AF", "Blue and white horizontal stripes with central coat of arms."),
-    ("Equatorial Guinea", "Country", "Africa", "Malabo", "Central African CFA franc (XAF)", "Spanish, French, Portuguese", "2:3", 1.65, 10.27, "#3E9A00", "#FFFFFF", "#E32118", "Green, white, and red horizontal bands with blue triangle and emblem."),
-    ("Eritrea", "Country", "Africa", "Asmara", "Nakfa (ERN)", "Tigrinya, Arabic, English (working)", "1:2", 15.18, 39.78, "#12AD2B", "#EA0437", "#4189DD", "Red triangle separating green and blue triangles with gold olive wreath."),
-    ("Estonia", "Country", "Europe", "Tallinn", "Euro (EUR)", "Estonian", "7:11", 58.60, 25.01, "#0072CE", "#000000", "#FFFFFF", "Horizontal blue, black, and white tricolour."),
-    ("Eswatini", "Country", "Africa", "Mbabane (administrative); Lobamba (legislative)", "Lilangeni (SZL); South African rand (ZAR)", "Swazi, English", "2:3", -26.52, 31.47, "#3E5EB9", "#FFD900", "#B11623", "Blue and red stripes bordered in gold with Nguni shield and spears."),
-    ("Ethiopia", "Country", "Africa", "Addis Ababa", "Birr (ETB)", "Amharic, Afar, Oromo, Somali, Tigrinya", "1:2", 9.15, 40.49, "#078930", "#FCDD09", "#DA121A", "Green, yellow, and red horizontal bands with blue disc and gold star."),
-    ("Fiji", "Country", "Oceania", "Suva", "Fijian dollar (FJD)", "English, Fijian, Fiji Hindi", "1:2", -17.71, 178.07, "#68BFE3", "#FFFFFF", "#CE1126", "Light blue ensign with Union Jack and shield of St. George and lions."),
-    ("Finland", "Country", "Europe", "Helsinki", "Euro (EUR)", "Finnish, Swedish", "11:18", 61.92, 25.75, "#FFFFFF", "#003580", "#FFFFFF", "Siniristilippu white field with blue Nordic cross."),
-    ("France", "Country", "Europe", "Paris", "Euro (EUR)", "French", "2:3", 46.23, 2.21, "#0055A4", "#FFFFFF", "#EF4135", "Vertical blue, white, and red tricolour."),
-    ("Gabon", "Country", "Africa", "Libreville", "Central African CFA franc (XAF)", "French", "3:4", -0.80, 11.61, "#009E60", "#FCD116", "#3A75C4", "Horizontal green, yellow, and blue bands."),
-    ("Gambia", "Country", "Africa", "Banjul", "Dalasi (GMD)", "English", "2:3", 13.44, -15.31, "#CE1126", "#0C1C8C", "#3A7728", "Red, blue, and green horizontal bands separated by white fimbriations."),
-    ("Georgia", "Country", "Asia", "Tbilisi", "Lari (GEL)", "Georgian", "2:3", 42.32, 43.36, "#FFFFFF", "#FF0000", "#FFFFFF", "White field with large central red cross and four smaller crosslets."),
-    ("Germany", "Country", "Europe", "Berlin", "Euro (EUR)", "German", "3:5", 51.17, 10.45, "#000000", "#DD0000", "#FFCE00", "Horizontal black, red, and gold tricolour."),
-    ("Ghana", "Country", "Africa", "Accra", "Ghana cedi (GHS)", "English", "2:3", 7.95, -1.02, "#CE1126", "#FCD116", "#006B3F", "Horizontal red, gold, and green bands with central black star."),
-    ("Greece", "Country", "Europe", "Athens", "Euro (EUR)", "Greek", "2:3", 39.07, 21.82, "#0D5EAF", "#FFFFFF", "#0D5EAF", "Nine alternating blue and white stripes with canton cross."),
-    ("Grenada", "Country", "North America", "St. George's", "East Caribbean dollar (XCD)", "English", "3:5", 12.12, -61.68, "#CE1126", "#FCD116", "#007A5E", "Red border with gold stars, green and yellow triangles, and nutmeg pod."),
-    ("Guatemala", "Country", "North America", "Guatemala City", "Quetzal (GTQ)", "Spanish", "5:8", 15.78, -90.23, "#4997D0", "#FFFFFF", "#4997D0", "Sky-blue and white vertical bands with central coat of arms and quetzal."),
-    ("Guinea", "Country", "Africa", "Conakry", "Guinean franc (GNF)", "French", "2:3", 9.95, -9.70, "#CE1126", "#FCD116", "#009460", "Vertical red, yellow, and green tricolour."),
-    ("Guinea-Bissau", "Country", "Africa", "Bissau", "West African CFA franc (XOF)", "Portuguese", "1:2", 11.80, -15.18, "#FCD116", "#009E49", "#CE1126", "Red hoist band with black star and yellow and green horizontal bands."),
-    ("Guyana", "Country", "South America", "Georgetown", "Guyanese dollar (GYD)", "English", "3:5", 4.86, -58.93, "#009E49", "#FCD116", "#CE1126", "Green field with gold and red triangles bordered in white and black."),
-    ("Haiti", "Country", "North America", "Port-au-Prince", "Gourde (HTG)", "French, Haitian Creole", "3:5", 18.97, -72.29, "#00209F", "#D21034", "#FFFFFF", "Blue and red horizontal halves with central white rectangle and emblem."),
-    ("Holy See", "Country", "Europe", "Vatican City", "Euro (EUR)", "Italian, Latin", "1:1", 41.90, 12.45, "#FFE000", "#FFFFFF", "#D4AF37", "Vertical yellow and white halves with crossed keys and papal tiara."),
-    ("Honduras", "Country", "North America", "Tegucigalpa", "Lempira (HNL)", "Spanish", "1:2", 15.20, -86.24, "#0073CF", "#FFFFFF", "#0073CF", "Turquoise-blue and white horizontal stripes with five central stars."),
-    ("Hungary", "Country", "Europe", "Budapest", "Forint (HUF)", "Hungarian", "1:2", 47.16, 19.50, "#CD2A3E", "#FFFFFF", "#436F4D", "Horizontal red, white, and green tricolour."),
-    ("Iceland", "Country", "Europe", "Reykjavík", "Icelandic króna (ISK)", "Icelandic", "18:25", 64.96, -19.02, "#02529C", "#FFFFFF", "#DC1E35", "Blue field with red Nordic cross bordered in white."),
-    ("India", "Country", "Asia", "New Delhi", "Indian rupee (INR)", "Hindi, English (22 scheduled languages)", "2:3", 20.59, 78.96, "#FF9933", "#FFFFFF", "#138808", "Saffron, white, and green bands with navy 24-spoke Ashoka Chakra."),
-    ("Indonesia", "Country", "Asia", "Jakarta", "Indonesian rupiah (IDR)", "Indonesian", "2:3", -0.79, 113.92, "#CE1126", "#FFFFFF", "#CE1126", "Sang Saka Merah Putih: red upper and white lower horizontal bands."),
-    ("Iran", "Country", "Asia", "Tehran", "Iranian rial (IRR)", "Persian", "4:7", 32.43, 53.69, "#239F40", "#FFFFFF", "#DA0000", "Green, white, and red horizontal bands with stylized emblem and script."),
-    ("Iraq", "Country", "Asia", "Baghdad", "Iraqi dinar (IQD)", "Arabic, Kurdish", "2:3", 33.22, 43.68, "#CE1126", "#FFFFFF", "#007A3D", "Horizontal red, white, and black bands with green Kufic inscription."),
-    ("Ireland", "Country", "Europe", "Dublin", "Euro (EUR)", "Irish, English", "1:2", 53.14, -7.69, "#169B62", "#FFFFFF", "#FF883E", "Vertical green, white, and orange tricolour."),
-    ("Israel", "Country", "Asia", "Jerusalem (disputed)", "New shekel (ILS)", "Hebrew, Arabic", "8:11", 31.05, 34.85, "#FFFFFF", "#0038B8", "#FFFFFF", "White field with two horizontal blue stripes and central Star of David."),
-    ("Italy", "Country", "Europe", "Rome", "Euro (EUR)", "Italian", "2:3", 41.87, 12.57, "#009246", "#FFFFFF", "#CE2B37", "Vertical green, white, and red tricolour."),
-    ("Jamaica", "Country", "North America", "Kingston", "Jamaican dollar (JMD)", "English", "1:2", 18.11, -77.30, "#009B3A", "#FED100", "#000000", "Gold saltire dividing green and black triangles."),
-    ("Japan", "Country", "Asia", "Tokyo", "Japanese yen (JPY)", "Japanese (national)", "2:3", 36.20, 138.25, "#FFFFFF", "#BC002D", "#FFFFFF", "Hinomaru crimson disc centered on a white field."),
-    ("Jordan", "Country", "Asia", "Amman", "Jordanian dinar (JOD)", "Arabic", "1:2", 30.59, 36.24, "#000000", "#FFFFFF", "#007A3D", "Black, white, and green bands with red hoist chevron and white star."),
-    ("Kazakhstan", "Country", "Asia", "Astana", "Tenge (KZT)", "Kazakh, Russian", "1:2", 48.02, 66.92, "#00AFCA", "#FEC50C", "#00AFCA", "Sky-blue field with golden sun, steppe eagle, and ornamental border."),
-    ("Kenya", "Country", "Africa", "Nairobi", "Kenyan shilling (KES)", "English, Swahili", "2:3", -0.02, 37.91, "#006600", "#BB0000", "#000000", "Black, red, and green bands with white fimbriation and Maasai shield."),
-    ("Kiribati", "Country", "Oceania", "South Tarawa", "Australian dollar (AUD); Kiribati dollar", "English, Gilbertese", "1:2", 1.87, -157.36, "#CE1126", "#003F87", "#FCD116", "Rising sun and frigatebird over blue-and-white waves on red field."),
-    ("Korea, North", "Country", "Asia", "Pyongyang", "North Korean won (KPW)", "Korean", "1:2", 40.34, 127.51, "#024FA2", "#ED1C27", "#FFFFFF", "Blue, white, and red horizontal stripes with red star in white disc."),
-    ("Korea, South", "Country", "Asia", "Seoul", "South Korean won (KRW)", "Korean", "2:3", 35.91, 127.77, "#FFFFFF", "#0047A0", "#CD2E3A", "Taegeukgeuk: red-and-blue taegeuk on white field with four trigrams."),
-    ("Kuwait", "Country", "Asia", "Kuwait City", "Kuwaiti dinar (KWD)", "Arabic", "1:2", 29.31, 47.48, "#007A3D", "#FFFFFF", "#CE1126", "Green, white, and red horizontal bands with black hoist trapezoid."),
-    ("Kyrgyzstan", "Country", "Asia", "Bishkek", "Som (KGS)", "Kyrgyz, Russian", "3:5", 41.20, 74.77, "#E8112D", "#FFEF00", "#E8112D", "Red field with golden 40-ray sun and stylized tunduk lattice."),
-    ("Laos", "Country", "Asia", "Vientiane", "Kip (LAK)", "Lao", "2:3", 19.86, 102.50, "#CE1126", "#002868", "#FFFFFF", "Red, wider blue, and red horizontal stripes with centered white disc."),
-    ("Latvia", "Country", "Europe", "Riga", "Euro (EUR)", "Latvian", "1:2", 56.88, 24.60, "#9E3039", "#FFFFFF", "#9E3039", "Carmine-white-carmine horizontal bands with narrow central white stripe."),
-    ("Lebanon", "Country", "Asia", "Beirut", "Lebanese pound (LBP)", "Arabic", "2:3", 33.85, 35.86, "#ED1C24", "#FFFFFF", "#00A651", "Red, wider white, and red horizontal stripes with green cedar tree."),
-    ("Lesotho", "Country", "Africa", "Maseru", "Loti (LSL); South African rand (ZAR)", "Sesotho, English", "2:3", -29.61, 28.23, "#00209F", "#FFFFFF", "#009543", "Blue, white, and green horizontal stripes with black mokorotlo hat."),
-    ("Liberia", "Country", "Africa", "Monrovia", "Liberian dollar (LRD)", "English", "10:19", 6.43, -9.43, "#BF0A30", "#FFFFFF", "#002868", "Eleven red and white stripes with blue canton and single white star."),
-    ("Libya", "Country", "Africa", "Tripoli", "Libyan dinar (LYD)", "Arabic", "1:2", 26.34, 17.23, "#239E46", "#000000", "#E70013", "Red, black, and green horizontal bands with white crescent and star."),
-    ("Liechtenstein", "Country", "Europe", "Vaduz", "Swiss franc (CHF)", "German", "3:5", 47.17, 9.56, "#002B7F", "#CE1126", "#FFD83D", "Blue and red horizontal halves with gold princely crown in hoist."),
-    ("Lithuania", "Country", "Europe", "Vilnius", "Euro (EUR)", "Lithuanian", "3:5", 55.17, 23.88, "#FDB913", "#006A44", "#C1272D", "Horizontal yellow, green, and red tricolour."),
-    ("Luxembourg", "Country", "Europe", "Luxembourg", "Euro (EUR)", "Luxembourgish, French, German", "3:5", 49.82, 6.13, "#EA1E38", "#FFFFFF", "#51ADDA", "Horizontal red, white, and light-blue tricolour."),
-    ("Madagascar", "Country", "Africa", "Antananarivo", "Malagasy ariary (MGA)", "Malagasy, French", "2:3", -18.77, 46.87, "#FFFFFF", "#FC3D32", "#007E3A", "White hoist band beside red and green horizontal fly bands."),
-    ("Malawi", "Country", "Africa", "Lilongwe", "Malawian kwacha (MWK)", "English, Chichewa", "2:3", -13.25, 34.30, "#000000", "#CE1126", "#339E35", "Black, red, and green horizontal bands with rising red sun."),
-    ("Malaysia", "Country", "Asia", "Kuala Lumpur", "Malaysian ringgit (MYR)", "Malay", "1:2", 4.21, 101.98, "#CC0001", "#FFFFFF", "#010066", "Jalur Gemilang: 14 red and white stripes with blue canton, crescent, and star."),
-    ("Maldives", "Country", "Asia", "Malé", "Rufiyaa (MVR)", "Dhivehi", "2:3", 3.20, 73.22, "#D21034", "#007E3A", "#FFFFFF", "Red field with central green rectangle and vertical white crescent."),
-    ("Mali", "Country", "Africa", "Bamako", "West African CFA franc (XOF)", "French", "2:3", 17.57, -4.00, "#14B53A", "#FCD116", "#CE1126", "Vertical green, gold, and red tricolour."),
-    ("Malta", "Country", "Europe", "Valletta", "Euro (EUR)", "Maltese, English", "2:3", 35.94, 14.38, "#FFFFFF", "#CF142B", "#FFFFFF", "White and red vertical halves with George Cross in upper-left canton."),
-    ("Marshall Islands", "Country", "Oceania", "Majuro", "US dollar (USD)", "Marshallese, English", "10:19", 7.13, 171.18, "#003893", "#DD7500", "#FFFFFF", "Blue field with orange and white diagonal bands and 24-point star."),
-    ("Mauritania", "Country", "Africa", "Nouakchott", "Ouguiya (MRU)", "Arabic", "2:3", 21.01, -10.94, "#00A95C", "#FFD100", "#D01C1F", "Green field with gold crescent and star framed by red top and bottom bars."),
-    ("Mauritius", "Country", "Africa", "Port Louis", "Mauritian rupee (MUR)", "English, French (de facto)", "2:3", -20.35, 57.55, "#EA2839", "#1A206D", "#FFD500", "Four horizontal stripes of red, blue, yellow, and green."),
-    ("Mexico", "Country", "North America", "Mexico City", "Mexican peso (MXN)", "None federal (Spanish de facto)", "4:7", 23.63, -102.55, "#006847", "#FFFFFF", "#CE1126", "Green, white, and red vertical tricolour with central coat of arms."),
-    ("Micronesia", "Country", "Oceania", "Palikir", "US dollar (USD)", "English", "10:19", 7.43, 150.55, "#75B2DD", "#FFFFFF", "#75B2DD", "Light blue field with four white five-pointed stars in diamond pattern."),
-    ("Moldova", "Country", "Europe", "Chișinău", "Moldovan leu (MDL)", "Romanian", "1:2", 47.41, 28.37, "#003DA5", "#FFD100", "#CC092F", "Vertical blue, yellow, and red tricolour with central coat of arms."),
-    ("Monaco", "Country", "Europe", "Monaco", "Euro (EUR)", "French", "4:5", 43.74, 7.42, "#CE1126", "#FFFFFF", "#CE1126", "Red and white horizontal bicolour."),
-    ("Mongolia", "Country", "Asia", "Ulaanbaatar", "Tögrög (MNT)", "Mongolian", "1:2", 46.86, 103.85, "#C4272F", "#015197", "#F9CF02", "Red-blue-red vertical bands with yellow Soyombo symbol on hoist."),
-    ("Montenegro", "Country", "Europe", "Podgorica", "Euro (EUR)", "Montenegrin", "1:2", 42.71, 19.37, "#C40308", "#D3AF37", "#C40308", "Red field with gold border and double-headed eagle coat of arms."),
-    ("Morocco", "Country", "Africa", "Rabat", "Moroccan dirham (MAD)", "Arabic, Tamazight", "2:3", 31.79, -7.09, "#C1272D", "#006233", "#C1272D", "Red field with centered five-pointed green pentagram outline."),
-    ("Mozambique", "Country", "Africa", "Maputo", "Metical (MZN)", "Portuguese", "2:3", -18.67, 35.53, "#007168", "#000000", "#FCE100", "Green, black, and yellow horizontal stripes with red triangle and emblem."),
-    ("Myanmar", "Country", "Asia", "Naypyidaw", "Kyat (MMK)", "Burmese", "2:3", 21.92, 95.96, "#FECB00", "#34B233", "#EA2839", "Yellow, green, and red horizontal stripes with large central white star."),
-    ("Namibia", "Country", "Africa", "Windhoek", "Namibian dollar (NAD); South African rand (ZAR)", "English", "2:3", -22.96, 18.49, "#003580", "#D21034", "#009543", "Blue and green triangles separated by red band fimbriated in white with sun."),
-    ("Nauru", "Country", "Oceania", "Yaren (de facto)", "Australian dollar (AUD)", "Nauruan, English", "1:2", -0.52, 166.93, "#002B7F", "#FFC61E", "#FFFFFF", "Royal blue field with thin gold stripe and 12-point white star below."),
-    ("Nepal", "Country", "Asia", "Kathmandu", "Nepalese rupee (NPR)", "Nepali", "4:3", 28.39, 84.12, "#DC143C", "#003893", "#FFFFFF", "Double-pennant crimson silhouette with blue border, moon, and sun."),
-    ("Netherlands", "Country", "Europe", "Amsterdam (seat of government: The Hague)", "Euro (EUR)", "Dutch", "2:3", 52.13, 5.29, "#AE1C28", "#FFFFFF", "#21468B", "Horizontal red, white, and blue tricolour."),
-    ("New Zealand", "Country", "Oceania", "Wellington", "New Zealand dollar (NZD)", "English, Māori, NZ Sign Language", "1:2", -40.90, 174.89, "#00247D", "#FFFFFF", "#CC142B", "Royal blue ensign with Union Jack and four red stars with white borders."),
-    ("Nicaragua", "Country", "North America", "Managua", "Córdoba (NIO)", "Spanish", "3:5", 12.87, -85.21, "#0067C6", "#FFFFFF", "#0067C6", "Blue and white horizontal stripes with central triangle coat of arms."),
-    ("Niger", "Country", "Africa", "Niamey", "West African CFA franc (XOF)", "French", "6:7", 17.61, 8.08, "#E05206", "#FFFFFF", "#0DB02B", "Orange, white, and green horizontal bands with central orange disc."),
-    ("Nigeria", "Country", "Africa", "Abuja", "Naira (NGN)", "English", "1:2", 9.08, 8.68, "#008751", "#FFFFFF", "#008751", "Vertical green-white-green tricolour."),
-    ("North Macedonia", "Country", "Europe", "Skopje", "Denar (MKD)", "Macedonian", "1:2", 41.61, 21.75, "#D20000", "#FFE600", "#D20000", "Red field with central golden sun and eight radiating rays."),
-    ("Norway", "Country", "Europe", "Oslo", "Norwegian krone (NOK)", "Norwegian (Bokmål, Nynorsk)", "8:11", 60.47, 8.47, "#BA0C2F", "#00205B", "#FFFFFF", "Red field with navy Nordic cross fimbriated in white."),
-    ("Oman", "Country", "Asia", "Muscat", "Omani rial (OMR)", "Arabic", "1:2", 21.47, 55.98, "#FFFFFF", "#DB161B", "#008000", "White, red, and green horizontal stripes with red hoist band and emblem."),
-    ("Pakistan", "Country", "Asia", "Islamabad", "Pakistani rupee (PKR)", "Urdu, English", "2:3", 30.38, 69.35, "#01411C", "#FFFFFF", "#01411C", "Dark green field with white hoist stripe, crescent, and five-point star."),
-    ("Palau", "Country", "Oceania", "Ngerulmud", "US dollar (USD)", "Palauan, English", "3:5", 7.51, 134.58, "#4AADD6", "#FFDE00", "#4AADD6", "Light blue field with slightly hoist-offset golden full moon disc."),
-    ("Palestine", "Country", "Asia", "Jerusalem / Ramallah", "Israeli new shekel (ILS); Jordanian dinar (JOD)", "Arabic", "1:2", 31.95, 35.23, "#000000", "#FFFFFF", "#007A3D", "Black, white, and green horizontal stripes with red hoist triangle."),
-    ("Panama", "Country", "North America", "Panama City", "Balboa (PAB); US dollar (USD)", "Spanish", "2:3", 8.54, -80.78, "#FFFFFF", "#D21034", "#005293", "Quartered white and red/blue panels with blue and red five-point stars."),
-    ("Papua New Guinea", "Country", "Oceania", "Port Moresby", "Kina (PGK)", "English, Tok Pisin, Hiri Motu", "3:4", -6.31, 143.96, "#000000", "#CE1126", "#FCD116", "Diagonally divided black and red field with Raggiana bird and Southern Cross."),
-    ("Paraguay", "Country", "South America", "Asunción", "Guaraní (PYG)", "Spanish, Guaraní", "3:5", -23.44, -58.44, "#D52B1E", "#FFFFFF", "#0038A8", "Red, white, and blue horizontal stripes with distinct obverse and reverse seals."),
-    ("Peru", "Country", "South America", "Lima", "Sol (PEN)", "Spanish, Quechua, Aymara", "2:3", -9.19, -75.02, "#D91023", "#FFFFFF", "#D91023", "Vertical red-white-red bands."),
-    ("Philippines", "Country", "Asia", "Manila", "Philippine peso (PHP)", "Filipino, English", "1:2", 12.88, 121.77, "#0038A8", "#CE1126", "#FCD116", "Blue and red horizontal halves with white hoist triangle, sun, and three stars."),
-    ("Poland", "Country", "Europe", "Warsaw", "Złoty (PLN)", "Polish", "5:8", 51.92, 19.15, "#FFFFFF", "#DC143C", "#FFFFFF", "Equal horizontal white upper and crimson lower bands."),
-    ("Portugal", "Country", "Europe", "Lisbon", "Euro (EUR)", "Portuguese", "2:3", 39.40, -8.22, "#006600", "#FF0000", "#FFCC00", "Green hoist and red fly with armillary sphere and Portuguese shield."),
-    ("Qatar", "Country", "Asia", "Doha", "Qatari riyal (QAR)", "Arabic", "11:28", 25.35, 51.18, "#8D1B3D", "#FFFFFF", "#8D1B3D", "White hoist band with nine-point serrated edge beside maroon field."),
-    ("Romania", "Country", "Europe", "Bucharest", "Romanian leu (RON)", "Romanian", "2:3", 45.94, 24.97, "#002B7F", "#FCD116", "#CE1126", "Vertical blue, gold, and red tricolour."),
-    ("Russia", "Country", "Europe", "Moscow", "Russian ruble (RUB)", "Russian", "2:3", 61.52, 105.32, "#FFFFFF", "#0039A6", "#D52B1E", "Horizontal white, blue, and red tricolour."),
-    ("Rwanda", "Country", "Africa", "Kigali", "Rwandan franc (RWF)", "Kinyarwanda, English, French", "2:3", -1.94, 29.87, "#00A1DE", "#FAD201", "#20603D", "Blue, yellow, and green horizontal bands with 24-ray golden sun."),
-    ("Saint Kitts and Nevis", "Country", "North America", "Basseterre", "East Caribbean dollar (XCD)", "English", "2:3", 17.36, -62.78, "#009E49", "#CE1126", "#FCD116", "Green and red triangles separated by black band with two white stars."),
-    ("Saint Lucia", "Country", "North America", "Castries", "East Caribbean dollar (XCD)", "English", "1:2", 13.91, -60.98, "#66CCFF", "#000000", "#FCD116", "Cerulean blue field with central gold and black-edged white triangle."),
-    ("Saint Vincent and the Grenadines", "Country", "North America", "Kingstown", "East Caribbean dollar (XCD)", "English", "2:3", 12.98, -61.29, "#0072C6", "#FCD116", "#009E60", "Blue, gold, and green vertical bands with three green diamonds in V."),
-    ("Samoa", "Country", "Oceania", "Apia", "Tālā (WST)", "Samoan, English", "1:2", -13.76, -172.10, "#CE1126", "#002B7F", "#FFFFFF", "Red field with blue canton bearing five white stars of the Southern Cross."),
-    ("San Marino", "Country", "Europe", "San Marino", "Euro (EUR)", "Italian", "3:4", 43.94, 12.46, "#FFFFFF", "#5EB6E4", "#FFFFFF", "White and light-blue horizontal bands with central coat of arms."),
-    ("São Tomé and Príncipe", "Country", "Africa", "São Tomé", "Dobra (STN)", "Portuguese", "1:2", 0.19, 6.61, "#12AD2B", "#FFCE00", "#D21034", "Green, wider yellow, and green stripes with red triangle and two black stars."),
-    ("Saudi Arabia", "Country", "Asia", "Riyadh", "Saudi riyal (SAR)", "Arabic", "2:3", 23.89, 45.08, "#006C35", "#FFFFFF", "#006C35", "Green field with white thuluth inscription and horizontal saber below."),
-    ("Senegal", "Country", "Africa", "Dakar", "West African CFA franc (XOF)", "French", "2:3", 14.50, -14.45, "#00853F", "#FDEF42", "#E31B23", "Vertical green, yellow, and red tricolour with centered green star."),
-    ("Serbia", "Country", "Europe", "Belgrade", "Serbian dinar (RSD)", "Serbian", "2:3", 44.02, 21.01, "#C6363C", "#0C4076", "#FFFFFF", "Horizontal red, blue, and white tricolour with coat of arms."),
-    ("Seychelles", "Country", "Africa", "Victoria", "Seychellois rupee (SCR)", "Seychellois Creole, English, French", "1:2", -4.68, 55.49, "#003F87", "#FCD116", "#D62828", "Five radiating bands of blue, yellow, red, white, and green from hoist."),
-    ("Sierra Leone", "Country", "Africa", "Freetown", "Leone (SLE)", "English", "2:3", 8.46, -11.78, "#1EB53A", "#FFFFFF", "#0072C6", "Horizontal green, white, and light-blue bands."),
-    ("Singapore", "Country", "Asia", "Singapore", "Singapore dollar (SGD)", "Malay, English, Mandarin, Tamil", "2:3", 1.35, 103.82, "#EF3340", "#FFFFFF", "#EF3340", "Red upper and white lower halves with white crescent and five stars."),
-    ("Slovakia", "Country", "Europe", "Bratislava", "Euro (EUR)", "Slovak", "2:3", 48.67, 19.70, "#FFFFFF", "#0B4EA2", "#EE1C25", "White, blue, and red horizontal bands with coat of arms on hoist."),
-    ("Slovenia", "Country", "Europe", "Ljubljana", "Euro (EUR)", "Slovenian", "1:2", 46.15, 14.99, "#FFFFFF", "#005DA4", "#ED1C24", "White, blue, and red horizontal bands with Triglav coat of arms."),
-    ("Solomon Islands", "Country", "Oceania", "Honiara", "Solomon Islands dollar (SBD)", "English", "1:2", -9.65, 160.16, "#0051BA", "#215B33", "#FCD116", "Blue and green triangles divided by gold band with five white stars."),
-    ("Somalia", "Country", "Africa", "Mogadishu", "Somali shilling (SOS)", "Somali, Arabic", "2:3", 5.15, 46.20, "#4189DD", "#FFFFFF", "#4189DD", "United Nations blue field with centered five-pointed white star."),
-    ("South Africa", "Country", "Africa", "Pretoria (exec.); Cape Town (leg.); Bloemfontein (jud.)", "South African rand (ZAR)", "12 official languages (incl. Zulu, Xhosa, Afrikaans, English)", "2:3", -30.56, 22.94, "#007749", "#E03C31", "#001489", "Converging Y-shaped band uniting green, black, gold, white, red, and blue."),
-    ("South Sudan", "Country", "Africa", "Juba", "South Sudanese pound (SSP)", "English", "1:2", 6.88, 31.31, "#000000", "#DA121A", "#0F47AF", "Black, red, and green horizontal bands with blue hoist triangle and gold star."),
-    ("Spain", "Country", "Europe", "Madrid", "Euro (EUR)", "Spanish", "2:3", 40.46, -3.75, "#AA151B", "#F1BF00", "#AA151B", "Red-yellow-red horizontal bands with coat of arms."),
-    ("Sri Lanka", "Country", "Asia", "Sri Jayawardenepura Kotte", "Sri Lankan rupee (LKR)", "Sinhala, Tamil", "1:2", 7.87, 80.77, "#8D153A", "#FFBE29", "#EB7400", "Maroon panel with golden lion and sword beside green and orange bands."),
-    ("Sudan", "Country", "Africa", "Khartoum", "Sudanese pound (SDG)", "Arabic, English", "1:2", 12.86, 30.22, "#D21034", "#FFFFFF", "#007229", "Red, white, and black horizontal stripes with green hoist triangle."),
-    ("Suriname", "Country", "South America", "Paramaribo", "Surinamese dollar (SRD)", "Dutch", "2:3", 3.92, -56.03, "#377E3F", "#FFFFFF", "#B40A2D", "Green, white, wider red, white, and green stripes with central gold star."),
-    ("Sweden", "Country", "Europe", "Stockholm", "Swedish krona (SEK)", "Swedish", "5:8", 60.13, 18.64, "#005293", "#FECB00", "#005293", "Nordic cross shifted toward the hoist on blue field."),
-    ("Switzerland", "Country", "Europe", "Bern (de facto)", "Swiss franc (CHF)", "German, French, Italian, Romansh", "1:1", 46.82, 8.23, "#D52B1E", "#FFFFFF", "#D52B1E", "Square red field with centered white Greek cross."),
-    ("Syria", "Country", "Asia", "Damascus", "Syrian pound (SYP)", "Arabic", "2:3", 34.80, 38.99, "#007A3D", "#FFFFFF", "#000000", "Green, white, and black horizontal bands with three red stars."),
-    ("Tajikistan", "Country", "Asia", "Dushanbe", "Somoni (TJS)", "Tajik", "1:2", 38.86, 71.28, "#CC0000", "#FFFFFF", "#F8C300", "Red, wider white, and green horizontal stripes with crown and seven stars."),
-    ("Tanzania", "Country", "Africa", "Dodoma", "Tanzanian shilling (TZS)", "Swahili, English", "2:3", -6.37, 34.89, "#1EB53A", "#00A3DD", "#FCD116", "Green and sky-blue triangles divided by black band fimbriated in gold."),
-    ("Thailand", "Country", "Asia", "Bangkok", "Baht (THB)", "Thai", "2:3", 15.87, 100.99, "#2D2A4A", "#A51931", "#FFFFFF", "Trairanga: five horizontal stripes of red, white, wider blue, white, red."),
-    ("Timor-Leste", "Country", "Asia", "Dili", "US dollar (USD)", "Tetum, Portuguese", "1:2", -8.87, 125.73, "#DA291C", "#FFC72C", "#000000", "Red field with black and yellow hoist triangles and white star."),
-    ("Togo", "Country", "Africa", "Lomé", "West African CFA franc (XOF)", "French", "2:3", 8.62, 0.82, "#006A4E", "#FFCE00", "#D21034", "Five green and yellow horizontal stripes with red canton and white star."),
-    ("Tonga", "Country", "Oceania", "Nukuʻalofa", "Paʻanga (TOP)", "Tongan, English", "1:2", -21.18, -175.20, "#C10000", "#FFFFFF", "#C10000", "Red field with white canton bearing a red cross."),
-    ("Trinidad and Tobago", "Country", "North America", "Port of Spain", "Trinidad and Tobago dollar (TTD)", "English", "3:5", 10.69, -61.22, "#DA1A35", "#FFFFFF", "#000000", "Red field with white-bordered black diagonal band from upper hoist."),
-    ("Tunisia", "Country", "Africa", "Tunis", "Tunisian dinar (TND)", "Arabic", "2:3", 33.89, 9.54, "#E70013", "#FFFFFF", "#E70013", "Red field with central white disc containing red crescent and star."),
-    ("Turkey", "Country", "Asia", "Ankara", "Turkish lira (TRY)", "Turkish", "2:3", 38.96, 35.24, "#E30A17", "#FFFFFF", "#E30A17", "Ay Yıldız: red field with white crescent and five-pointed star."),
-    ("Turkmenistan", "Country", "Asia", "Ashgabat", "Manat (TMT)", "Turkmen", "2:3", 38.97, 59.56, "#00843D", "#D22630", "#FFFFFF", "Green field with red vertical stripe, five carpet guls, crescent, and stars."),
-    ("Tuvalu", "Country", "Oceania", "Funafuti", "Australian dollar (AUD); Tuvaluan dollar", "Tuvaluan, English", "1:2", -7.11, 177.65, "#5B92E5", "#FFFFFF", "#FFCE00", "Light blue ensign with Union Jack and nine gold stars."),
-    ("Uganda", "Country", "Africa", "Kampala", "Ugandan shilling (UGX)", "English, Swahili", "2:3", 1.37, 32.29, "#000000", "#FCDC04", "#D90000", "Six black, gold, and red horizontal stripes with central crested crane."),
-    ("Ukraine", "Country", "Europe", "Kyiv", "Hryvnia (UAH)", "Ukrainian", "2:3", 48.38, 31.17, "#0057B7", "#FFD700", "#0057B7", "Equal horizontal blue upper and yellow lower bands."),
-    ("United Arab Emirates", "Country", "Asia", "Abu Dhabi", "UAE dirham (AED)", "Arabic", "1:2", 23.42, 53.85, "#00732F", "#FFFFFF", "#000000", "Green, white, and black horizontal stripes with red hoist bar."),
-    ("United Kingdom", "Country", "Europe", "London", "Pound sterling (GBP)", "English (de facto; Welsh, Gaelic regional)", "1:2", 55.38, -3.44, "#012169", "#FFFFFF", "#C8102E", "Union Jack combining crosses of St. George, St. Andrew, and St. Patrick."),
-    ("United States", "Country", "North America", "Washington, D.C.", "US dollar (USD)", "None federal (English de facto)", "10:19", 37.09, -95.71, "#B22234", "#3C3B6E", "#FFFFFF", "Thirteen red and white stripes with blue canton and fifty white stars."),
-    ("Uruguay", "Country", "South America", "Montevideo", "Uruguayan peso (UYU)", "Spanish", "2:3", -32.52, -55.77, "#FFFFFF", "#0038A8", "#FCD116", "Nine white and blue horizontal stripes with Sun of May in white canton."),
-    ("Uzbekistan", "Country", "Asia", "Tashkent", "Uzbekistani soʻm (UZS)", "Uzbek", "1:2", 41.38, 64.59, "#0099B5", "#FFFFFF", "#1EB53A", "Blue, white, and green horizontal bands with red fimbriations, crescent, and stars."),
-    ("Vanuatu", "Country", "Oceania", "Port Vila", "Vatu (VUV)", "Bislama, English, French", "3:5", -15.38, 166.96, "#D21034", "#009543", "#000000", "Red and green panels separated by black-edged yellow Y with boar tusk."),
-    ("Venezuela", "Country", "South America", "Caracas", "Bolívar (VES)", "Spanish", "2:3", 6.42, -66.59, "#FCE116", "#0033A0", "#EF3340", "Yellow, blue, and red horizontal bands with arc of eight white stars."),
-    ("Vietnam", "Country", "Asia", "Hanoi", "Đồng (VND)", "Vietnamese", "2:3", 14.06, 108.28, "#DA251D", "#FFFF00", "#DA251D", "Red field with centered five-pointed golden star."),
-    ("Yemen", "Country", "Asia", "Sana'a", "Yemeni rial (YER)", "Arabic", "2:3", 15.55, 48.52, "#CE1126", "#FFFFFF", "#000000", "Horizontal red, white, and black tricolour."),
-    ("Zambia", "Country", "Africa", "Lusaka", "Zambian kwacha (ZMW)", "English", "2:3", -13.13, 27.85, "#198A00", "#DE2010", "#EF7D00", "Green field with red, black, and orange vertical stripes and fish eagle."),
-    ("Zimbabwe", "Country", "Africa", "Harare", "Zimbabwe gold (ZWG)", "16 official languages (incl. English, Shona, Ndebele)", "1:2", -19.02, 29.15, "#006400", "#FFD200", "#D40000", "Seven green, gold, red, and black stripes with white triangle and Zimbabwe bird."),
-    ("Scotland", "Subnational", "Europe", "Edinburgh", "Pound sterling (GBP)", "English, Scots, Scottish Gaelic", "3:5", 56.49, -4.20, "#005EB8", "#FFFFFF", "#005EB8", "Saltire diagonal white cross on azure field."),
-    ("Bavaria", "Subnational", "Europe", "Munich", "Euro (EUR)", "German", "3:5", 48.79, 11.49, "#FFFFFF", "#00AEEF", "#FFFFFF", "White and light-blue horizontal bands."),
-    ("California", "Subnational", "North America", "Sacramento", "US dollar (USD)", "English", "2:3", 36.78, -119.42, "#FFFFFF", "#B71234", "#6E472B", "White field with grizzly bear, red star, and bottom stripe."),
-    ("Texas", "Subnational", "North America", "Austin", "US dollar (USD)", "English", "2:3", 31.97, -99.90, "#002868", "#BF0A30", "#FFFFFF", "Blue hoist bar with white star beside white and red stripes."),
-    ("Catalonia", "Subnational", "Europe", "Barcelona", "Euro (EUR)", "Catalan, Spanish, Occitan", "2:3", 41.59, 1.52, "#FCDD09", "#DA121A", "#FCDD09", "Senyera gold field with four horizontal red stripes."),
-    ("Quebec (Patriote)", "Subnational", "North America", "Quebec City", "Canadian dollar (CAD)", "French", "2:3", 52.94, -73.55, "#009A49", "#FFFFFF", "#E4002B", "1837–1838 green, white, and red horizontal banner."),
-    ("Greenland", "Territory", "North America", "Nuuk", "Danish krone (DKK)", "Kalaallisut", "2:3", 71.71, -42.60, "#FFFFFF", "#D00C33", "#FFFFFF", "White and red horizontal bands with offset two-tone circle."),
-    ("Faroe Islands", "Territory", "Europe", "Tórshavn", "Faroese króna; Danish krone (DKK)", "Faroese, Danish", "8:11", 61.89, -6.91, "#FFFFFF", "#0065BD", "#ED2939", "White field with blue cross and red inner cross."),
-    ("Puerto Rico", "Territory", "North America", "San Juan", "US dollar (USD)", "Spanish, English", "2:3", 18.22, -66.59, "#ED0000", "#FFFFFF", "#0050A0", "Red and white stripes with blue hoist triangle and star."),
-    ("Kingdom of Prussia (1892)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, "#000000", "#FFFFFF", "#000000", "Black-white-black horizontal stripes with Prussian eagle."),
-    ("Gran Colombia", "Historical", "South America", "Bogotá", "Peso / Real (historical)", "Spanish", "2:3", 4.71, -74.07, "#FCD116", "#003893", "#CE1126", "1819–1831 yellow, blue, and red horizontal tricolour."),
-    ("German Empire (1871–1918)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, "#000000", "#FFFFFF", "#D00C33", "Black, white, and red horizontal tricolour."),
-    ("Red Ensign", "Maritime", "Europe", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "1:2", 51.50, -0.12, "#C8102E", "#FFFFFF", "#012169", "Red maritime ensign with canton flag."),
-    ("White Ensign", "Maritime", "Europe", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "1:2", 50.80, -1.11, "#FFFFFF", "#C8102E", "#012169", "St. George cross with Union Jack in canton."),
-    ("European Union", "Organization", "Europe", "Brussels (seat)", "Euro (EUR) across eurozone members", "24 official EU languages", "2:3", 50.85, 4.35, "#003399", "#FFCC00", "#003399", "Circle of twelve gold five-pointed stars on blue field."),
-    ("United Nations", "Organization", "Global", "New York (HQ)", "UN administrative budget (USD)", "Arabic, Chinese, English, French, Russian, Spanish", "2:3", 40.75, -73.97, "#4B92DB", "#FFFFFF", "#4B92DB", "UN blue field with white polar map and olive branches."),
-    ("NATO", "Organization", "Global", "Brussels (HQ)", "NATO common funded (EUR)", "English, French", "2:3", 50.88, 4.42, "#004990", "#FFFFFF", "#004990", "Dark blue field with white four-point compass star and ring."),
+    ("Afghanistan", "Country", "Asia", "Kabul", "Afghani (AFN)", "Pashto, Dari", "2:3", 33.94, 67.71, [("Obsidian Black", "#000000", 34), ("Scarlet Red", "#BF0000", 33), ("Emerald Green", "#007A36", 33)], "Vertical black, red, and green bands with national emblem."),
+    ("Albania", "Country", "Europe", "Tirana", "Albanian lek (ALL)", "Albanian", "5:7", 41.15, 20.17, [("Crimson Red", "#E41E20", 78), ("Obsidian Black", "#000000", 22)], "Crimson field with centered double-headed black eagle."),
+    ("Algeria", "Country", "Africa", "Algiers", "Algerian dinar (DZD)", "Arabic, Tamazight", "2:3", 28.03, 1.66, [("Emerald Green", "#006233", 48), ("Pure White", "#FFFFFF", 44), ("Carmine Red", "#D21034", 8)], "Green and white vertical halves with red star and crescent."),
+    ("Andorra", "Country", "Europe", "Andorra la Vella", "Euro (EUR)", "Catalan", "7:10", 42.55, 1.60, [("Royal Cobalt", "#10069F", 34), ("Sunbeam Yellow", "#FEDA00", 35), ("Crimson Red", "#D50032", 31)], "Blue, yellow, and red vertical tricolour with coat of arms."),
+    ("Angola", "Country", "Africa", "Luanda", "Kwanza (AOA)", "Portuguese", "2:3", -11.20, 17.87, [("Crimson Red", "#CC092F", 48), ("Obsidian Black", "#000000", 45), ("Amber Gold", "#FFCB00", 7)], "Red and black horizontal halves with yellow gear, machete, and star."),
+    ("Antigua and Barbuda", "Country", "North America", "Saint John's", "East Caribbean dollar (XCD)", "English", "2:3", 17.06, -61.80, [("Scarlet Red", "#CE1126", 44), ("Obsidian Black", "#000000", 24), ("Cerulean Blue", "#0072C6", 18), ("Pure White", "#FFFFFF", 8), ("Sunbeam Yellow", "#FCD116", 6)], "Rising sun, blue band, black field, and red flanking triangles."),
+    ("Argentina", "Country", "South America", "Buenos Aires", "Argentine peso (ARS)", "Spanish", "9:14", -38.42, -63.62, [("Sky Cerulean", "#74ACDF", 64), ("Pure White", "#FFFFFF", 32), ("Golden Sun", "#F6B40E", 4)], "Sky-blue and white horizontal bands with Sun of May."),
+    ("Armenia", "Country", "Asia", "Yerevan", "Dram (AMD)", "Armenian", "1:2", 40.07, 45.04, [("Carmine Red", "#D90012", 34), ("Sapphire Blue", "#0033A0", 33), ("Apricot Gold", "#F2A800", 33)], "Horizontal red, blue, and apricot bands."),
+    ("Australia", "Country", "Oceania", "Canberra", "Australian dollar (AUD)", "None constitutional (English de facto)", "1:2", -25.27, 133.78, [("Deep Navy", "#00008B", 74), ("Pure White", "#FFFFFF", 15), ("Vermilion Red", "#FF0000", 11)], "Blue ensign with Union Jack, Commonwealth Star, and Southern Cross."),
+    ("Austria", "Country", "Europe", "Vienna", "Euro (EUR)", "German", "2:3", 47.52, 14.55, [("Carmine Red", "#ED2939", 67), ("Pure White", "#FFFFFF", 33)], "Red-white-red horizontal tricolour."),
+    ("Azerbaijan", "Country", "Asia", "Baku", "Azerbaijani manat (AZN)", "Azerbaijani", "1:2", 40.14, 47.58, [("Azure Cyan", "#00B5E2", 34), ("Coral Red", "#EF3340", 33), ("Meadow Green", "#509E2F", 33)], "Blue, red, and green horizontal bands with white crescent and star."),
+    ("Bahamas", "Country", "North America", "Nassau", "Bahamian dollar (BSD)", "English", "1:2", 25.03, -77.40, [("Teal Aqua", "#00778B", 54), ("Marigold Gold", "#FFC72C", 26), ("Obsidian Black", "#000000", 20)], "Aquamarine and gold horizontal stripes with black hoist triangle."),
+    ("Bahrain", "Country", "Asia", "Manama", "Bahraini dinar (BHD)", "Arabic", "3:5", 26.07, 50.56, [("Bahrain Crimson", "#CE1126", 74), ("Pure White", "#FFFFFF", 26)], "White hoist band with five-point serrated edge beside crimson field."),
+    ("Bangladesh", "Country", "Asia", "Dhaka", "Taka (BDT)", "Bengali", "3:5", 23.68, 90.36, [("Bottle Green", "#006A4E", 80), ("Vermilion Crimson", "#F42A41", 20)], "Crimson disc slightly offset toward hoist on dark green field."),
+    ("Barbados", "Country", "North America", "Bridgetown", "Barbadian dollar (BBD)", "English", "2:3", 13.19, -59.54, [("Ultramarine Blue", "#00267F", 64), ("Marigold Gold", "#FFC726", 33), ("Obsidian Black", "#000000", 3)], "Ultramarine and gold vertical bands with black trident head."),
+    ("Belarus", "Country", "Europe", "Minsk", "Belarusian ruble (BYN)", "Belarusian, Russian", "1:2", 53.71, 27.95, [("Crimson Red", "#C8313E", 58), ("Leaf Green", "#4AA657", 30), ("Pure White", "#FFFFFF", 12)], "Red and green horizontal bands with traditional ornament."),
+    ("Belgium", "Country", "Europe", "Brussels", "Euro (EUR)", "Dutch, French, German", "13:15", 50.50, 4.47, [("Obsidian Black", "#000000", 34), ("Lemon Gold", "#FDDA24", 33), ("Coral Red", "#EF3340", 33)], "Vertical black, yellow, and red tricolour."),
+    ("Belize", "Country", "North America", "Belmopan", "Belize dollar (BZD)", "English", "2:3", 17.19, -88.50, [("Royal Blue", "#003F87", 68), ("Crimson Red", "#D90F19", 18), ("Pure White", "#FFFFFF", 14)], "Royal blue field with red borders and central coat of arms."),
+    ("Benin", "Country", "Africa", "Porto-Novo", "West African CFA franc (XOF)", "French", "2:3", 9.31, 2.32, [("Jade Green", "#008751", 40), ("Saffron Yellow", "#FCD116", 30), ("Scarlet Red", "#E8112D", 30)], "Green hoist band with yellow and red horizontal fly bands."),
+    ("Bhutan", "Country", "Asia", "Thimphu", "Ngultrum (BTN)", "Dzongkha", "2:3", 27.51, 90.43, [("Tangerine Orange", "#FF4E12", 45), ("Sunflower Yellow", "#FFD520", 43), ("Pure White", "#FFFFFF", 12)], "Diagonally divided yellow and orange field with white Thunder Dragon."),
+    ("Bolivia", "Country", "South America", "Sucre (constitutional); La Paz (seat of government)", "Boliviano (BOB)", "Spanish, Quechua, Aymara, 34 others", "15:22", -16.29, -63.59, [("Scarlet Red", "#D52B1E", 34), ("Canary Yellow", "#F9E300", 33), ("Forest Green", "#007934", 33)], "Horizontal red, yellow, and green bands."),
+    ("Bosnia and Herzegovina", "Country", "Europe", "Sarajevo", "Convertible mark (BAM)", "Bosnian, Croatian, Serbian", "1:2", 43.92, 17.68, [("Cobalt Blue", "#002395", 68), ("Golden Yellow", "#FECB00", 22), ("Pure White", "#FFFFFF", 10)], "Blue field with yellow triangle and white stars."),
+    ("Botswana", "Country", "Africa", "Gaborone", "Pula (BWP)", "English, Setswana", "2:3", -22.33, 24.68, [("Powder Sky Blue", "#75AADB", 72), ("Obsidian Black", "#000000", 16), ("Pure White", "#FFFFFF", 12)], "Light blue field with black horizontal stripe fimbriated in white."),
+    ("Brazil", "Country", "South America", "Brasília", "Real (BRL)", "Portuguese", "7:10", -14.24, -51.93, [("Emerald Green", "#009B3A", 54), ("Sunbeam Yellow", "#FFDF00", 26), ("Midnight Blue", "#002776", 16), ("Pure White", "#FFFFFF", 4)], "Green field, yellow lozenge, starry blue celestial globe."),
+    ("Brunei", "Country", "Asia", "Bandar Seri Begawan", "Brunei dollar (BND)", "Malay", "1:2", 4.54, 114.73, [("Buttercup Yellow", "#F7E017", 62), ("Pure White", "#FFFFFF", 16), ("Obsidian Black", "#000000", 14), ("Crimson Red", "#CF1126", 8)], "Yellow field with white and black diagonal bands and red crest."),
+    ("Bulgaria", "Country", "Europe", "Sofia", "Lev (BGN)", "Bulgarian", "3:5", 42.73, 25.49, [("Pure White", "#FFFFFF", 34), ("Emerald Green", "#00966E", 33), ("Crimson Red", "#D62612", 33)], "Horizontal white, green, and red bands."),
+    ("Burkina Faso", "Country", "Africa", "Ouagadougou", "West African CFA franc (XOF)", "French", "2:3", 12.24, -1.56, [("Coral Red", "#EF2B2D", 47), ("Emerald Green", "#009E49", 46), ("Saffron Yellow", "#FCD116", 7)], "Red and green horizontal halves with centered yellow five-point star."),
+    ("Burundi", "Country", "Africa", "Gitega", "Burundian franc (BIF)", "Kirundi, French, English", "3:5", -3.37, 29.92, [("Emerald Green", "#1EB53A", 38), ("Scarlet Red", "#CE1126", 38), ("Pure White", "#FFFFFF", 24)], "White saltire dividing red and green quarters with central disc and stars."),
+    ("Cabo Verde", "Country", "Africa", "Praia", "Cape Verdean escudo (CVE)", "Portuguese", "3:5", 16.00, -24.01, [("Sapphire Blue", "#003893", 76), ("Pure White", "#FFFFFF", 10), ("Crimson Red", "#CF2027", 8), ("Amber Gold", "#FCD116", 6)], "Blue field with white-bordered red stripe and circle of ten gold stars."),
+    ("Cambodia", "Country", "Asia", "Phnom Penh", "Riel (KHR)", "Khmer", "2:3", 12.57, 104.99, [("Cobalt Blue", "#032EA1", 25), ("Crimson Red", "#E00025", 55), ("Pure White", "#FFFFFF", 20)], "Blue and red horizontal bands with white three-towered Angkor Wat."),
+    ("Cameroon", "Country", "Africa", "Yaoundé", "Central African CFA franc (XAF)", "French, English", "2:3", 7.37, 12.35, [("Jade Green", "#007A5E", 34), ("Scarlet Red", "#CE1126", 33), ("Saffron Yellow", "#FCD116", 33)], "Vertical green, red, and yellow bands with gold star on center stripe."),
+    ("Canada", "Country", "North America", "Ottawa", "Canadian dollar (CAD)", "English, French", "1:2", 56.13, -106.35, [("Canadian Red", "#D80621", 58), ("Pure White", "#FFFFFF", 42)], "Canadian pale with 11-point red maple leaf."),
+    ("Central African Republic", "Country", "Africa", "Bangui", "Central African CFA franc (XAF)", "Sango, French", "3:5", 6.61, 20.94, [("Cobalt Blue", "#003082", 22), ("Leaf Green", "#289728", 22), ("Saffron Yellow", "#FFCE00", 22), ("Pure White", "#FFFFFF", 16), ("Scarlet Red", "#CE1126", 18)], "Four horizontal stripes with red vertical band and yellow star."),
+    ("Chad", "Country", "Africa", "N'Djamena", "Central African CFA franc (XAF)", "French, Arabic", "2:3", 15.45, 18.73, [("Midnight Navy", "#002664", 34), ("Golden Yellow", "#FECB00", 33), ("Crimson Red", "#C60C30", 33)], "Vertical blue, gold, and red tricolour."),
+    ("Chile", "Country", "South America", "Santiago", "Chilean peso (CLP)", "Spanish", "2:3", -35.68, -71.54, [("Pure White", "#FFFFFF", 42), ("Scarlet Red", "#D52B1E", 46), ("Cobalt Blue", "#0039A6", 12)], "White upper and red lower fields with blue canton star."),
+    ("China", "Country", "Asia", "Beijing", "Renminbi / Yuan (CNY)", "Standard Chinese", "2:3", 35.86, 104.20, [("China Red", "#DE2910", 88), ("Imperial Gold", "#FFDE00", 12)], "Red field with large gold star and four smaller stars."),
+    ("Colombia", "Country", "South America", "Bogotá", "Colombian peso (COP)", "Spanish", "2:3", 4.57, -74.30, [("Saffron Yellow", "#FCD116", 50), ("Sapphire Blue", "#003893", 25), ("Scarlet Red", "#CE1126", 25)], "Wide yellow upper band over blue and red lower bands."),
+    ("Comoros", "Country", "Africa", "Moroni", "Comorian franc (KMF)", "Comorian, Arabic, French", "3:5", -11.88, 43.87, [("Saffron Yellow", "#FCD116", 22), ("Pure White", "#FFFFFF", 22), ("Coral Red", "#EF2B2D", 20), ("Emerald Green", "#007A3D", 36)], "Four horizontal stripes with green hoist triangle, crescent, and stars."),
+    ("Congo, Democratic Republic of the", "Country", "Africa", "Kinshasa", "Congolese franc (CDF)", "French", "3:4", -4.04, 21.76, [("Azure Blue", "#007FFF", 68), ("Lemon Yellow", "#F7D618", 14), ("Crimson Red", "#CE1021", 18)], "Sky-blue field with diagonal red stripe bordered in yellow and star."),
+    ("Congo, Republic of the", "Country", "Africa", "Brazzaville", "Central African CFA franc (XAF)", "French", "2:3", -0.23, 15.83, [("Jade Green", "#009543", 38), ("Warm Yellow", "#FBDE4A", 24), ("Crimson Red", "#DC241F", 38)], "Green and red triangles divided by a diagonal yellow band."),
+    ("Costa Rica", "Country", "North America", "San José", "Costa Rican colón (CRC)", "Spanish", "3:5", 9.75, -83.75, [("Cobalt Blue", "#002B7F", 34), ("Pure White", "#FFFFFF", 33), ("Scarlet Red", "#CE1126", 33)], "Blue, white, wider red, white, and blue horizontal stripes."),
+    ("Côte d'Ivoire", "Country", "Africa", "Yamoussoukro", "West African CFA franc (XOF)", "French", "2:3", 7.54, -5.55, [("Tangerine Orange", "#F77F00", 34), ("Pure White", "#FFFFFF", 33), ("Emerald Green", "#009E60", 33)], "Vertical orange, white, and green tricolour."),
+    ("Croatia", "Country", "Europe", "Zagreb", "Euro (EUR)", "Croatian", "1:2", 45.10, 15.20, [("Vermilion Red", "#FF0000", 34), ("Pure White", "#FFFFFF", 33), ("Royal Indigo", "#171796", 33)], "Red, white, and blue horizontal tricolour with checkered shield."),
+    ("Cuba", "Country", "North America", "Havana", "Cuban peso (CUP)", "Spanish", "1:2", 21.52, -77.78, [("Cobalt Blue", "#002A8F", 46), ("Pure White", "#FFFFFF", 34), ("Crimson Red", "#CF142B", 20)], "Blue and white stripes with red hoist triangle and white star."),
+    ("Cyprus", "Country", "Europe", "Nicosia", "Euro (EUR)", "Greek, Turkish", "3:5", 35.13, 33.43, [("Pure White", "#FFFFFF", 68), ("Copper Ochre", "#D47600", 20), ("Olive Moss", "#4E5B31", 12)], "White field with copper-orange island map and olive branches."),
+    ("Czechia", "Country", "Europe", "Prague", "Czech koruna (CZK)", "Czech, Slovak", "2:3", 49.82, 15.47, [("Pure White", "#FFFFFF", 38), ("Crimson Red", "#D7141A", 38), ("Steel Blue", "#11457E", 24)], "White and red horizontal halves with blue hoist triangle."),
+    ("Denmark", "Country", "Europe", "Copenhagen", "Danish krone (DKK)", "Danish", "28:37", 56.26, 9.50, [("Dannebrog Red", "#C8102E", 74), ("Pure White", "#FFFFFF", 26)], "Dannebrog red field with white Nordic cross."),
+    ("Djibouti", "Country", "Africa", "Djibouti", "Djiboutian franc (DJF)", "Arabic, French", "2:3", 11.83, 42.59, [("Sky Blue", "#6AB2E7", 40), ("Emerald Green", "#12AD2B", 40), ("Pure White", "#FFFFFF", 16), ("Crimson Red", "#D7141A", 4)], "Light blue and green halves with white triangle and red star."),
+    ("Dominica", "Country", "North America", "Roseau", "East Caribbean dollar (XCD)", "English", "1:2", 15.41, -61.37, [("Forest Green", "#006B3F", 72), ("Saffron Yellow", "#FCD116", 10), ("Crimson Red", "#D41C30", 12), ("Pure White", "#FFFFFF", 6)], "Green field with cross stripes, red disc, ten stars, and Sisserou parrot."),
+    ("Dominican Republic", "Country", "North America", "Santo Domingo", "Dominican peso (DOP)", "Spanish", "2:3", 18.74, -70.16, [("Cobalt Blue", "#002D62", 38), ("Scarlet Red", "#CE1126", 38), ("Pure White", "#FFFFFF", 24)], "Quartered blue and red panels divided by white cross and coat of arms."),
+    ("Ecuador", "Country", "South America", "Quito", "US dollar (USD)", "Spanish", "2:3", -1.83, -78.18, [("Golden Yellow", "#FFD100", 50), ("Cobalt Blue", "#034EA2", 25), ("Scarlet Red", "#ED1C24", 25)], "Wide yellow band over blue and red bands with central coat of arms."),
+    ("Egypt", "Country", "Africa", "Cairo", "Egyptian pound (EGP)", "Arabic", "2:3", 26.82, 30.80, [("Scarlet Red", "#CE1126", 34), ("Pure White", "#FFFFFF", 33), ("Obsidian Black", "#000000", 33)], "Horizontal red, white, and black bands with Eagle of Saladin."),
+    ("El Salvador", "Country", "North America", "San Salvador", "US dollar (USD); Bitcoin legal tender", "Spanish", "189:335", 13.79, -88.90, [("Cobalt Blue", "#0F47AF", 48), ("Pure White", "#FFFFFF", 52)], "Blue and white horizontal stripes with central coat of arms."),
+    ("Equatorial Guinea", "Country", "Africa", "Malabo", "Central African CFA franc (XAF)", "Spanish, French, Portuguese", "2:3", 1.65, 10.27, [("Leaf Green", "#3E9A00", 30), ("Pure White", "#FFFFFF", 30), ("Scarlet Red", "#E32118", 30), ("Azure Blue", "#0073CE", 10)], "Green, white, and red horizontal bands with blue triangle and emblem."),
+    ("Eritrea", "Country", "Africa", "Asmara", "Nakfa (ERN)", "Tigrinya, Arabic, English (working)", "1:2", 15.18, 39.78, [("Emerald Green", "#12AD2B", 38), ("Crimson Red", "#EA0437", 26), ("Azure Blue", "#4189DD", 28), ("Amber Gold", "#FFD700", 8)], "Red triangle separating green and blue triangles with gold olive wreath."),
+    ("Estonia", "Country", "Europe", "Tallinn", "Euro (EUR)", "Estonian", "7:11", 58.60, 25.01, [("Azure Blue", "#0072CE", 34), ("Obsidian Black", "#000000", 33), ("Pure White", "#FFFFFF", 33)], "Horizontal blue, black, and white tricolour."),
+    ("Eswatini", "Country", "Africa", "Mbabane (administrative); Lobamba (legislative)", "Lilangeni (SZL); South African rand (ZAR)", "Swazi, English", "2:3", -26.52, 31.47, [("Royal Blue", "#3E5EB9", 34), ("Golden Yellow", "#FFD900", 14), ("Burgundy Red", "#B11623", 44), ("Pure White", "#FFFFFF", 8)], "Blue and red stripes bordered in gold with Nguni shield and spears."),
+    ("Ethiopia", "Country", "Africa", "Addis Ababa", "Birr (ETB)", "Amharic, Afar, Oromo, Somali, Tigrinya", "1:2", 9.15, 40.49, [("Emerald Green", "#078930", 32), ("Canary Yellow", "#FCDD09", 32), ("Scarlet Red", "#DA121A", 32), ("Azure Blue", "#0F47AF", 4)], "Green, yellow, and red horizontal bands with blue disc and gold star."),
+    ("Fiji", "Country", "Oceania", "Suva", "Fijian dollar (FJD)", "English, Fijian, Fiji Hindi", "1:2", -17.71, 178.07, [("Sky Cerulean", "#68BFE3", 66), ("Pure White", "#FFFFFF", 20), ("Scarlet Red", "#CE1126", 14)], "Light blue ensign with Union Jack and shield of St. George and lions."),
+    ("Finland", "Country", "Europe", "Helsinki", "Euro (EUR)", "Finnish, Swedish", "11:18", 61.92, 25.75, [("Pure White", "#FFFFFF", 68), ("Nordic Blue", "#003580", 32)], "Siniristilippu white field with blue Nordic cross."),
+    ("France", "Country", "Europe", "Paris", "Euro (EUR)", "French", "2:3", 46.23, 2.21, [("French Blue", "#0055A4", 34), ("Pure White", "#FFFFFF", 33), ("French Red", "#EF4135", 33)], "Vertical blue, white, and red tricolour."),
+    ("Gabon", "Country", "Africa", "Libreville", "Central African CFA franc (XAF)", "French", "3:4", -0.80, 11.61, [("Emerald Green", "#009E60", 34), ("Saffron Yellow", "#FCD116", 33), ("Royal Blue", "#3A75C4", 33)], "Horizontal green, yellow, and blue bands."),
+    ("Gambia", "Country", "Africa", "Banjul", "Dalasi (GMD)", "English", "2:3", 13.44, -15.31, [("Scarlet Red", "#CE1126", 32), ("Navy Blue", "#0C1C8C", 24), ("Leaf Green", "#3A7728", 32), ("Pure White", "#FFFFFF", 12)], "Red, blue, and green horizontal bands separated by white fimbriations."),
+    ("Georgia", "Country", "Asia", "Tbilisi", "Lari (GEL)", "Georgian", "2:3", 42.32, 43.36, [("Pure White", "#FFFFFF", 74), ("Vermilion Red", "#FF0000", 26)], "White field with large central red cross and four smaller crosslets."),
+    ("Germany", "Country", "Europe", "Berlin", "Euro (EUR)", "German", "3:5", 51.17, 10.45, [("Obsidian Black", "#000000", 34), ("German Red", "#DD0000", 33), ("German Gold", "#FFCE00", 33)], "Horizontal black, red, and gold tricolour."),
+    ("Ghana", "Country", "Africa", "Accra", "Ghana cedi (GHS)", "English", "2:3", 7.95, -1.02, [("Scarlet Red", "#CE1126", 33), ("Saffron Yellow", "#FCD116", 33), ("Forest Green", "#006B3F", 33), ("Obsidian Black", "#000000", 1)], "Horizontal red, gold, and green bands with central black star."),
+    ("Greece", "Country", "Europe", "Athens", "Euro (EUR)", "Greek", "2:3", 39.07, 21.82, [("Aegean Blue", "#0D5EAF", 54), ("Pure White", "#FFFFFF", 46)], "Nine alternating blue and white stripes with canton cross."),
+    ("Grenada", "Country", "North America", "St. George's", "East Caribbean dollar (XCD)", "English", "3:5", 12.12, -61.68, [("Scarlet Red", "#CE1126", 34), ("Saffron Yellow", "#FCD116", 33), ("Jade Green", "#007A5E", 33)], "Red border with gold stars, green and yellow triangles, and nutmeg pod."),
+    ("Guatemala", "Country", "North America", "Guatemala City", "Quetzal (GTQ)", "Spanish", "5:8", 15.78, -90.23, [("Sky Blue", "#4997D0", 62), ("Pure White", "#FFFFFF", 32), ("Jade Green", "#007A3D", 6)], "Sky-blue and white vertical bands with central coat of arms and quetzal."),
+    ("Guinea", "Country", "Africa", "Conakry", "Guinean franc (GNF)", "French", "2:3", 9.95, -9.70, [("Scarlet Red", "#CE1126", 34), ("Saffron Yellow", "#FCD116", 33), ("Jade Green", "#009460", 33)], "Vertical red, yellow, and green tricolour."),
+    ("Guinea-Bissau", "Country", "Africa", "Bissau", "West African CFA franc (XOF)", "Portuguese", "1:2", 11.80, -15.18, [("Saffron Yellow", "#FCD116", 35), ("Emerald Green", "#009E49", 35), ("Scarlet Red", "#CE1126", 26), ("Obsidian Black", "#000000", 4)], "Red hoist band with black star and yellow and green horizontal bands."),
+    ("Guyana", "Country", "South America", "Georgetown", "Guyanese dollar (GYD)", "English", "3:5", 4.86, -58.93, [("Emerald Green", "#009E49", 50), ("Saffron Yellow", "#FCD116", 26), ("Scarlet Red", "#CE1126", 16), ("Obsidian Black", "#000000", 4), ("Pure White", "#FFFFFF", 4)], "Green field with gold and red triangles bordered in white and black."),
+    ("Haiti", "Country", "North America", "Port-au-Prince", "Gourde (HTG)", "French, Haitian Creole", "3:5", 18.97, -72.29, [("Cobalt Blue", "#00209F", 46), ("Carmine Red", "#D21034", 46), ("Pure White", "#FFFFFF", 8)], "Blue and red horizontal halves with central white rectangle and emblem."),
+    ("Holy See", "Country", "Europe", "Vatican City", "Euro (EUR)", "Italian, Latin", "1:1", 41.90, 12.45, [("Papal Yellow", "#FFE000", 50), ("Pure White", "#FFFFFF", 50)], "Vertical yellow and white halves with crossed keys and papal tiara."),
+    ("Honduras", "Country", "North America", "Tegucigalpa", "Lempira (HNL)", "Spanish", "1:2", 15.20, -86.24, [("Turquoise Blue", "#0073CF", 64), ("Pure White", "#FFFFFF", 36)], "Turquoise-blue and white horizontal stripes with five central stars."),
+    ("Hungary", "Country", "Europe", "Budapest", "Forint (HUF)", "Hungarian", "1:2", 47.16, 19.50, [("Hungarian Red", "#CD2A3E", 34), ("Pure White", "#FFFFFF", 33), ("Hungarian Green", "#436F4D", 33)], "Horizontal red, white, and green tricolour."),
+    ("Iceland", "Country", "Europe", "Reykjavík", "Icelandic króna (ISK)", "Icelandic", "18:25", 64.96, -19.02, [("Iceland Blue", "#02529C", 72), ("Pure White", "#FFFFFF", 14), ("Iceland Red", "#DC1E35", 14)], "Blue field with red Nordic cross bordered in white."),
+    ("India", "Country", "Asia", "New Delhi", "Indian rupee (INR)", "Hindi, English (22 scheduled languages)", "2:3", 20.59, 78.96, [("Saffron Orange", "#FF9933", 34), ("Pure White", "#FFFFFF", 33), ("India Green", "#138808", 33)], "Saffron, white, and green bands with navy 24-spoke Ashoka Chakra."),
+    ("Indonesia", "Country", "Asia", "Jakarta", "Indonesian rupiah (IDR)", "Indonesian", "2:3", -0.79, 113.92, [("Scarlet Red", "#CE1126", 50), ("Pure White", "#FFFFFF", 50)], "Sang Saka Merah Putih: red upper and white lower horizontal bands."),
+    ("Iran", "Country", "Asia", "Tehran", "Iranian rial (IRR)", "Persian", "4:7", 32.43, 53.69, [("Persian Green", "#239F40", 34), ("Pure White", "#FFFFFF", 33), ("Persian Red", "#DA0000", 33)], "Green, white, and red horizontal bands with stylized emblem and script."),
+    ("Iraq", "Country", "Asia", "Baghdad", "Iraqi dinar (IQD)", "Arabic, Kurdish", "2:3", 33.22, 43.68, [("Scarlet Red", "#CE1126", 34), ("Pure White", "#FFFFFF", 33), ("Obsidian Black", "#000000", 33)], "Horizontal red, white, and black bands with green Kufic inscription."),
+    ("Ireland", "Country", "Europe", "Dublin", "Euro (EUR)", "Irish, English", "1:2", 53.14, -7.69, [("Irish Green", "#169B62", 34), ("Pure White", "#FFFFFF", 33), ("Irish Orange", "#FF883E", 33)], "Vertical green, white, and orange tricolour."),
+    ("Israel", "Country", "Asia", "Jerusalem (disputed)", "New shekel (ILS)", "Hebrew, Arabic", "8:11", 31.05, 34.85, [("Pure White", "#FFFFFF", 74), ("Cobalt Blue", "#0038B8", 26)], "White field with two horizontal blue stripes and central Star of David."),
+    ("Italy", "Country", "Europe", "Rome", "Euro (EUR)", "Italian", "2:3", 41.87, 12.57, [("Italian Green", "#009246", 34), ("Pure White", "#FFFFFF", 33), ("Italian Red", "#CE2B37", 33)], "Vertical green, white, and red tricolour."),
+    ("Jamaica", "Country", "North America", "Kingston", "Jamaican dollar (JMD)", "English", "1:2", 18.11, -77.30, [("Emerald Green", "#009B3A", 42), ("Sunbeam Yellow", "#FED100", 16), ("Obsidian Black", "#000000", 42)], "Gold saltire dividing green and black triangles."),
+    ("Japan", "Country", "Asia", "Tokyo", "Japanese yen (JPY)", "Japanese (national)", "2:3", 36.20, 138.25, [("Pure White", "#FFFFFF", 82), ("Hinomaru Crimson", "#BC002D", 18)], "Hinomaru crimson disc centered on a white field."),
+    ("Jordan", "Country", "Asia", "Amman", "Jordanian dinar (JOD)", "Arabic", "1:2", 30.59, 36.24, [("Obsidian Black", "#000000", 28), ("Pure White", "#FFFFFF", 28), ("Emerald Green", "#007A3D", 28), ("Scarlet Red", "#CE1126", 16)], "Black, white, and green bands with red hoist chevron and white star."),
+    ("Kazakhstan", "Country", "Asia", "Astana", "Tenge (KZT)", "Kazakh, Russian", "1:2", 48.02, 66.92, [("Turquoise Cyan", "#00AFCA", 84), ("Steppe Gold", "#FEC50C", 16)], "Sky-blue field with golden sun, steppe eagle, and ornamental border."),
+    ("Kenya", "Country", "Africa", "Nairobi", "Kenyan shilling (KES)", "English, Swahili", "2:3", -0.02, 37.91, [("Obsidian Black", "#000000", 28), ("Crimson Red", "#BB0000", 28), ("Forest Green", "#006600", 28), ("Pure White", "#FFFFFF", 16)], "Black, red, and green bands with white fimbriation and Maasai shield."),
+    ("Kiribati", "Country", "Oceania", "South Tarawa", "Australian dollar (AUD); Kiribati dollar", "English, Gilbertese", "1:2", 1.87, -157.36, [("Scarlet Red", "#CE1126", 54), ("Royal Blue", "#003F87", 28), ("Saffron Yellow", "#FCD116", 10), ("Pure White", "#FFFFFF", 8)], "Rising sun and frigatebird over blue-and-white waves on red field."),
+    ("Korea, North", "Country", "Asia", "Pyongyang", "North Korean won (KPW)", "Korean", "1:2", 40.34, 127.51, [("Cobalt Blue", "#024FA2", 34), ("Pure White", "#FFFFFF", 14), ("Crimson Red", "#ED1C27", 52)], "Blue, white, and red horizontal stripes with red star in white disc."),
+    ("Korea, South", "Country", "Asia", "Seoul", "South Korean won (KRW)", "Korean", "2:3", 35.91, 127.77, [("Pure White", "#FFFFFF", 78), ("Taegeuk Blue", "#0047A0", 11), ("Taegeuk Red", "#CD2E3A", 11)], "Taegeukgeuk: red-and-blue taegeuk on white field with four trigrams."),
+    ("Kuwait", "Country", "Asia", "Kuwait City", "Kuwaiti dinar (KWD)", "Arabic", "1:2", 29.31, 47.48, [("Emerald Green", "#007A3D", 28), ("Pure White", "#FFFFFF", 28), ("Scarlet Red", "#CE1126", 28), ("Obsidian Black", "#000000", 16)], "Green, white, and red horizontal bands with black hoist trapezoid."),
+    ("Kyrgyzstan", "Country", "Asia", "Bishkek", "Som (KGS)", "Kyrgyz, Russian", "3:5", 41.20, 74.77, [("Scarlet Red", "#E8112D", 82), ("Sunburst Yellow", "#FFEF00", 18)], "Red field with golden 40-ray sun and stylized tunduk lattice."),
+    ("Laos", "Country", "Asia", "Vientiane", "Kip (LAK)", "Lao", "2:3", 19.86, 102.50, [("Scarlet Red", "#CE1126", 25), ("Midnight Navy", "#002868", 50), ("Pure White", "#FFFFFF", 25)], "Red, wider blue, and red horizontal stripes with centered white disc."),
+    ("Latvia", "Country", "Europe", "Riga", "Euro (EUR)", "Latvian", "1:2", 56.88, 24.60, [("Maroon Crimson", "#9E3039", 80), ("Pure White", "#FFFFFF", 20)], "Carmine-white-carmine horizontal bands with narrow central white stripe."),
+    ("Lebanon", "Country", "Asia", "Beirut", "Lebanese pound (LBP)", "Arabic", "2:3", 33.85, 35.86, [("Coral Red", "#ED1C24", 25), ("Pure White", "#FFFFFF", 56), ("Cedar Green", "#00A651", 19)], "Red, wider white, and red horizontal stripes with green cedar tree."),
+    ("Lesotho", "Country", "Africa", "Maseru", "Loti (LSL); South African rand (ZAR)", "Sesotho, English", "2:3", -29.61, 28.23, [("Cobalt Blue", "#00209F", 34), ("Pure White", "#FFFFFF", 33), ("Jade Green", "#009543", 33)], "Blue, white, and green horizontal stripes with black mokorotlo hat."),
+    ("Liberia", "Country", "Africa", "Monrovia", "Liberian dollar (LRD)", "English", "10:19", 6.43, -9.43, [("Liberty Red", "#BF0A30", 46), ("Pure White", "#FFFFFF", 36), ("Liberty Blue", "#002868", 18)], "Eleven red and white stripes with blue canton and single white star."),
+    ("Libya", "Country", "Africa", "Tripoli", "Libyan dinar (LYD)", "Arabic", "1:2", 26.34, 17.23, [("Emerald Green", "#239E46", 46), ("Obsidian Black", "#000000", 24), ("Crimson Red", "#E70013", 24), ("Pure White", "#FFFFFF", 6)], "Red, black, and green horizontal bands with white crescent and star."),
+    ("Liechtenstein", "Country", "Europe", "Vaduz", "Swiss franc (CHF)", "German", "3:5", 47.17, 9.56, [("Cobalt Blue", "#002B7F", 48), ("Scarlet Red", "#CE1126", 46), ("Princely Gold", "#FFD83D", 6)], "Blue and red horizontal halves with gold princely crown in hoist."),
+    ("Lithuania", "Country", "Europe", "Vilnius", "Euro (EUR)", "Lithuanian", "3:5", 55.17, 23.88, [("Amber Gold", "#FDB913", 34), ("Forest Green", "#006A44", 33), ("Crimson Red", "#C1272D", 33)], "Horizontal yellow, green, and red tricolour."),
+    ("Luxembourg", "Country", "Europe", "Luxembourg", "Euro (EUR)", "Luxembourgish, French, German", "3:5", 49.82, 6.13, [("Crimson Red", "#EA1E38", 34), ("Pure White", "#FFFFFF", 33), ("Sky Cerulean", "#51ADDA", 33)], "Horizontal red, white, and light-blue tricolour."),
+    ("Madagascar", "Country", "Africa", "Antananarivo", "Malagasy ariary (MGA)", "Malagasy, French", "2:3", -18.77, 46.87, [("Pure White", "#FFFFFF", 34), ("Coral Red", "#FC3D32", 33), ("Forest Green", "#007E3A", 33)], "White hoist band beside red and green horizontal fly bands."),
+    ("Malawi", "Country", "Africa", "Lilongwe", "Malawian kwacha (MWK)", "English, Chichewa", "2:3", -13.25, 34.30, [("Obsidian Black", "#000000", 34), ("Scarlet Red", "#CE1126", 33), ("Leaf Green", "#339E35", 33)], "Black, red, and green horizontal bands with rising red sun."),
+    ("Malaysia", "Country", "Asia", "Kuala Lumpur", "Malaysian ringgit (MYR)", "Malay", "1:2", 4.21, 101.98, [("Crimson Red", "#CC0001", 44), ("Pure White", "#FFFFFF", 34), ("Deep Navy", "#010066", 16), ("Saffron Yellow", "#FFCC00", 6)], "Jalur Gemilang: 14 red and white stripes with blue canton, crescent, and star."),
+    ("Maldives", "Country", "Asia", "Malé", "Rufiyaa (MVR)", "Dhivehi", "2:3", 3.20, 73.22, [("Carmine Red", "#D21034", 62), ("Forest Green", "#007E3A", 28), ("Pure White", "#FFFFFF", 10)], "Red field with central green rectangle and vertical white crescent."),
+    ("Mali", "Country", "Africa", "Bamako", "West African CFA franc (XOF)", "French", "2:3", 17.57, -4.00, [("Emerald Green", "#14B53A", 34), ("Saffron Yellow", "#FCD116", 33), ("Scarlet Red", "#CE1126", 33)], "Vertical green, gold, and red tricolour."),
+    ("Malta", "Country", "Europe", "Valletta", "Euro (EUR)", "Maltese, English", "2:3", 35.94, 14.38, [("Pure White", "#FFFFFF", 50), ("Crimson Red", "#CF142B", 50)], "White and red vertical halves with George Cross in upper-left canton."),
+    ("Marshall Islands", "Country", "Oceania", "Majuro", "US dollar (USD)", "Marshallese, English", "10:19", 7.13, 171.18, [("Sapphire Blue", "#003893", 72), ("Burnt Orange", "#DD7500", 14), ("Pure White", "#FFFFFF", 14)], "Blue field with orange and white diagonal bands and 24-point star."),
+    ("Mauritania", "Country", "Africa", "Nouakchott", "Ouguiya (MRU)", "Arabic", "2:3", 21.01, -10.94, [("Emerald Green", "#00A95C", 68), ("Golden Yellow", "#FFD100", 12), ("Crimson Red", "#D01C1F", 20)], "Green field with gold crescent and star framed by red top and bottom bars."),
+    ("Mauritius", "Country", "Africa", "Port Louis", "Mauritian rupee (MUR)", "English, French (de facto)", "2:3", -20.35, 57.55, [("Coral Red", "#EA2839", 25), ("Midnight Navy", "#1A206D", 25), ("Sunflower Yellow", "#FFD500", 25), ("Emerald Green", "#00A551", 25)], "Four horizontal stripes of red, blue, yellow, and green."),
+    ("Mexico", "Country", "North America", "Mexico City", "Mexican peso (MXN)", "None federal (Spanish de facto)", "4:7", 23.63, -102.55, [("Aztec Green", "#006847", 34), ("Pure White", "#FFFFFF", 33), ("Scarlet Red", "#CE1126", 33)], "Green, white, and red vertical tricolour with central coat of arms."),
+    ("Micronesia", "Country", "Oceania", "Palikir", "US dollar (USD)", "English", "10:19", 7.43, 150.55, [("Powder Sky Blue", "#75B2DD", 92), ("Pure White", "#FFFFFF", 8)], "Light blue field with four white five-pointed stars in diamond pattern."),
+    ("Moldova", "Country", "Europe", "Chișinău", "Moldovan leu (MDL)", "Romanian", "1:2", 47.41, 28.37, [("Cobalt Blue", "#003DA5", 34), ("Saffron Yellow", "#FFD100", 33), ("Crimson Red", "#CC092F", 33)], "Vertical blue, yellow, and red tricolour with central coat of arms."),
+    ("Monaco", "Country", "Europe", "Monaco", "Euro (EUR)", "French", "4:5", 43.74, 7.42, [("Scarlet Red", "#CE1126", 50), ("Pure White", "#FFFFFF", 50)], "Red and white horizontal bicolour."),
+    ("Mongolia", "Country", "Asia", "Ulaanbaatar", "Tögrög (MNT)", "Mongolian", "1:2", 46.86, 103.85, [("Crimson Red", "#C4272F", 58), ("Royal Blue", "#015197", 30), ("Sunflower Yellow", "#F9CF02", 12)], "Red-blue-red vertical bands with yellow Soyombo symbol on hoist."),
+    ("Montenegro", "Country", "Europe", "Podgorica", "Euro (EUR)", "Montenegrin", "1:2", 42.71, 19.37, [("Crimson Red", "#C40308", 76), ("Antique Gold", "#D3AF37", 24)], "Red field with gold border and double-headed eagle coat of arms."),
+    ("Morocco", "Country", "Africa", "Rabat", "Moroccan dirham (MAD)", "Arabic, Tamazight", "2:3", 31.79, -7.09, [("Morocco Red", "#C1272D", 90), ("Emerald Green", "#006233", 10)], "Red field with centered five-pointed green pentagram outline."),
+    ("Mozambique", "Country", "Africa", "Maputo", "Metical (MZN)", "Portuguese", "2:3", -18.67, 35.53, [("Teal Green", "#007168", 28), ("Obsidian Black", "#000000", 28), ("Lemon Yellow", "#FCE100", 20), ("Scarlet Red", "#D21034", 24)], "Green, black, and yellow horizontal stripes with red triangle and emblem."),
+    ("Myanmar", "Country", "Asia", "Naypyidaw", "Kyat (MMK)", "Burmese", "2:3", 21.92, 95.96, [("Golden Yellow", "#FECB00", 34), ("Leaf Green", "#34B233", 33), ("Coral Red", "#EA2839", 23), ("Pure White", "#FFFFFF", 10)], "Yellow, green, and red horizontal stripes with large central white star."),
+    ("Namibia", "Country", "Africa", "Windhoek", "Namibian dollar (NAD); South African rand (ZAR)", "English", "2:3", -22.96, 18.49, [("Nordic Blue", "#003580", 38), ("Carmine Red", "#D21034", 22), ("Jade Green", "#009543", 32), ("Pure White", "#FFFFFF", 8)], "Blue and green triangles separated by red band fimbriated in white with sun."),
+    ("Nauru", "Country", "Oceania", "Yaren (de facto)", "Australian dollar (AUD)", "Nauruan, English", "1:2", -0.52, 166.93, [("Cobalt Blue", "#002B7F", 84), ("Marigold Gold", "#FFC61E", 8), ("Pure White", "#FFFFFF", 8)], "Royal blue field with thin gold stripe and 12-point white star below."),
+    ("Nepal", "Country", "Asia", "Kathmandu", "Nepalese rupee (NPR)", "Nepali", "4:3", 28.39, 84.12, [("Crimson Red", "#DC143C", 74), ("Cobalt Blue", "#003893", 18), ("Pure White", "#FFFFFF", 8)], "Double-pennant crimson silhouette with blue border, moon, and sun."),
+    ("Netherlands", "Country", "Europe", "Amsterdam (seat of government: The Hague)", "Euro (EUR)", "Dutch", "2:3", 52.13, 5.29, [("Dutch Vermilion", "#AE1C28", 34), ("Pure White", "#FFFFFF", 33), ("Nassau Blue", "#21468B", 33)], "Horizontal red, white, and blue tricolour."),
+    ("New Zealand", "Country", "Oceania", "Wellington", "New Zealand dollar (NZD)", "English, Māori, NZ Sign Language", "1:2", -40.90, 174.89, [("Royal Navy", "#00247D", 76), ("Pure White", "#FFFFFF", 12), ("Crimson Red", "#CC142B", 12)], "Royal blue ensign with Union Jack and four red stars with white borders."),
+    ("Nicaragua", "Country", "North America", "Managua", "Córdoba (NIO)", "Spanish", "3:5", 12.87, -85.21, [("Cobalt Blue", "#0067C6", 64), ("Pure White", "#FFFFFF", 36)], "Blue and white horizontal stripes with central triangle coat of arms."),
+    ("Niger", "Country", "Africa", "Niamey", "West African CFA franc (XOF)", "French", "6:7", 17.61, 8.08, [("Tangerine Orange", "#E05206", 36), ("Pure White", "#FFFFFF", 32), ("Emerald Green", "#0DB02B", 32)], "Orange, white, and green horizontal bands with central orange disc."),
+    ("Nigeria", "Country", "Africa", "Abuja", "Naira (NGN)", "English", "1:2", 9.08, 8.68, [("Jade Green", "#008751", 67), ("Pure White", "#FFFFFF", 33)], "Vertical green-white-green tricolour."),
+    ("North Macedonia", "Country", "Europe", "Skopje", "Denar (MKD)", "Macedonian", "1:2", 41.61, 21.75, [("Crimson Red", "#D20000", 72), ("Lemon Yellow", "#FFE600", 28)], "Red field with central golden sun and eight radiating rays."),
+    ("Norway", "Country", "Europe", "Oslo", "Norwegian krone (NOK)", "Norwegian (Bokmål, Nynorsk)", "8:11", 60.47, 8.47, [("Norwegian Red", "#BA0C2F", 66), ("Midnight Blue", "#00205B", 18), ("Pure White", "#FFFFFF", 16)], "Red field with navy Nordic cross fimbriated in white."),
+    ("Oman", "Country", "Asia", "Muscat", "Omani rial (OMR)", "Arabic", "1:2", 21.47, 55.98, [("Pure White", "#FFFFFF", 34), ("Crimson Red", "#DB161B", 33), ("Forest Green", "#008000", 33)], "White, red, and green horizontal stripes with red hoist band and emblem."),
+    ("Pakistan", "Country", "Asia", "Islamabad", "Pakistani rupee (PKR)", "Urdu, English", "2:3", 30.38, 69.35, [("Pakistan Green", "#01411C", 72), ("Pure White", "#FFFFFF", 28)], "Dark green field with white hoist stripe, crescent, and five-point star."),
+    ("Palau", "Country", "Oceania", "Ngerulmud", "US dollar (USD)", "Palauan, English", "3:5", 7.51, 134.58, [("Cerulean Blue", "#4AADD6", 74), ("Imperial Gold", "#FFDE00", 26)], "Light blue field with slightly hoist-offset golden full moon disc."),
+    ("Palestine", "Country", "Asia", "Jerusalem / Ramallah", "Israeli new shekel (ILS); Jordanian dinar (JOD)", "Arabic", "1:2", 31.95, 35.23, [("Obsidian Black", "#000000", 28), ("Pure White", "#FFFFFF", 28), ("Emerald Green", "#007A3D", 28), ("Scarlet Red", "#CE1126", 16)], "Black, white, and green horizontal stripes with red hoist triangle."),
+    ("Panama", "Country", "North America", "Panama City", "Balboa (PAB); US dollar (USD)", "Spanish", "2:3", 8.54, -80.78, [("Pure White", "#FFFFFF", 50), ("Carmine Red", "#D21034", 25), ("Cobalt Blue", "#005293", 25)], "Quartered white and red/blue panels with blue and red five-point stars."),
+    ("Papua New Guinea", "Country", "Oceania", "Port Moresby", "Kina (PGK)", "English, Tok Pisin, Hiri Motu", "3:4", -6.31, 143.96, [("Obsidian Black", "#000000", 44), ("Scarlet Red", "#CE1126", 44), ("Saffron Yellow", "#FCD116", 8), ("Pure White", "#FFFFFF", 4)], "Diagonally divided black and red field with Raggiana bird and Southern Cross."),
+    ("Paraguay", "Country", "South America", "Asunción", "Guaraní (PYG)", "Spanish, Guaraní", "3:5", -23.44, -58.44, [("Scarlet Red", "#D52B1E", 34), ("Pure White", "#FFFFFF", 33), ("Sapphire Blue", "#0038A8", 33)], "Red, white, and blue horizontal stripes with distinct obverse and reverse seals."),
+    ("Peru", "Country", "South America", "Lima", "Sol (PEN)", "Spanish, Quechua, Aymara", "2:3", -9.19, -75.02, [("Crimson Red", "#D91023", 67), ("Pure White", "#FFFFFF", 33)], "Vertical red-white-red bands."),
+    ("Philippines", "Country", "Asia", "Manila", "Philippine peso (PHP)", "Filipino, English", "1:2", 12.88, 121.77, [("Sapphire Blue", "#0038A8", 40), ("Scarlet Red", "#CE1126", 40), ("Pure White", "#FFFFFF", 14), ("Saffron Yellow", "#FCD116", 6)], "Blue and red horizontal halves with white hoist triangle, sun, and three stars."),
+    ("Poland", "Country", "Europe", "Warsaw", "Złoty (PLN)", "Polish", "5:8", 51.92, 19.15, [("Pure White", "#FFFFFF", 50), ("Crimson Red", "#DC143C", 50)], "Equal horizontal white upper and crimson lower bands."),
+    ("Portugal", "Country", "Europe", "Lisbon", "Euro (EUR)", "Portuguese", "2:3", 39.40, -8.22, [("Forest Green", "#006600", 38), ("Vermilion Red", "#FF0000", 54), ("Amber Gold", "#FFCC00", 8)], "Green hoist and red fly with armillary sphere and Portuguese shield."),
+    ("Qatar", "Country", "Asia", "Doha", "Qatari riyal (QAR)", "Arabic", "11:28", 25.35, 51.18, [("Qatar Maroon", "#8D1B3D", 72), ("Pure White", "#FFFFFF", 28)], "White hoist band with nine-point serrated edge beside maroon field."),
+    ("Romania", "Country", "Europe", "Bucharest", "Romanian leu (RON)", "Romanian", "2:3", 45.94, 24.97, [("Cobalt Blue", "#002B7F", 34), ("Saffron Yellow", "#FCD116", 33), ("Scarlet Red", "#CE1126", 33)], "Vertical blue, gold, and red tricolour."),
+    ("Russia", "Country", "Europe", "Moscow", "Russian ruble (RUB)", "Russian", "2:3", 61.52, 105.32, [("Pure White", "#FFFFFF", 34), ("Sapphire Blue", "#0039A6", 33), ("Scarlet Red", "#D52B1E", 33)], "Horizontal white, blue, and red tricolour."),
+    ("Rwanda", "Country", "Africa", "Kigali", "Rwandan franc (RWF)", "Kinyarwanda, English, French", "2:3", -1.94, 29.87, [("Azure Cyan", "#00A1DE", 50), ("Sunbeam Yellow", "#FAD201", 25), ("Forest Green", "#20603D", 25)], "Blue, yellow, and green horizontal bands with 24-ray golden sun."),
+    ("Saint Kitts and Nevis", "Country", "North America", "Basseterre", "East Caribbean dollar (XCD)", "English", "2:3", 17.36, -62.78, [("Emerald Green", "#009E49", 36), ("Scarlet Red", "#CE1126", 36), ("Obsidian Black", "#000000", 16), ("Saffron Yellow", "#FCD116", 8), ("Pure White", "#FFFFFF", 4)], "Green and red triangles separated by black band with two white stars."),
+    ("Saint Lucia", "Country", "North America", "Castries", "East Caribbean dollar (XCD)", "English", "1:2", 13.91, -60.98, [("Sky Cerulean", "#66CCFF", 74), ("Obsidian Black", "#000000", 14), ("Saffron Yellow", "#FCD116", 12)], "Cerulean blue field with central gold and black-edged white triangle."),
+    ("Saint Vincent and the Grenadines", "Country", "North America", "Kingstown", "East Caribbean dollar (XCD)", "English", "2:3", 12.98, -61.29, [("Cerulean Blue", "#0072C6", 26), ("Saffron Yellow", "#FCD116", 48), ("Emerald Green", "#009E60", 26)], "Blue, gold, and green vertical bands with three green diamonds in V."),
+    ("Samoa", "Country", "Oceania", "Apia", "Tālā (WST)", "Samoan, English", "1:2", -13.76, -172.10, [("Scarlet Red", "#CE1126", 72), ("Cobalt Blue", "#002B7F", 22), ("Pure White", "#FFFFFF", 6)], "Red field with blue canton bearing five white stars of the Southern Cross."),
+    ("San Marino", "Country", "Europe", "San Marino", "Euro (EUR)", "Italian", "3:4", 43.94, 12.46, [("Pure White", "#FFFFFF", 50), ("Sky Cerulean", "#5EB6E4", 50)], "White and light-blue horizontal bands with central coat of arms."),
+    ("São Tomé and Príncipe", "Country", "Africa", "São Tomé", "Dobra (STN)", "Portuguese", "1:2", 0.19, 6.61, [("Emerald Green", "#12AD2B", 26), ("Golden Yellow", "#FFCE00", 50), ("Carmine Red", "#D21034", 20), ("Obsidian Black", "#000000", 4)], "Green, wider yellow, and green stripes with red triangle and two black stars."),
+    ("Saudi Arabia", "Country", "Asia", "Riyadh", "Saudi riyal (SAR)", "Arabic", "2:3", 23.89, 45.08, [("Saudi Green", "#006C35", 86), ("Pure White", "#FFFFFF", 14)], "Green field with white thuluth inscription and horizontal saber below."),
+    ("Senegal", "Country", "Africa", "Dakar", "West African CFA franc (XOF)", "French", "2:3", 14.50, -14.45, [("Emerald Green", "#00853F", 35), ("Lemon Yellow", "#FDEF42", 33), ("Crimson Red", "#E31B23", 32)], "Vertical green, yellow, and red tricolour with centered green star."),
+    ("Serbia", "Country", "Europe", "Belgrade", "Serbian dinar (RSD)", "Serbian", "2:3", 44.02, 21.01, [("Crimson Red", "#C6363C", 34), ("Royal Blue", "#0C4076", 33), ("Pure White", "#FFFFFF", 33)], "Horizontal red, blue, and white tricolour with coat of arms."),
+    ("Seychelles", "Country", "Africa", "Victoria", "Seychellois rupee (SCR)", "Seychellois Creole, English, French", "1:2", -4.68, 55.49, [("Royal Blue", "#003F87", 24), ("Saffron Yellow", "#FCD116", 20), ("Crimson Red", "#D62828", 22), ("Pure White", "#FFFFFF", 16), ("Forest Green", "#007A3D", 18)], "Five radiating bands of blue, yellow, red, white, and green from hoist."),
+    ("Sierra Leone", "Country", "Africa", "Freetown", "Leone (SLE)", "English", "2:3", 8.46, -11.78, [("Emerald Green", "#1EB53A", 34), ("Pure White", "#FFFFFF", 33), ("Cerulean Blue", "#0072C6", 33)], "Horizontal green, white, and light-blue bands."),
+    ("Singapore", "Country", "Asia", "Singapore", "Singapore dollar (SGD)", "Malay, English, Mandarin, Tamil", "2:3", 1.35, 103.82, [("Coral Red", "#EF3340", 50), ("Pure White", "#FFFFFF", 50)], "Red upper and white lower halves with white crescent and five stars."),
+    ("Slovakia", "Country", "Europe", "Bratislava", "Euro (EUR)", "Slovak", "2:3", 48.67, 19.70, [("Pure White", "#FFFFFF", 34), ("Cobalt Blue", "#0B4EA2", 33), ("Coral Red", "#EE1C25", 33)], "White, blue, and red horizontal bands with coat of arms on hoist."),
+    ("Slovenia", "Country", "Europe", "Ljubljana", "Euro (EUR)", "Slovenian", "1:2", 46.15, 14.99, [("Pure White", "#FFFFFF", 34), ("Sapphire Blue", "#005DA4", 33), ("Coral Red", "#ED1C24", 33)], "White, blue, and red horizontal bands with Triglav coat of arms."),
+    ("Solomon Islands", "Country", "Oceania", "Honiara", "Solomon Islands dollar (SBD)", "English", "1:2", -9.65, 160.16, [("Cobalt Blue", "#0051BA", 42), ("Pine Green", "#215B33", 42), ("Saffron Yellow", "#FCD116", 12), ("Pure White", "#FFFFFF", 4)], "Blue and green triangles divided by gold band with five white stars."),
+    ("Somalia", "Country", "Africa", "Mogadishu", "Somali shilling (SOS)", "Somali, Arabic", "2:3", 5.15, 46.20, [("UN Sky Blue", "#4189DD", 88), ("Pure White", "#FFFFFF", 12)], "United Nations blue field with centered five-pointed white star."),
+    ("South Africa", "Country", "Africa", "Pretoria (exec.); Cape Town (leg.); Bloemfontein (jud.)", "South African rand (ZAR)", "12 official languages (incl. Zulu, Xhosa, Afrikaans, English)", "2:3", -30.56, 22.94, [("Proteas Green", "#007749", 30), ("Chilli Red", "#E03C31", 24), ("Royal Navy", "#001489", 24), ("Gold Yellow", "#FFB81C", 10), ("Pure White", "#FFFFFF", 12)], "Converging Y-shaped band uniting green, black, gold, white, red, and blue."),
+    ("South Sudan", "Country", "Africa", "Juba", "South Sudanese pound (SSP)", "English", "1:2", 6.88, 31.31, [("Obsidian Black", "#000000", 28), ("Scarlet Red", "#DA121A", 28), ("Emerald Green", "#0F7A3A", 28), ("Cobalt Blue", "#0F47AF", 16)], "Black, red, and green horizontal bands with blue hoist triangle and gold star."),
+    ("Spain", "Country", "Europe", "Madrid", "Euro (EUR)", "Spanish", "2:3", 40.46, -3.75, [("Spanish Red", "#AA151B", 50), ("Spanish Gold", "#F1BF00", 50)], "Red-yellow-red horizontal bands with coat of arms."),
+    ("Sri Lanka", "Country", "Asia", "Sri Jayawardenepura Kotte", "Sri Lankan rupee (LKR)", "Sinhala, Tamil", "1:2", 7.87, 80.77, [("Maroon Crimson", "#8D153A", 56), ("Amber Gold", "#FFBE29", 18), ("Saffron Orange", "#EB7400", 13), ("Emerald Green", "#00534E", 13)], "Maroon panel with golden lion and sword beside green and orange bands."),
+    ("Sudan", "Country", "Africa", "Khartoum", "Sudanese pound (SDG)", "Arabic, English", "1:2", 12.86, 30.22, [("Carmine Red", "#D21034", 28), ("Pure White", "#FFFFFF", 28), ("Obsidian Black", "#000000", 28), ("Forest Green", "#007229", 16)], "Red, white, and black horizontal stripes with green hoist triangle."),
+    ("Suriname", "Country", "South America", "Paramaribo", "Surinamese dollar (SRD)", "Dutch", "2:3", 3.92, -56.03, [("Leaf Green", "#377E3F", 24), ("Pure White", "#FFFFFF", 16), ("Crimson Red", "#B40A2D", 50), ("Amber Gold", "#ECC81D", 10)], "Green, white, wider red, white, and green stripes with central gold star."),
+    ("Sweden", "Country", "Europe", "Stockholm", "Swedish krona (SEK)", "Swedish", "5:8", 60.13, 18.64, [("Swedish Blue", "#005293", 68), ("Swedish Gold", "#FECB00", 32)], "Nordic cross shifted toward the hoist on blue field."),
+    ("Switzerland", "Country", "Europe", "Bern (de facto)", "Swiss franc (CHF)", "German, French, Italian, Romansh", "1:1", 46.82, 8.23, [("Swiss Red", "#D52B1E", 76), ("Pure White", "#FFFFFF", 24)], "Square red field with centered white Greek cross."),
+    ("Syria", "Country", "Asia", "Damascus", "Syrian pound (SYP)", "Arabic", "2:3", 34.80, 38.99, [("Emerald Green", "#007A3D", 34), ("Pure White", "#FFFFFF", 33), ("Obsidian Black", "#000000", 33)], "Green, white, and black horizontal bands with three red stars."),
+    ("Tajikistan", "Country", "Asia", "Dushanbe", "Somoni (TJS)", "Tajik", "1:2", 38.86, 71.28, [("Crimson Red", "#CC0000", 34), ("Pure White", "#FFFFFF", 42), ("Forest Green", "#006600", 24)], "Red, wider white, and green horizontal stripes with crown and seven stars."),
+    ("Tanzania", "Country", "Africa", "Dodoma", "Tanzanian shilling (TZS)", "Swahili, English", "2:3", -6.37, 34.89, [("Emerald Green", "#1EB53A", 42), ("Sky Blue", "#00A3DD", 42), ("Obsidian Black", "#000000", 10), ("Saffron Yellow", "#FCD116", 6)], "Green and sky-blue triangles divided by black band fimbriated in gold."),
+    ("Thailand", "Country", "Asia", "Bangkok", "Baht (THB)", "Thai", "2:3", 15.87, 100.99, [("Thai Navy", "#2D2A4A", 42), ("Thai Red", "#A51931", 34), ("Pure White", "#FFFFFF", 24)], "Trairanga: five horizontal stripes of red, white, wider blue, white, red."),
+    ("Timor-Leste", "Country", "Asia", "Dili", "US dollar (USD)", "Tetum, Portuguese", "1:2", -8.87, 125.73, [("Scarlet Red", "#DA291C", 64), ("Marigold Gold", "#FFC72C", 16), ("Obsidian Black", "#000000", 14), ("Pure White", "#FFFFFF", 6)], "Red field with black and yellow hoist triangles and white star."),
+    ("Togo", "Country", "Africa", "Lomé", "West African CFA franc (XOF)", "French", "2:3", 8.62, 0.82, [("Forest Green", "#006A4E", 42), ("Golden Yellow", "#FFCE00", 30), ("Carmine Red", "#D21034", 20), ("Pure White", "#FFFFFF", 8)], "Five green and yellow horizontal stripes with red canton and white star."),
+    ("Tonga", "Country", "Oceania", "Nukuʻalofa", "Paʻanga (TOP)", "Tongan, English", "1:2", -21.18, -175.20, [("Crimson Red", "#C10000", 76), ("Pure White", "#FFFFFF", 24)], "Red field with white canton bearing a red cross."),
+    ("Trinidad and Tobago", "Country", "North America", "Port of Spain", "Trinidad and Tobago dollar (TTD)", "English", "3:5", 10.69, -61.22, [("Crimson Red", "#DA1A35", 66), ("Pure White", "#FFFFFF", 10), ("Obsidian Black", "#000000", 24)], "Red field with white-bordered black diagonal band from upper hoist."),
+    ("Tunisia", "Country", "Africa", "Tunis", "Tunisian dinar (TND)", "Arabic", "2:3", 33.89, 9.54, [("Tunisian Red", "#E70013", 72), ("Pure White", "#FFFFFF", 28)], "Red field with central white disc containing red crescent and star."),
+    ("Turkey", "Country", "Asia", "Ankara", "Turkish lira (TRY)", "Turkish", "2:3", 38.96, 35.24, [("Turkish Red", "#E30A17", 82), ("Pure White", "#FFFFFF", 18)], "Ay Yıldız: red field with white crescent and five-pointed star."),
+    ("Turkmenistan", "Country", "Asia", "Ashgabat", "Manat (TMT)", "Turkmen", "2:3", 38.97, 59.56, [("Emerald Green", "#00843D", 76), ("Carmine Red", "#D22630", 16), ("Pure White", "#FFFFFF", 8)], "Green field with red vertical stripe, five carpet guls, crescent, and stars."),
+    ("Tuvalu", "Country", "Oceania", "Funafuti", "Australian dollar (AUD); Tuvaluan dollar", "Tuvaluan, English", "1:2", -7.11, 177.65, [("Sky Cerulean", "#5B92E5", 68), ("Pure White", "#FFFFFF", 18), ("Golden Yellow", "#FFCE00", 14)], "Light blue ensign with Union Jack and nine gold stars."),
+    ("Uganda", "Country", "Africa", "Kampala", "Ugandan shilling (UGX)", "English, Swahili", "2:3", 1.37, 32.29, [("Obsidian Black", "#000000", 34), ("Lemon Gold", "#FCDC04", 33), ("Crimson Red", "#D90000", 33)], "Six black, gold, and red horizontal stripes with central crested crane."),
+    ("Ukraine", "Country", "Europe", "Kyiv", "Hryvnia (UAH)", "Ukrainian", "2:3", 48.38, 31.17, [("Ukraine Blue", "#0057B7", 50), ("Ukraine Gold", "#FFD700", 50)], "Equal horizontal blue upper and yellow lower bands."),
+    ("United Arab Emirates", "Country", "Asia", "Abu Dhabi", "UAE dirham (AED)", "Arabic", "1:2", 23.42, 53.85, [("Emerald Green", "#00732F", 26), ("Pure White", "#FFFFFF", 26), ("Obsidian Black", "#000000", 26), ("Scarlet Red", "#CE1126", 22)], "Green, white, and black horizontal stripes with red hoist bar."),
+    ("United Kingdom", "Country", "Europe", "London", "Pound sterling (GBP)", "English (de facto; Welsh, Gaelic regional)", "1:2", 55.38, -3.44, [("Royal Navy", "#012169", 52), ("Pure White", "#FFFFFF", 28), ("Union Red", "#C8102E", 20)], "Union Jack combining crosses of St. George, St. Andrew, and St. Patrick."),
+    ("United States", "Country", "North America", "Washington, D.C.", "US dollar (USD)", "None federal (English de facto)", "10:19", 37.09, -95.71, [("Old Glory Red", "#B22234", 44), ("Old Glory Blue", "#3C3B6E", 24), ("Pure White", "#FFFFFF", 32)], "Thirteen red and white stripes with blue canton and fifty white stars."),
+    ("Uruguay", "Country", "South America", "Montevideo", "Uruguayan peso (UYU)", "Spanish", "2:3", -32.52, -55.77, [("Pure White", "#FFFFFF", 54), ("Sapphire Blue", "#0038A8", 40), ("Saffron Yellow", "#FCD116", 6)], "Nine white and blue horizontal stripes with Sun of May in white canton."),
+    ("Uzbekistan", "Country", "Asia", "Tashkent", "Uzbekistani soʻm (UZS)", "Uzbek", "1:2", 41.38, 64.59, [("Turquoise Cyan", "#0099B5", 34), ("Pure White", "#FFFFFF", 33), ("Emerald Green", "#1EB53A", 33)], "Blue, white, and green horizontal bands with red fimbriations, crescent, and stars."),
+    ("Vanuatu", "Country", "Oceania", "Port Vila", "Vatu (VUV)", "Bislama, English, French", "3:5", -15.38, 166.96, [("Carmine Red", "#D21034", 42), ("Jade Green", "#009543", 42), ("Obsidian Black", "#000000", 10), ("Saffron Yellow", "#FCD116", 6)], "Red and green panels separated by black-edged yellow Y with boar tusk."),
+    ("Venezuela", "Country", "South America", "Caracas", "Bolívar (VES)", "Spanish", "2:3", 6.42, -66.59, [("Lemon Yellow", "#FCE116", 34), ("Sapphire Blue", "#0033A0", 33), ("Coral Red", "#EF3340", 33)], "Yellow, blue, and red horizontal bands with arc of eight white stars."),
+    ("Vietnam", "Country", "Asia", "Hanoi", "Đồng (VND)", "Vietnamese", "2:3", 14.06, 108.28, [("Vietnam Red", "#DA251D", 84), ("Star Yellow", "#FFFF00", 16)], "Red field with centered five-pointed golden star."),
+    ("Yemen", "Country", "Asia", "Sana'a", "Yemeni rial (YER)", "Arabic", "2:3", 15.55, 48.52, [("Scarlet Red", "#CE1126", 34), ("Pure White", "#FFFFFF", 33), ("Obsidian Black", "#000000", 33)], "Horizontal red, white, and black tricolour."),
+    ("Zambia", "Country", "Africa", "Lusaka", "Zambian kwacha (ZMW)", "English", "2:3", -13.13, 27.85, [("Leaf Green", "#198A00", 72), ("Vermilion Red", "#DE2010", 10), ("Obsidian Black", "#000000", 9), ("Amber Orange", "#EF7D00", 9)], "Green field with red, black, and orange vertical stripes and fish eagle."),
+    ("Zimbabwe", "Country", "Africa", "Harare", "Zimbabwe gold (ZWG)", "16 official languages (incl. English, Shona, Ndebele)", "1:2", -19.02, 29.15, [("Deep Green", "#006400", 36), ("Golden Yellow", "#FFD200", 18), ("Crimson Red", "#D40000", 18), ("Obsidian Black", "#000000", 18), ("Pure White", "#FFFFFF", 10)], "Seven green, gold, red, and black stripes with white triangle and Zimbabwe bird."),
+    ("Scotland", "Subnational", "Europe", "Edinburgh", "Pound sterling (GBP)", "English, Scots, Scottish Gaelic", "3:5", 56.49, -4.20, [("Saltire Blue", "#005EB8", 74), ("Pure White", "#FFFFFF", 26)], "Saltire diagonal white cross on azure field."),
+    ("Bavaria", "Subnational", "Europe", "Munich", "Euro (EUR)", "German", "3:5", 48.79, 11.49, [("Pure White", "#FFFFFF", 50), ("Bavarian Sky Blue", "#00AEEF", 50)], "White and light-blue horizontal bands."),
+    ("California", "Subnational", "North America", "Sacramento", "US dollar (USD)", "English", "2:3", 36.78, -119.42, [("Pure White", "#FFFFFF", 72), ("Crimson Red", "#B71234", 18), ("Grizzly Brown", "#6E472B", 10)], "White field with grizzly bear, red star, and bottom stripe."),
+    ("Texas", "Subnational", "North America", "Austin", "US dollar (USD)", "English", "2:3", 31.97, -99.90, [("Lone Star Blue", "#002868", 38), ("Lone Star Red", "#BF0A30", 32), ("Pure White", "#FFFFFF", 30)], "Blue hoist bar with white star beside white and red stripes."),
+    ("Catalonia", "Subnational", "Europe", "Barcelona", "Euro (EUR)", "Catalan, Spanish, Occitan", "2:3", 41.59, 1.52, [("Canary Yellow", "#FCDD09", 56), ("Scarlet Red", "#DA121A", 44)], "Senyera gold field with four horizontal red stripes."),
+    ("Quebec (Patriote)", "Subnational", "North America", "Quebec City", "Canadian dollar (CAD)", "French", "2:3", 52.94, -73.55, [("Emerald Green", "#009A49", 34), ("Pure White", "#FFFFFF", 33), ("Crimson Red", "#E4002B", 33)], "1837–1838 green, white, and red horizontal banner."),
+    ("Greenland", "Territory", "North America", "Nuuk", "Danish krone (DKK)", "Kalaallisut", "2:3", 71.71, -42.60, [("Pure White", "#FFFFFF", 50), ("Greenland Red", "#D00C33", 50)], "White and red horizontal bands with offset two-tone circle."),
+    ("Faroe Islands", "Territory", "Europe", "Tórshavn", "Faroese króna; Danish krone (DKK)", "Faroese, Danish", "8:11", 61.89, -6.91, [("Pure White", "#FFFFFF", 68), ("Faroese Blue", "#0065BD", 18), ("Faroese Red", "#ED2939", 14)], "White field with blue cross and red inner cross."),
+    ("Puerto Rico", "Territory", "North America", "San Juan", "US dollar (USD)", "Spanish, English", "2:3", 18.22, -66.59, [("Vermilion Red", "#ED0000", 46), ("Pure White", "#FFFFFF", 34), ("Royal Blue", "#0050A0", 20)], "Red and white stripes with blue hoist triangle and star."),
+    ("Kingdom of Prussia (1892)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, [("Obsidian Black", "#000000", 54), ("Pure White", "#FFFFFF", 46)], "Black-white-black horizontal stripes with Prussian eagle."),
+    ("Gran Colombia", "Historical", "South America", "Bogotá", "Peso / Real (historical)", "Spanish", "2:3", 4.71, -74.07, [("Saffron Yellow", "#FCD116", 50), ("Sapphire Blue", "#003893", 25), ("Scarlet Red", "#CE1126", 25)], "1819–1831 yellow, blue, and red horizontal tricolour."),
+    ("German Empire (1871–1918)", "Historical", "Europe", "Berlin", "Goldmark (historical)", "German", "2:3", 52.52, 13.40, [("Obsidian Black", "#000000", 34), ("Pure White", "#FFFFFF", 33), ("Imperial Red", "#D00C33", 33)], "Black, white, and red horizontal tricolour."),
+    ("Red Ensign", "Maritime", "Europe", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "1:2", 51.50, -0.12, [("Ensign Red", "#C8102E", 76), ("Pure White", "#FFFFFF", 12), ("Royal Navy", "#012169", 12)], "Red maritime ensign with canton flag."),
+    ("White Ensign", "Maritime", "Europe", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "N/A (Maritime ensign)", "1:2", 50.80, -1.11, [("Pure White", "#FFFFFF", 68), ("St. George Red", "#C8102E", 20), ("Royal Navy", "#012169", 12)], "St. George cross with Union Jack in canton."),
+    ("European Union", "Organization", "Europe", "Brussels (seat)", "Euro (EUR) across eurozone members", "24 official EU languages", "2:3", 50.85, 4.35, [("EU Cobalt", "#003399", 86), ("EU Gold", "#FFCC00", 14)], "Circle of twelve gold five-pointed stars on blue field."),
+    ("United Nations", "Organization", "Global", "New York (HQ)", "UN administrative budget (USD)", "Arabic, Chinese, English, French, Russian, Spanish", "2:3", 40.75, -73.97, [("UN Cerulean", "#4B92DB", 82), ("Pure White", "#FFFFFF", 18)], "UN blue field with white polar map and olive branches."),
+    ("NATO", "Organization", "Global", "Brussels (HQ)", "NATO common funded (EUR)", "English, French", "2:3", 50.88, 4.42, [("NATO Blue", "#004990", 84), ("Pure White", "#FFFFFF", 16)], "Dark blue field with white four-point compass star and ring."),
 ]
+
+CAT_NORM = {
+    "country": "Country",
+    "countries": "Country",
+    "sovereign": "Country",
+    "subnational": "Subnational",
+    "state": "Subnational",
+    "region": "Subnational",
+    "province": "Subnational",
+    "historical": "Historical",
+    "history": "Historical",
+    "territory": "Territory",
+    "territories": "Territory",
+    "dependency": "Territory",
+    "maritime": "Maritime",
+    "ensign": "Maritime",
+    "organization": "Organization",
+    "organisation": "Organization",
+    "international": "Organization",
+}
 
 def infer_subsets(name, region, sym, cat):
     subs = []
@@ -252,37 +273,15 @@ def infer_subsets(name, region, sym, cat):
         subs.append("Island")
     return list(dict.fromkeys(subs or [region or "Global"]))
 
-def unpack_flag_row(row, idx):
-    t = list(row) if isinstance(row, (list, tuple)) else []
-    name = str(t[0] if len(t) > 0 else f"Flag {idx}").strip()
-    cat = str(t[1] if len(t) > 1 else "Country").strip()
-    reg = str(t[2] if len(t) > 2 else "Europe").strip()
-    cap = str(t[3] if len(t) > 3 else "Unconfirmed across sources").strip()
-    cur = str(t[4] if len(t) > 4 else "Unconfirmed across sources").strip()
-    lang = str(t[5] if len(t) > 5 else "Unconfirmed across sources").strip()
-    ratio = str(t[6] if len(t) > 6 else "2:3").strip()
-    try:
-        lat = float(t[7]) if len(t) > 7 else 20.0
-    except Exception:
-        lat = 20.0
-    try:
-        lon = float(t[8]) if len(t) > 8 else 10.0
-    except Exception:
-        lon = 10.0
-    h1 = str(t[9] if len(t) > 9 and t[9] else "#002B7F").strip()
-    h2 = str(t[10] if len(t) > 10 and t[10] else "#FCD116").strip()
-    h3 = str(t[11] if len(t) > 11 and t[11] else "#CE1126").strip()
-    sym = str(t[12] if len(t) > 12 and t[12] else "Flag emblem and color field.").strip()
-    return name, cat, reg, cap, cur, lang, ratio, lat, lon, h1, h2, h3, sym
-
 entries = []
 seen = set()
 for idx, row in enumerate(RAW_FLAGS, start=1):
-    name, cat, reg, cap, cur, lang, ratio, lat, lon, h1, h2, h3, sym = unpack_flag_row(row, idx)
-    k = name.lower()
+    name, cat, reg, cap, cur, lang, ratio, lat, lon, col_list, sym = row
+    k = name.strip().lower()
     if not name or k in seen:
         continue
     seen.add(k)
+    cols = [{"hue": str(c_name), "hex": str(c_hex), "pct": int(c_pct)} for c_name, c_hex, c_pct in col_list]
     entries.append({
         "id": idx,
         "name": name,
@@ -292,14 +291,10 @@ for idx, row in enumerate(RAW_FLAGS, start=1):
         "currency": cur,
         "languages": lang,
         "ratio": ratio,
-        "lat": lat,
-        "lon": lon,
+        "lat": float(lat),
+        "lon": float(lon),
         "subsets": infer_subsets(name, reg, sym, cat),
-        "colors": [
-            {"hue": "Primary", "hex": h1, "pct": 52},
-            {"hue": "Secondary", "hex": h2, "pct": 30},
-            {"hue": "Accent", "hex": h3, "pct": 18},
-        ],
+        "colors": cols,
         "symbol": sym,
         "sources": "Wikipedia • Wikimedia Commons • CIA World Factbook • Government / UN records (multi-source confirmed)"
     })
@@ -312,12 +307,13 @@ if pack_path.exists():
             if not isinstance(it, dict):
                 continue
             nm = str(it.get("name") or "").strip()
-            if not nm or "Banner #" in nm or nm.lower() in seen:
+            if not nm or nm.lower() in seen:
                 continue
             seen.add(nm.lower())
             reg = str(it.get("region") or it.get("continent") or "Europe").strip()
-            cat = str(it.get("category") or "Country").strip()
-            sym = str(it.get("symbol") or "Flag color composition.").strip()
+            raw_cat = str(it.get("category") or "Country").strip()
+            cat = CAT_NORM.get(raw_cat.lower(), raw_cat.title() if raw_cat else "Country")
+            sym = str(it.get("symbol") or it.get("description") or "Flag color composition.").strip()
             subs = it.get("subsets") if isinstance(it.get("subsets"), list) and it.get("subsets") else infer_subsets(nm, reg, sym, cat)
             raw_cols = it.get("colors") or []
             cols = [
@@ -327,7 +323,7 @@ if pack_path.exists():
                     "pct": max(1, int(c.get("pct") or c.get("percentage") or 25)),
                 }
                 for c in raw_cols if isinstance(c, dict)
-            ] or [{"hue": "Primary", "hex": "#38BDF8", "pct": 100}]
+            ] or [{"hue": "Cerulean Blue", "hex": "#38BDF8", "pct": 100}]
             entries.append({
                 "id": it.get("id", idx),
                 "name": nm,
@@ -335,7 +331,7 @@ if pack_path.exists():
                 "region": reg,
                 "capital": str(it.get("capital") or "Unconfirmed across sources"),
                 "currency": str(it.get("currency") or "Unconfirmed across sources"),
-                "languages": str(it.get("languages") or "Unconfirmed across sources"),
+                "languages": str(it.get("languages") or it.get("language") or "Unconfirmed across sources"),
                 "ratio": str(it.get("ratio") or "2:3"),
                 "lat": float(it.get("lat") or 20.0),
                 "lon": float(it.get("lon") or 10.0),
@@ -344,8 +340,8 @@ if pack_path.exists():
                 "symbol": sym,
                 "sources": "Wikipedia • Wikimedia Commons • CIA World Factbook (multi-source check)"
             })
-    except Exception:
-        pass
+    except Exception as e:
+        print("Pack load warning:", e)
 
 entries.sort(key=lambda x: x["name"].lower())
 dataset_json = json.dumps(entries, ensure_ascii=False)
@@ -432,13 +428,13 @@ html = """<!DOCTYPE html>
       width: min(64vw, 272px); height: min(64vw, 272px); flex-shrink: 0;
       filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.5));
     }
-    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-height: 44px; overflow-y: auto; }
+    .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-height: 48px; overflow-y: auto; }
     .leg-pill {
       height: 22px; padding: 0 8px; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--panel-2); font-size: 10.5px; font-weight: 600;
-      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+      background: var(--panel-2); font-size: 10px; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
     }
-    .swatch { width: 8px; height: 8px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.35); flex-shrink: 0; }
+    .swatch { width: 9px; height: 9px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.45); flex-shrink: 0; }
 
     .choice-btn {
       min-height: 66px; max-height: 75px; padding: 6px 8px; border-radius: 12px;
@@ -640,7 +636,6 @@ html = """<!DOCTYPE html>
       </div>
     </div>
 
-    <!-- Single unified Categories menu section with search & sort -->
     <div class="dd-box">
       <button class="dd-trigger" data-dd="ddCat">
         <span>🏳 Categories: <span id="lblCat">All</span></span><span>▾</span>
@@ -750,7 +745,7 @@ html = """<!DOCTYPE html>
         <input id="bldRatio" class="field-input" placeholder="Ratio (e.g. 2:3)" />
       </div>
       <input id="bldSubsets" class="field-input" placeholder="Subsets (e.g. Tricolour, Europe)" />
-      <input id="bldColors" class="field-input" placeholder="Colors (Blue:#002B7F:50, Red:#CE1126:50)" />
+      <input id="bldColors" class="field-input" placeholder="Colors (Cobalt Blue:#002B7F:50, Scarlet Red:#CE1126:50)" />
       <input id="bldSymbol" class="field-input" placeholder="Symbol & Notes" />
       <button id="bldSaveBtn" class="action-btn">+ Add Flag</button>
     </div>
@@ -787,13 +782,61 @@ html = """<!DOCTYPE html>
       [[-12,131],[-18,122],[-26,113],[-35,115],[-38,146],[-28,153],[-15,145]]
     ];
 
+    function sanitizeHex(hex) {
+      const s = String(hex || "").trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(s)) return s.toUpperCase();
+      if (/^#[0-9a-fA-F]{3}$/.test(s)) {
+        return ("#" + s[1] + s[1] + s[2] + s[2] + s[3] + s[3]).toUpperCase();
+      }
+      return "#38BDF8";
+    }
+
+    function exactColorLabel(rawHue, hex) {
+      const cleanHex = sanitizeHex(hex);
+      const h = String(rawHue || "").trim();
+      const generic = !h || /^(primary|secondary|accent|color|colour|main|base|hue\s*\d*)$/i.test(h);
+      if (!generic) return `${h} (${cleanHex})`;
+
+      const r = parseInt(cleanHex.slice(1, 3), 16) / 255;
+      const g = parseInt(cleanHex.slice(3, 5), 16) / 255;
+      const b = parseInt(cleanHex.slice(5, 7), 16) / 255;
+      const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min;
+      const l = (max + min) / 2;
+      const s = d === 0 ? 0 : d / (1 - Math.abs(2 * l - 1));
+      let deg = 0;
+      if (d !== 0) {
+        if (max === r) deg = ((g - b) / d + (g < b ? 6 : 0)) * 60;
+        else if (max === g) deg = ((b - r) / d + 2) * 60;
+        else deg = ((r - g) / d + 4) * 60;
+      }
+
+      let name = "Slate Grey";
+      if (l >= 0.94 && s <= 0.12) name = "Pure White";
+      else if (l <= 0.08) name = "Obsidian Black";
+      else if (s <= 0.14) name = l > 0.65 ? "Light Silver Grey" : l > 0.35 ? "Medium Slate Grey" : "Charcoal Grey";
+      else if (deg < 15 || deg >= 345) name = l < 0.35 ? "Burgundy Crimson" : l > 0.65 ? "Rose Coral" : "Scarlet Crimson";
+      else if (deg < 40) name = l < 0.35 ? "Russet Brown" : l > 0.65 ? "Apricot Peach" : "Tangerine Amber";
+      else if (deg < 65) name = l < 0.35 ? "Olive Ochre" : l > 0.65 ? "Canary Lemon" : "Saffron Gold";
+      else if (deg < 165) name = l < 0.35 ? "Forest Emerald" : l > 0.65 ? "Mint Jade" : "Emerald Green";
+      else if (deg < 200) name = l < 0.35 ? "Deep Teal" : l > 0.65 ? "Ice Cyan" : "Turquoise Cyan";
+      else if (deg < 255) name = l < 0.35 ? "Royal Navy" : l > 0.65 ? "Sky Cerulean" : "Cobalt Blue";
+      else if (deg < 290) name = l < 0.35 ? "Deep Indigo" : l > 0.65 ? "Lilac Violet" : "Imperial Violet";
+      else name = l < 0.35 ? "Plum Wine" : l > 0.65 ? "Blush Magenta" : "Crimson Magenta";
+
+      return `${name} (${cleanHex})`;
+    }
+
     function normalizeColors(rawColors) {
-      const list = Array.isArray(rawColors) && rawColors.length ? rawColors : [{ hue: "Primary", hex: "#38BDF8", pct: 100 }];
-      const parsed = list.map((c) => ({
-        hue: String(c.hue || c.name || "Color").trim(),
-        hex: String(c.hex || "#38BDF8").trim(),
-        pct: Math.max(1, Number(c.pct) || 1)
-      }));
+      const list = Array.isArray(rawColors) && rawColors.length ? rawColors : [{ hue: "Sky Cerulean", hex: "#38BDF8", pct: 100 }];
+      const parsed = list.map((c) => {
+        const hex = sanitizeHex(c.hex);
+        return {
+          hue: String(c.hue || c.name || "").trim(),
+          hex,
+          label: exactColorLabel(c.hue || c.name, hex),
+          pct: Math.max(1, Number(c.pct) || 1)
+        };
+      });
       const sum = parsed.reduce((a, b) => a + b.pct, 0) || 100;
       let acc = 0;
       return parsed.map((c, idx) => {
@@ -838,10 +881,11 @@ html = """<!DOCTYPE html>
 
     const state = {
       mode: "choice", category: "ALL", subset: "ALL",
-      catSort: "alpha", // "alpha" | "count"
-      visualTimer: false, // Always starts in unlimited time mode
+      catSort: "alpha",
+      visualTimer: false,
       revealPct: false, strictPool: true,
       score: stats.totalScore || 0, streak: 0,
+      recentTargetIds: [],
       history: [], histIndex: -1,
       toastTimer: null, autoAdvanceTimer: null, visualTimerId: null, visualProgress: 100,
       globeLat: 45.94, globeLon: 24.97, globeLabel: "Romania",
@@ -877,7 +921,9 @@ html = """<!DOCTYPE html>
       const counts = { ALL: DATASET.length };
       DATASET.forEach((d) => { counts[d.category] = (counts[d.category] || 0) + 1; });
 
-      let keys = Object.keys(CATEGORY_META).filter((k) => {
+      const allCats = new Set([...Object.keys(CATEGORY_META), ...DATASET.map((d) => d.category)]);
+      let keys = Array.from(allCats).filter((k) => {
+        if (!CATEGORY_META[k]) CATEGORY_META[k] = { icon: "🏳", label: k };
         if (!q) return true;
         const m = CATEGORY_META[k];
         return m.label.toLowerCase().includes(q) || k.toLowerCase().includes(q);
@@ -901,6 +947,7 @@ html = """<!DOCTYPE html>
         btn.innerHTML = `<span>${m.icon} ${m.label}</span><span class="dd-count">${counts[k] || 0}</span>`;
         btn.addEventListener("click", () => {
           state.category = k;
+          state.recentTargetIds = [];
           state.history = [];
           closeAll();
           nextRound();
@@ -919,6 +966,29 @@ html = """<!DOCTYPE html>
       return DATASET;
     }
 
+    // Fair non-repeat window: up to 25 rounds on large pools, scaled fairly on smaller subsets
+    function fairCooldownSize(poolLen) {
+      if (poolLen <= 1) return 0;
+      if (poolLen >= 38) return 25;
+      if (poolLen >= 25) return 20;
+      return Math.max(1, Math.min(poolLen - 1, Math.floor((poolLen - 1) * 0.7)));
+    }
+
+    function pickTarget(pool) {
+      if (!pool.length) return null;
+      const cooldown = fairCooldownSize(pool.length);
+      const blocked = new Set(state.recentTargetIds.slice(-cooldown));
+      let candidates = pool.filter((item) => !blocked.has(item.id));
+      if (!candidates.length) {
+        const lastId = state.recentTargetIds[state.recentTargetIds.length - 1];
+        candidates = pool.length > 1 ? pool.filter((item) => item.id !== lastId) : pool;
+      }
+      const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+      state.recentTargetIds.push(chosen.id);
+      if (state.recentTargetIds.length > 40) state.recentTargetIds.shift();
+      return chosen;
+    }
+
     function pickDistractors(pool, targetId, n) {
       const candidates = pool.filter((x) => x.id !== targetId);
       const src = candidates.length >= n ? candidates : DATASET.filter((x) => x.id !== targetId);
@@ -932,8 +1002,8 @@ html = """<!DOCTYPE html>
 
     function createRound() {
       const pool = filteredPool();
-      if (!pool.length) return null;
-      const target = pool[Math.floor(Math.random() * pool.length)];
+      const target = pickTarget(pool);
+      if (!target) return null;
       const choices = [...pickDistractors(pool, target.id, 3), target];
       for (let i = choices.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -957,6 +1027,7 @@ html = """<!DOCTYPE html>
       let angle = -90;
 
       round.target.colors.forEach((c, idx) => {
+        const exactHex = sanitizeHex(c.hex);
         const sweep = (c.pct / 100) * 360;
         const end = angle + sweep;
         const x1 = r * Math.cos((angle * Math.PI) / 180);
@@ -972,7 +1043,7 @@ html = """<!DOCTYPE html>
           path.setAttribute("d", `M 0 0 L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${largeArc} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`);
         }
         const blindPalette = ["#334155", "#475569", "#1e293b", "#64748b"];
-        path.setAttribute("fill", blind ? blindPalette[idx % blindPalette.length] : c.hex);
+        path.setAttribute("fill", blind ? blindPalette[idx % blindPalette.length] : exactHex);
         path.setAttribute("stroke", "#070d19");
         path.setAttribute("stroke-width", "2");
         svg.appendChild(path);
@@ -982,14 +1053,15 @@ html = """<!DOCTYPE html>
       const legend = $("legend");
       legend.innerHTML = "";
       round.target.colors.forEach((c, idx) => {
+        const exactHex = sanitizeHex(c.hex);
         const pill = document.createElement("span");
         pill.className = "leg-pill";
         const dot = document.createElement("span");
         dot.className = "swatch";
-        dot.style.background = blind ? "#64748b" : c.hex;
+        dot.style.backgroundColor = blind ? "#64748b" : exactHex;
         pill.appendChild(dot);
-        const label = blind ? `#${idx + 1}` : c.hue;
-        pill.appendChild(document.createTextNode(showPct ? `${label} ${c.pct}%` : label));
+        const label = blind ? `Slice #${idx + 1}` : exactColorLabel(c.hue, exactHex);
+        pill.appendChild(document.createTextNode(showPct ? `${label} • ${c.pct}%` : label));
         legend.appendChild(pill);
       });
     }
@@ -1164,6 +1236,7 @@ html = """<!DOCTYPE html>
     function setMode(m, announce = true) {
       clearAutoAdvance();
       state.mode = m;
+      state.recentTargetIds = [];
       state.history = [];
       nextRound();
       if (announce) {
@@ -1190,19 +1263,18 @@ html = """<!DOCTYPE html>
       if (kind === "symbol") showToast(`✦ ${round.target.symbol}`, "info", 2600);
       if (kind === "pct") {
         renderChartAndLegend(round);
-        showToast(`% ${round.target.colors.map((c) => `${c.hue} ${c.pct}%`).join(" • ")}`, "info", 2600);
+        showToast(`% ${round.target.colors.map((c) => `${exactColorLabel(c.hue, c.hex)} ${c.pct}%`).join(" • ")}`, "info", 2800);
       }
       if (kind === "letter") showToast(`🔤 ${round.target.name[0].toUpperCase()}...`, "info", 2000);
     }
 
-    // 3D Globe: slower rotation, swipe/drag to spin, tap to stop/resume, flashing flag-color indicator
     function focusGlobe(entry) {
       if (!entry) return;
       state.globeLat = entry.lat;
       state.globeLon = entry.lon;
       state.globeLabel = entry.name;
-      const pal = entry.colors.map((c) => c.hex).filter(Boolean);
-      state.globeColors = pal.length ? pal : ["#facc15", "#38bdf8", "#f43f5e"];
+      const pal = entry.colors.map((c) => sanitizeHex(c.hex)).filter(Boolean);
+      state.globeColors = pal.length ? pal : ["#FACC15", "#38BDF8", "#F43F5E"];
       state.targetYaw = -entry.lon * Math.PI / 180;
       $("globeCountryName").textContent = `${entry.name} (${entry.region})`;
       const latS = `${Math.abs(entry.lat).toFixed(1)}°${entry.lat >= 0 ? "N" : "S"}`;
@@ -1345,10 +1417,9 @@ html = """<!DOCTYPE html>
           ctx.stroke();
         });
 
-        // Flashing indicator cycling through the selected flag's own colors
         const pt = projectGlobe(state.globeLat, state.globeLon, cx, cy, radius, state.rotYaw, state.rotPitch);
         if (pt.z > -radius * 0.2) {
-          const pal = state.globeColors.length ? state.globeColors : ["#facc15"];
+          const pal = state.globeColors.length ? state.globeColors : ["#FACC15"];
           const colorIdx = Math.floor(now / 380) % pal.length;
           const activeHex = pal[colorIdx];
           const flashWave = 0.5 + 0.5 * Math.sin(now * 0.014);
@@ -1391,7 +1462,7 @@ html = """<!DOCTYPE html>
         if (!q) return true;
         const hay = [
           d.name, d.category, d.region, d.capital, d.currency, d.languages,
-          d.ratio, d.subsets.join(" "), d.colors.map((c) => c.hue).join(" "), d.symbol
+          d.ratio, d.subsets.join(" "), d.colors.map((c) => `${exactColorLabel(c.hue, c.hex)} ${c.hex}`).join(" "), d.symbol
         ].join(" ").toLowerCase();
         return hay.includes(q);
       });
@@ -1407,6 +1478,10 @@ html = """<!DOCTYPE html>
         const isOpen = focusName ? item.name.toLowerCase() === focusName.toLowerCase() : idx === 0;
         const card = document.createElement("div");
         card.className = `card ${isOpen ? "open selected" : ""}`;
+        const colorLines = item.colors.map((c) => {
+          const hex = sanitizeHex(c.hex);
+          return `<span style="display:inline-flex;align-items:center;gap:4px;margin-right:8px;"><span class="swatch" style="background-color:${hex};"></span>${exactColorLabel(c.hue, hex)} (${c.pct}%)</span>`;
+        }).join("");
         card.innerHTML = `
           <div class="card-title">
             <span>${item.name}</span>
@@ -1416,7 +1491,7 @@ html = """<!DOCTYPE html>
           <div class="card-body">
             <div><strong>Region & Ratio:</strong> ${item.region} • ${item.ratio}</div>
             <div><strong>Subsets:</strong> ${item.subsets.join(", ")}</div>
-            <div><strong>Colors:</strong> ${item.colors.map((c) => `${c.hue} (${c.pct}%, ${c.hex})`).join(" • ")}</div>
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:2px;"><strong>Colors:</strong> ${colorLines}</div>
             <div><strong>Flag & Symbolism:</strong> ${item.symbol}</div>
             <div><strong>Multi-Source Verification:</strong> ${item.sources}</div>
           </div>
@@ -1504,9 +1579,9 @@ html = """<!DOCTYPE html>
     $("openGuidesBtn").addEventListener("click", () => {
       $("infoTitle").textContent = "📖 Guides";
       $("infoBody").innerHTML = [
-        ["Unlimited Time", "Starts with unlimited time by default; toggle Visual Clock in Menu if desired."],
-        ["⊞ Choice & ⌨ Type", "Pick from 4 choices or type the exact flag name."],
-        ["⚖ Compare & ◐ Blind", "Compare color proportions or start with uncolored slices."]
+        ["Unlimited Time & Fair Rotation", "Starts with unlimited time and avoids repeating flags within a fair window (up to 25 rounds on full pools, scaled for smaller subsets)."],
+        ["Exact Color Names & HEX", "Every color displays its hue/shade/tint name alongside its #RRGGBB HEX code."],
+        ["⊞ Choice, ⌨ Type, ⚖ Compare & ◐ Blind", "Pick from 4 choices, type the flag name, compare color splits, or start with blind slices."]
       ].map(([t, b]) => `<div class="card open"><div class="card-title"><span>${t}</span></div><div class="card-body">${b}</div></div>`).join("");
       openModal("infoModal");
     });
@@ -1542,19 +1617,19 @@ html = """<!DOCTYPE html>
       b.addEventListener("click", () => { closeAll(); setMode(b.dataset.mode, true); });
     });
     document.querySelectorAll("[data-sub]").forEach((b) => {
-      b.addEventListener("click", () => { state.subset = b.dataset.sub; state.history = []; closeAll(); nextRound(); });
+      b.addEventListener("click", () => { state.subset = b.dataset.sub; state.recentTargetIds = []; state.history = []; closeAll(); nextRound(); });
     });
 
     $("togVisualTimer").addEventListener("click", () => { state.visualTimer = !state.visualTimer; updateHud(); startVisualClock(); });
     $("togRevealPct").addEventListener("click", () => { state.revealPct = !state.revealPct; updateHud(); const r = currentRound(); if (r) renderChartAndLegend(r); });
-    $("togStrictPool").addEventListener("click", () => { state.strictPool = !state.strictPool; state.history = []; nextRound(); });
+    $("togStrictPool").addEventListener("click", () => { state.strictPool = !state.strictPool; state.recentTargetIds = []; state.history = []; nextRound(); });
 
     $("bldSaveBtn").addEventListener("click", () => {
       const name = $("bldName").value.trim();
       if (!name) return;
-      const cols = ($("bldColors").value || "Blue:#002B7F:100").split(",").map((part) => {
+      const cols = ($("bldColors").value || "Cobalt Blue:#002B7F:100").split(",").map((part) => {
         const [hue, hex, pct] = part.split(":").map((x) => (x || "").trim());
-        return { hue: hue || "Color", hex: hex || "#38BDF8", pct: Number(pct) || 25 };
+        return { hue: hue || "", hex: hex || "#38BDF8", pct: Number(pct) || 25 };
       });
       const subs = ($("bldSubsets").value || $("bldRegion").value || "Europe").split(",").map((x) => x.trim()).filter(Boolean);
       const entry = normalizeEntry({
