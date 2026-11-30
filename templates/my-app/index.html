@@ -30,17 +30,17 @@
 
     .splash {
       position:fixed; inset:0; z-index:80; display:none;
-      flex-direction:column; align-items:center; justify-content:flex-end;
-      padding-bottom:max(44px, env(safe-area-inset-bottom));
+      flex-direction:column; align-items:center; justify-content:flex-start;
+      padding-top:max(34px, calc(env(safe-area-inset-top) + 22px));
       overflow:hidden;
-      background:radial-gradient(circle at 50% 44%,#172848 0%,#060911 80%);
+      background:radial-gradient(circle at 50% 48%,#172848 0%,#060911 80%);
     }
     .splash.open { display:flex; }
     #splashCanvas { position:fixed; inset:0; width:100vw; height:100vh; display:block; }
     .splash-title {
       position:relative; z-index:2;
-      font-size:clamp(2rem,5.5vw,2.9rem); font-weight:900; letter-spacing:-.03em;
-      text-shadow:0 6px 28px #000c;
+      font-size:clamp(2.4rem, 7vw, 3.6rem); font-weight:900; letter-spacing:-.03em;
+      text-shadow:0 8px 30px #000d;
     }
 
     .toast {
@@ -291,6 +291,11 @@
       border:1px solid var(--line); border-radius:10px; overflow:hidden; padding:4px;
     }
     .flag-frame img { width:100%; height:100%; object-fit:contain; display:block; }
+    .meaning-box {
+      background:#0c1322; border:1px solid var(--line); border-radius:12px;
+      padding:10px 12px; display:grid; gap:4px;
+    }
+    .meaning-box p { margin:0; font-size:.86rem; line-height:1.45; color:#dce6f7; }
     .meta-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px; }
     .meta-box { background:#ffffff07; border:1px solid #ffffff12; border-radius:10px; padding:8px 10px; }
     .meta-box span { display:block; font-size:.7rem; color:var(--muted); }
@@ -347,7 +352,7 @@
       </div>
 
       <div class="start-foot">
-        <span>v2.7 · Sequence Reset on Refresh</span>
+        <span>v2.8 · Sequence Reset on Refresh</span>
         <span id="hubMissedText">Missed: 0</span>
       </div>
     </div>
@@ -462,6 +467,10 @@
         <div class="pie sm" id="mPie" style="cursor:default;"></div>
       </div>
       <div class="color-pills" style="justify-content:flex-start;max-width:none;" id="mPills"></div>
+      <div class="meaning-box">
+        <span class="field-label">Flag Meaning &amp; Symbolism</span>
+        <p id="mMeaning"></p>
+      </div>
       <div class="meta-grid" id="mFacts"></div>
       <p style="color:var(--muted);font-size:.84rem;margin:0;" id="mNote"></p>
     </div>
@@ -514,6 +523,20 @@
         if (el) el.href = url;
       });
     })();
+
+    const FLAG_MEANINGS = {
+      'Afghanistan': 'White banner bearing the Shahada in black script, representing purity and faith in Islam.',
+      'Vietnam': 'Red field symbolizes revolution and bloodshed in the struggle for independence, with a central five-pointed yellow star representing the five classes of society (intellectuals, farmers, workers, traders, and soldiers).',
+      'Zambia': 'Green represents lush vegetation and natural resources; the orange African fish eagle symbolizes the people rising above the nation\'s problems; red represents the struggle for freedom, black the Zambian people, and orange the country\'s copper wealth.',
+      'Romania': 'Vertical blue, yellow, and red tricolour rooted in the 1848 Wallachian banner, traditionally associated with liberty, justice, and fraternity.',
+      'Netherlands': 'Red, white, and blue horizontal tricolour derived from the Prince\'s Flag (orange-white-blue), among the oldest tricolour designs in continuous use.',
+      'United Kingdom': 'Union Jack combining the red cross of St George (England), the white saltire on blue of St Andrew (Scotland), and the red saltire on white of St Patrick (Ireland).',
+      'United States': 'Thirteen alternating red and white stripes represent the original thirteen colonies, while fifty white stars on a blue canton represent the fifty states and union.',
+      'Japan': 'Crisp white field symbolizing purity and honesty, centered on a crimson sun disc representing the Land of the Rising Sun.',
+      'Canada': 'Red flanks represent the Pacific and Atlantic oceans bordering Canada, framing a white square and an eleven-pointed red maple leaf symbolizing nature and unity.',
+      'Brazil': 'Green field and yellow diamond evoke the country\'s forests and gold heritage, framing a blue celestial globe with stars representing the states and Federal District beneath the motto "Ordem e Progresso".',
+      'Switzerland': 'Red square with a bold white Greek cross, symbolizing peace, neutrality, honor, and Christian heritage.'
+    };
 
     const US_STATES = {
       'Alabama':['Montgomery',['US State','Americas'],[['Pure White',68,'#ffffff'],['Crimson Red',32,'#b10021']]],
@@ -601,7 +624,6 @@
       ['Guernsey','Territory','Europe','Saint Peter Port','English, French, Guernésiais','British pound / Guernsey pound',[['Snow White',78,'#ffffff'],['Crimson Red',14,'#e8112d'],['Golden Yellow',8,'#f9dd16']],'Flag_of_Guernsey.svg']
     ];
 
-    // Current flag of Afghanistan (reinstated August 2021): white field with black Shahada inscription
     const WORLD_197 = [
       ['Afghanistan','Asia','Kabul','Pashto, Dari','Afghan afghani (AFN)',[['Snow White',88,'#ffffff'],['Jet Black',12,'#111111']]],
       ['Albania','Europe','Tirana','Albanian','Albanian lek (ALL)',[['Crimson Red',86,'#d81e05'],['Jet Black',14,'#111111']]],
@@ -875,6 +897,22 @@
       'byzantine','red','cross','crescent','empire','kingdom','republic','states','united','kingdom'
     ]);
 
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR, color){
+      let rot = Math.PI / 2 * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++){
+        ctx.lineTo(cx + Math.cos(rot) * outerR, cy + Math.sin(rot) * outerR);
+        rot += step;
+        ctx.lineTo(cx + Math.cos(rot) * innerR, cy + Math.sin(rot) * innerR);
+        rot += step;
+      }
+      ctx.closePath();
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
     function renderFlagArtworkToCanvas(canvas, item){
       const w = canvas.width || 300, h = canvas.height || 200;
       const ctx = canvas.getContext('2d');
@@ -884,15 +922,52 @@
         ctx.fillStyle = '#ffffff';
         ctx.fillRect(0, 0, w, h);
         ctx.strokeStyle = '#111111';
-        ctx.lineWidth = Math.max(2, h * 0.016);
+        ctx.lineWidth = Math.max(2, h * 0.015);
         ctx.strokeRect(1, 1, w - 2, h - 2);
         ctx.fillStyle = '#111111';
-        ctx.font = `700 ${Math.round(h * 0.13)}px serif`;
+        ctx.font = `700 ${Math.round(h * 0.12)}px serif`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('لا إله إلا الله محمد رسول الله', w * 0.5, h * 0.44);
-        ctx.font = `600 ${Math.round(h * 0.085)}px sans-serif`;
+        ctx.font = `600 ${Math.round(h * 0.08)}px sans-serif`;
         ctx.fillText('د افغانستان اسلامي امارت', w * 0.5, h * 0.64);
+        return;
+      }
+
+      if (item.name === 'Vietnam'){
+        ctx.fillStyle = '#da251d';
+        ctx.fillRect(0, 0, w, h);
+        drawStar(ctx, w * 0.5, h * 0.5, 5, h * 0.30, h * 0.115, '#ffff00');
+        return;
+      }
+
+      if (item.name === 'Zambia'){
+        ctx.fillStyle = '#198a00';
+        ctx.fillRect(0, 0, w, h);
+        const bx = w * 0.68, by = h * 0.52, bw = w * 0.32, bh = h * 0.48;
+        const sw = bw / 3;
+        ctx.fillStyle = '#de2010'; ctx.fillRect(bx, by, sw + 0.5, bh);
+        ctx.fillStyle = '#000000'; ctx.fillRect(bx + sw, by, sw + 0.5, bh);
+        ctx.fillStyle = '#ef7d00'; ctx.fillRect(bx + sw * 2, by, sw + 0.5, bh);
+        drawStar(ctx, bx + bw * 0.5, h * 0.28, 5, h * 0.12, h * 0.05, '#ef7d00');
+        return;
+      }
+
+      if (item.name === 'Japan'){
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.beginPath(); ctx.arc(w * 0.5, h * 0.5, h * 0.3, 0, Math.PI * 2);
+        ctx.fillStyle = '#bc002d'; ctx.fill();
+        return;
+      }
+
+      if (item.name === 'Switzerland'){
+        ctx.fillStyle = '#da291c';
+        ctx.fillRect(0, 0, w, h);
+        const arm = h * 0.18, len = h * 0.54;
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(w * 0.5 - arm * 0.5, h * 0.5 - len * 0.5, arm, len);
+        ctx.fillRect(w * 0.5 - len * 0.5, h * 0.5 - arm * 0.5, len, arm);
         return;
       }
 
@@ -994,6 +1069,12 @@
       return entityWords.some(ew => lower.includes(ew));
     }
 
+    function buildMeaning(name, entityType, region, colors){
+      if (FLAG_MEANINGS[name]) return FLAG_MEANINGS[name];
+      const palette = (colors || []).map(c => c[0]).join(', ');
+      return `Official ${entityType.toLowerCase()} emblem associated with ${name}${region && region !== 'World' ? ` (${region})` : ''}, composed of ${palette || 'distinctive heraldic colors'}.`;
+    }
+
     function normalize(raw){
       if (!raw || !raw.name || /^(Subnational|Sovereign)\s+Banner\s+#/i.test(raw.name)) return null;
       const name = raw.name.trim();
@@ -1007,6 +1088,7 @@
           subsets:subs.filter(s => !LAYOUT_TAGS.has(s)),
           colors:rawCols.map(c => [exactShade(c[0], c[2]), c[1], c[2]]),
           flagUrls,
+          meaning:buildMeaning(name, 'US State', 'North America', rawCols),
           note:`U.S. state flag of ${name} · Source: Wikimedia Commons / CIA World Factbook.`
         };
       }
@@ -1032,6 +1114,7 @@
         subsets:Array.from(subs),
         colors:rawCols.map(c => [exactShade(c[0], c[2]), c[1], c[2]]),
         flagUrls,
+        meaning:raw.meaning || buildMeaning(name, entityType, region, rawCols),
         note:raw.note||`${entityType} · Source: Wikimedia Commons / CIA World Factbook.`
       };
     }
@@ -1143,14 +1226,11 @@
       const gCtx = globeCanvas.getContext('2d');
 
       function drawFallbackFlagCard(targetCtx, entry, fw, fh){
-        const cols = entry.colors || [['Cobalt Blue',50,'#1d4ed8'],['Crimson Red',50,'#dc2626']];
-        let y = -fh / 2;
-        cols.forEach(c => {
-          const sh = (c[1] / 100) * fh;
-          targetCtx.fillStyle = c[2];
-          targetCtx.fillRect(-fw / 2, y, fw, sh + 0.5);
-          y += sh;
-        });
+        const tmp = document.createElement('canvas');
+        tmp.width = Math.max(60, Math.round(fw * 2));
+        tmp.height = Math.max(40, Math.round(fh * 2));
+        renderFlagArtworkToCanvas(tmp, entry);
+        targetCtx.drawImage(tmp, -fw / 2, -fh / 2, fw, fh);
       }
 
       let startMs = performance.now();
@@ -1179,8 +1259,8 @@
         if (elapsed >= 10000){ finishSplash(); return; }
 
         const w = window.innerWidth, h = window.innerHeight;
-        const cx = w / 2, cy = h * 0.44;
-        const R = Math.round(Math.min(w * 0.36, h * 0.27));
+        const cx = w / 2, cy = h * 0.56;
+        const R = Math.round(Math.min(w * 0.34, h * 0.24));
         ctx.clearRect(0, 0, w, h);
 
         const dia = R * 2;
@@ -1674,7 +1754,7 @@
       const sub = $('atlasSubsetFilter').value;
       const list = entries.filter(e =>
         (sub === 'all' || e.entityType === sub || (e.subsets || []).includes(sub)) &&
-        (!q || [e.name, e.entityType, e.capital, e.region, ...(e.subsets || [])].join(' ').toLowerCase().includes(q))
+        (!q || [e.name, e.entityType, e.capital, e.region, e.meaning, ...(e.subsets || [])].join(' ').toLowerCase().includes(q))
       );
       $('atlasGrid').innerHTML = list.map(e => `
         <article class="atlas-card">
@@ -1707,6 +1787,7 @@
       attachFlagFallback($('mFlag'), it);
       $('mPie').style.background = pieCss(it);
       $('mPills').innerHTML = it.colors.map(c => `<span class="c-pill"><i class="dot" style="background:${c[2]}"></i>${c[0]} · ${c[2]} · ${c[1]}%</span>`).join('');
+      $('mMeaning').textContent = it.meaning || buildMeaning(it.name, it.entityType, it.region, it.colors);
       $('mFacts').innerHTML = `
         <div class="meta-box"><span>Type</span><strong>${it.entityType}</strong></div>
         <div class="meta-box"><span>Capital</span><strong>${it.capital}</strong></div>
