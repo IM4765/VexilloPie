@@ -9174,5 +9174,2697 @@
       }
     ],
     "context": "Maritime flag entry for Signal Flag India in Europe."
+  },
+  {
+    "id": 901,
+    "name": "Alabama",
+    "region": "North America",
+    "capital": "Montgomery",
+    "ciaSlug": "alabama",
+    "iso2": "us",
+    "adopted": "Montgomery",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 68,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Crimson",
+        "hex": "#9E1B32",
+        "pct": 32,
+        "meaning": "Crimson share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Alabama (Subnational)",
+        "meaning": "Subnational flag design for Alabama."
+      }
+    ],
+    "context": "Subnational flag entry for Alabama in North America."
+  },
+  {
+    "id": 902,
+    "name": "Alaska",
+    "region": "North America",
+    "capital": "Juneau",
+    "ciaSlug": "alaska",
+    "iso2": "us",
+    "adopted": "Juneau",
+    "ratio": "125:177",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Midnight Blue",
+        "hex": "#0F204B",
+        "pct": 88,
+        "meaning": "Midnight Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FFB612",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Alaska (Subnational)",
+        "meaning": "Subnational flag design for Alaska."
+      }
+    ],
+    "context": "Subnational flag entry for Alaska in North America."
+  },
+  {
+    "id": 903,
+    "name": "Arizona",
+    "region": "North America",
+    "capital": "Phoenix",
+    "ciaSlug": "arizona",
+    "iso2": "us",
+    "adopted": "Phoenix",
+    "ratio": "2:3",
+    "layout": "seychelles_rays",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 50,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 25,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Copper",
+        "hex": "#B87333",
+        "pct": 15,
+        "meaning": "Copper share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FFCD00",
+        "pct": 10,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Arizona (Subnational)",
+        "meaning": "Subnational flag design for Arizona."
+      }
+    ],
+    "context": "Subnational flag entry for Arizona in North America."
+  },
+  {
+    "id": 904,
+    "name": "Arkansas",
+    "region": "North America",
+    "capital": "Little Rock",
+    "ciaSlug": "arkansas",
+    "iso2": "us",
+    "adopted": "Little Rock",
+    "ratio": "2:3",
+    "layout": "brazil_lozenge",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 68,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 18,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 14,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Arkansas (Subnational)",
+        "meaning": "Subnational flag design for Arkansas."
+      }
+    ],
+    "context": "Subnational flag entry for Arkansas in North America."
+  },
+  {
+    "id": 905,
+    "name": "Colorado",
+    "region": "North America",
+    "capital": "Denver",
+    "ciaSlug": "colorado",
+    "iso2": "us",
+    "adopted": "Denver",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 52,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 24,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 14,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 10,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Colorado (Subnational)",
+        "meaning": "Subnational flag design for Colorado."
+      }
+    ],
+    "context": "Subnational flag entry for Colorado in North America."
+  },
+  {
+    "id": 906,
+    "name": "Connecticut",
+    "region": "North America",
+    "capital": "Hartford",
+    "ciaSlug": "connecticut",
+    "iso2": "us",
+    "adopted": "Hartford",
+    "ratio": "17:22",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Azure Blue",
+        "hex": "#005EB8",
+        "pct": 76,
+        "meaning": "Azure Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 12,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#228B22",
+        "pct": 12,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Connecticut (Subnational)",
+        "meaning": "Subnational flag design for Connecticut."
+      }
+    ],
+    "context": "Subnational flag entry for Connecticut in North America."
+  },
+  {
+    "id": 907,
+    "name": "Delaware",
+    "region": "North America",
+    "capital": "Dover",
+    "ciaSlug": "delaware",
+    "iso2": "us",
+    "adopted": "Dover",
+    "ratio": "2:3",
+    "layout": "brazil_lozenge",
+    "colors": [
+      {
+        "hue": "Colonial Blue",
+        "hex": "#466D9E",
+        "pct": 66,
+        "meaning": "Colonial Blue share on the flag."
+      },
+      {
+        "hue": "Buff",
+        "hex": "#E3C39D",
+        "pct": 20,
+        "meaning": "Buff share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 14,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Delaware (Subnational)",
+        "meaning": "Subnational flag design for Delaware."
+      }
+    ],
+    "context": "Subnational flag entry for Delaware in North America."
+  },
+  {
+    "id": 908,
+    "name": "Florida",
+    "region": "North America",
+    "capital": "Tallahassee",
+    "ciaSlug": "florida",
+    "iso2": "us",
+    "adopted": "Tallahassee",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 68,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 20,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Florida (Subnational)",
+        "meaning": "Subnational flag design for Florida."
+      }
+    ],
+    "context": "Subnational flag entry for Florida in North America."
+  },
+  {
+    "id": 909,
+    "name": "Georgia (US)",
+    "region": "North America",
+    "capital": "Atlanta",
+    "ciaSlug": "georgia-us",
+    "iso2": "us",
+    "adopted": "Atlanta",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 36,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 34,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 20,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 10,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Georgia (US) (Subnational)",
+        "meaning": "Subnational flag design for Georgia (US)."
+      }
+    ],
+    "context": "Subnational flag entry for Georgia (US) in North America."
+  },
+  {
+    "id": 910,
+    "name": "Hawaii",
+    "region": "North America",
+    "capital": "Honolulu",
+    "ciaSlug": "hawaii",
+    "iso2": "us",
+    "adopted": "Honolulu",
+    "ratio": "1:2",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#CF142B",
+        "pct": 34,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 34,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#00247D",
+        "pct": 32,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Hawaii (Subnational)",
+        "meaning": "Subnational flag design for Hawaii."
+      }
+    ],
+    "context": "Subnational flag entry for Hawaii in North America."
+  },
+  {
+    "id": 911,
+    "name": "Idaho",
+    "region": "North America",
+    "capital": "Boise",
+    "ciaSlug": "idaho",
+    "iso2": "us",
+    "adopted": "Boise",
+    "ratio": "26:33",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Idaho (Subnational)",
+        "meaning": "Subnational flag design for Idaho."
+      }
+    ],
+    "context": "Subnational flag entry for Idaho in North America."
+  },
+  {
+    "id": 912,
+    "name": "Illinois",
+    "region": "North America",
+    "capital": "Springfield",
+    "ciaSlug": "illinois",
+    "iso2": "us",
+    "adopted": "Springfield",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 80,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Eagle Brown",
+        "hex": "#5C4033",
+        "pct": 12,
+        "meaning": "Eagle Brown share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#2E7D32",
+        "pct": 8,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Illinois (Subnational)",
+        "meaning": "Subnational flag design for Illinois."
+      }
+    ],
+    "context": "Subnational flag entry for Illinois in North America."
+  },
+  {
+    "id": 913,
+    "name": "Indiana",
+    "region": "North America",
+    "capital": "Indianapolis",
+    "ciaSlug": "indiana",
+    "iso2": "us",
+    "adopted": "Indianapolis",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 78,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 22,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Indiana (Subnational)",
+        "meaning": "Subnational flag design for Indiana."
+      }
+    ],
+    "context": "Subnational flag entry for Indiana in North America."
+  },
+  {
+    "id": 914,
+    "name": "Iowa",
+    "region": "North America",
+    "capital": "Des Moines",
+    "ciaSlug": "iowa",
+    "iso2": "us",
+    "adopted": "Des Moines",
+    "ratio": "2:3",
+    "layout": "canada_leaf",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#0038A8",
+        "pct": 34,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D91023",
+        "pct": 33,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Iowa (Subnational)",
+        "meaning": "Subnational flag design for Iowa."
+      }
+    ],
+    "context": "Subnational flag entry for Iowa in North America."
+  },
+  {
+    "id": 915,
+    "name": "Kansas",
+    "region": "North America",
+    "capital": "Topeka",
+    "ciaSlug": "kansas",
+    "iso2": "us",
+    "adopted": "Topeka",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Royal Blue",
+        "hex": "#003366",
+        "pct": 76,
+        "meaning": "Royal Blue share on the flag."
+      },
+      {
+        "hue": "Sunflower Gold",
+        "hex": "#FFD100",
+        "pct": 14,
+        "meaning": "Sunflower Gold share on the flag."
+      },
+      {
+        "hue": "Sky Blue",
+        "hex": "#0072CE",
+        "pct": 10,
+        "meaning": "Sky Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Kansas (Subnational)",
+        "meaning": "Subnational flag design for Kansas."
+      }
+    ],
+    "context": "Subnational flag entry for Kansas in North America."
+  },
+  {
+    "id": 916,
+    "name": "Kentucky",
+    "region": "North America",
+    "capital": "Frankfort",
+    "ciaSlug": "kentucky",
+    "iso2": "us",
+    "adopted": "Frankfort",
+    "ratio": "10:19",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#228B22",
+        "pct": 10,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Kentucky (Subnational)",
+        "meaning": "Subnational flag design for Kentucky."
+      }
+    ],
+    "context": "Subnational flag entry for Kentucky in North America."
+  },
+  {
+    "id": 917,
+    "name": "Louisiana",
+    "region": "North America",
+    "capital": "Baton Rouge",
+    "ciaSlug": "louisiana",
+    "iso2": "us",
+    "adopted": "Baton Rouge",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Azure Blue",
+        "hex": "#005EB8",
+        "pct": 78,
+        "meaning": "Azure Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 14,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 8,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Louisiana (Subnational)",
+        "meaning": "Subnational flag design for Louisiana."
+      }
+    ],
+    "context": "Subnational flag entry for Louisiana in North America."
+  },
+  {
+    "id": 918,
+    "name": "Maine",
+    "region": "North America",
+    "capital": "Augusta",
+    "ciaSlug": "maine",
+    "iso2": "us",
+    "adopted": "Augusta",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 78,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#228B22",
+        "pct": 8,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Maine (Subnational)",
+        "meaning": "Subnational flag design for Maine."
+      }
+    ],
+    "context": "Subnational flag entry for Maine in North America."
+  },
+  {
+    "id": 919,
+    "name": "Maryland",
+    "region": "North America",
+    "capital": "Annapolis",
+    "ciaSlug": "maryland",
+    "iso2": "us",
+    "adopted": "Annapolis",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "Gold",
+        "hex": "#FFBF00",
+        "pct": 30,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 26,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 24,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 20,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Maryland (Subnational)",
+        "meaning": "Subnational flag design for Maryland."
+      }
+    ],
+    "context": "Subnational flag entry for Maryland in North America."
+  },
+  {
+    "id": 920,
+    "name": "Massachusetts",
+    "region": "North America",
+    "capital": "Boston",
+    "ciaSlug": "massachusetts",
+    "iso2": "us",
+    "adopted": "Boston",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 80,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 12,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Silver",
+        "hex": "#C0C0C0",
+        "pct": 8,
+        "meaning": "Silver share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Massachusetts (Subnational)",
+        "meaning": "Subnational flag design for Massachusetts."
+      }
+    ],
+    "context": "Subnational flag entry for Massachusetts in North America."
+  },
+  {
+    "id": 921,
+    "name": "Michigan",
+    "region": "North America",
+    "capital": "Lansing",
+    "ciaSlug": "michigan",
+    "iso2": "us",
+    "adopted": "Lansing",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Dark Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Dark Blue share on the flag."
+      },
+      {
+        "hue": "Sky Blue",
+        "hex": "#4A90E2",
+        "pct": 12,
+        "meaning": "Sky Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Michigan (Subnational)",
+        "meaning": "Subnational flag design for Michigan."
+      }
+    ],
+    "context": "Subnational flag entry for Michigan in North America."
+  },
+  {
+    "id": 922,
+    "name": "Minnesota",
+    "region": "North America",
+    "capital": "Saint Paul",
+    "ciaSlug": "minnesota",
+    "iso2": "us",
+    "adopted": "Saint Paul",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Dark Blue",
+        "hex": "#002868",
+        "pct": 52,
+        "meaning": "Dark Blue share on the flag."
+      },
+      {
+        "hue": "Light Blue",
+        "hex": "#6CA6CD",
+        "pct": 36,
+        "meaning": "Light Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 12,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Minnesota (Subnational)",
+        "meaning": "Subnational flag design for Minnesota."
+      }
+    ],
+    "context": "Subnational flag entry for Minnesota in North America."
+  },
+  {
+    "id": 923,
+    "name": "Mississippi",
+    "region": "North America",
+    "capital": "Jackson",
+    "ciaSlug": "mississippi",
+    "iso2": "us",
+    "adopted": "Jackson",
+    "ratio": "2:3",
+    "layout": "canada_leaf",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 34,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 33,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Mississippi (Subnational)",
+        "meaning": "Subnational flag design for Mississippi."
+      }
+    ],
+    "context": "Subnational flag entry for Mississippi in North America."
+  },
+  {
+    "id": 924,
+    "name": "Missouri",
+    "region": "North America",
+    "capital": "Jefferson City",
+    "ciaSlug": "missouri",
+    "iso2": "us",
+    "adopted": "Jefferson City",
+    "ratio": "7:12",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#C8102E",
+        "pct": 34,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 33,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Missouri (Subnational)",
+        "meaning": "Subnational flag design for Missouri."
+      }
+    ],
+    "context": "Subnational flag entry for Missouri in North America."
+  },
+  {
+    "id": 925,
+    "name": "Montana",
+    "region": "North America",
+    "capital": "Helena",
+    "ciaSlug": "montana",
+    "iso2": "us",
+    "adopted": "Helena",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#228B22",
+        "pct": 10,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Montana (Subnational)",
+        "meaning": "Subnational flag design for Montana."
+      }
+    ],
+    "context": "Subnational flag entry for Montana in North America."
+  },
+  {
+    "id": 926,
+    "name": "Nebraska",
+    "region": "North America",
+    "capital": "Lincoln",
+    "ciaSlug": "nebraska",
+    "iso2": "us",
+    "adopted": "Lincoln",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 78,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Silver",
+        "hex": "#C0C0C0",
+        "pct": 12,
+        "meaning": "Silver share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 10,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Nebraska (Subnational)",
+        "meaning": "Subnational flag design for Nebraska."
+      }
+    ],
+    "context": "Subnational flag entry for Nebraska in North America."
+  },
+  {
+    "id": 927,
+    "name": "Nevada",
+    "region": "North America",
+    "capital": "Carson City",
+    "ciaSlug": "nevada",
+    "iso2": "us",
+    "adopted": "Carson City",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Cobalt Blue",
+        "hex": "#0033A0",
+        "pct": 82,
+        "meaning": "Cobalt Blue share on the flag."
+      },
+      {
+        "hue": "Sage Green",
+        "hex": "#568203",
+        "pct": 10,
+        "meaning": "Sage Green share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 8,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Nevada (Subnational)",
+        "meaning": "Subnational flag design for Nevada."
+      }
+    ],
+    "context": "Subnational flag entry for Nevada in North America."
+  },
+  {
+    "id": 928,
+    "name": "New Hampshire",
+    "region": "North America",
+    "capital": "Concord",
+    "ciaSlug": "new-hampshire",
+    "iso2": "us",
+    "adopted": "Concord",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 78,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#111111",
+        "pct": 10,
+        "meaning": "Black share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "New Hampshire (Subnational)",
+        "meaning": "Subnational flag design for New Hampshire."
+      }
+    ],
+    "context": "Subnational flag entry for New Hampshire in North America."
+  },
+  {
+    "id": 929,
+    "name": "New Jersey",
+    "region": "North America",
+    "capital": "Trenton",
+    "ciaSlug": "new-jersey",
+    "iso2": "us",
+    "adopted": "Trenton",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Jersey Buff",
+        "hex": "#E5C687",
+        "pct": 80,
+        "meaning": "Jersey Buff share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 20,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "New Jersey (Subnational)",
+        "meaning": "Subnational flag design for New Jersey."
+      }
+    ],
+    "context": "Subnational flag entry for New Jersey in North America."
+  },
+  {
+    "id": 930,
+    "name": "New Mexico",
+    "region": "North America",
+    "capital": "Santa Fe",
+    "ciaSlug": "new-mexico",
+    "iso2": "us",
+    "adopted": "Santa Fe",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Zia Yellow",
+        "hex": "#FFD700",
+        "pct": 84,
+        "meaning": "Zia Yellow share on the flag."
+      },
+      {
+        "hue": "Zia Red",
+        "hex": "#BF0A30",
+        "pct": 16,
+        "meaning": "Zia Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "New Mexico (Subnational)",
+        "meaning": "Subnational flag design for New Mexico."
+      }
+    ],
+    "context": "Subnational flag entry for New Mexico in North America."
+  },
+  {
+    "id": 931,
+    "name": "New York",
+    "region": "North America",
+    "capital": "Albany",
+    "ciaSlug": "new-york",
+    "iso2": "us",
+    "adopted": "Albany",
+    "ratio": "1:2",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Colonial Blue",
+        "hex": "#002868",
+        "pct": 78,
+        "meaning": "Colonial Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 10,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "New York (Subnational)",
+        "meaning": "Subnational flag design for New York."
+      }
+    ],
+    "context": "Subnational flag entry for New York in North America."
+  },
+  {
+    "id": 932,
+    "name": "North Carolina",
+    "region": "North America",
+    "capital": "Raleigh",
+    "ciaSlug": "north-carolina",
+    "iso2": "us",
+    "adopted": "Raleigh",
+    "ratio": "2:3",
+    "layout": "sa_y_pall",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 36,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 32,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 32,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "North Carolina (Subnational)",
+        "meaning": "Subnational flag design for North Carolina."
+      }
+    ],
+    "context": "Subnational flag entry for North Carolina in North America."
+  },
+  {
+    "id": 933,
+    "name": "North Dakota",
+    "region": "North America",
+    "capital": "Bismarck",
+    "ciaSlug": "north-dakota",
+    "iso2": "us",
+    "adopted": "Bismarck",
+    "ratio": "26:33",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "North Dakota (Subnational)",
+        "meaning": "Subnational flag design for North Dakota."
+      }
+    ],
+    "context": "Subnational flag entry for North Dakota in North America."
+  },
+  {
+    "id": 934,
+    "name": "Ohio",
+    "region": "North America",
+    "capital": "Columbus",
+    "ciaSlug": "ohio",
+    "iso2": "us",
+    "adopted": "Columbus",
+    "ratio": "2:3",
+    "layout": "seychelles_rays",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 42,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 38,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 20,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Ohio (Subnational)",
+        "meaning": "Subnational flag design for Ohio."
+      }
+    ],
+    "context": "Subnational flag entry for Ohio in North America."
+  },
+  {
+    "id": 935,
+    "name": "Oklahoma",
+    "region": "North America",
+    "capital": "Oklahoma City",
+    "ciaSlug": "oklahoma",
+    "iso2": "us",
+    "adopted": "Oklahoma City",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Sky Blue",
+        "hex": "#0066B3",
+        "pct": 82,
+        "meaning": "Sky Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 10,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Tan",
+        "hex": "#D2B48C",
+        "pct": 8,
+        "meaning": "Tan share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Oklahoma (Subnational)",
+        "meaning": "Subnational flag design for Oklahoma."
+      }
+    ],
+    "context": "Subnational flag entry for Oklahoma in North America."
+  },
+  {
+    "id": 936,
+    "name": "Oregon",
+    "region": "North America",
+    "capital": "Salem",
+    "ciaSlug": "oregon",
+    "iso2": "us",
+    "adopted": "Salem",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 80,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 20,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Oregon (Subnational)",
+        "meaning": "Subnational flag design for Oregon."
+      }
+    ],
+    "context": "Subnational flag entry for Oregon in North America."
+  },
+  {
+    "id": 937,
+    "name": "Pennsylvania",
+    "region": "North America",
+    "capital": "Harrisburg",
+    "ciaSlug": "pennsylvania",
+    "iso2": "us",
+    "adopted": "Harrisburg",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 14,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Horse Bay",
+        "hex": "#8B4513",
+        "pct": 10,
+        "meaning": "Horse Bay share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Pennsylvania (Subnational)",
+        "meaning": "Subnational flag design for Pennsylvania."
+      }
+    ],
+    "context": "Subnational flag entry for Pennsylvania in North America."
+  },
+  {
+    "id": 938,
+    "name": "Rhode Island",
+    "region": "North America",
+    "capital": "Providence",
+    "ciaSlug": "rhode-island",
+    "iso2": "us",
+    "adopted": "Providence",
+    "ratio": "29:33",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 84,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 16,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Rhode Island (Subnational)",
+        "meaning": "Subnational flag design for Rhode Island."
+      }
+    ],
+    "context": "Subnational flag entry for Rhode Island in North America."
+  },
+  {
+    "id": 939,
+    "name": "South Carolina",
+    "region": "North America",
+    "capital": "Columbia",
+    "ciaSlug": "south-carolina",
+    "iso2": "us",
+    "adopted": "Columbia",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Indigo Blue",
+        "hex": "#003366",
+        "pct": 84,
+        "meaning": "Indigo Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 16,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "South Carolina (Subnational)",
+        "meaning": "Subnational flag design for South Carolina."
+      }
+    ],
+    "context": "Subnational flag entry for South Carolina in North America."
+  },
+  {
+    "id": 940,
+    "name": "South Dakota",
+    "region": "North America",
+    "capital": "Pierre",
+    "ciaSlug": "south-dakota",
+    "iso2": "us",
+    "adopted": "Pierre",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Sky Blue",
+        "hex": "#0072CE",
+        "pct": 82,
+        "meaning": "Sky Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 18,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "South Dakota (Subnational)",
+        "meaning": "Subnational flag design for South Dakota."
+      }
+    ],
+    "context": "Subnational flag entry for South Dakota in North America."
+  },
+  {
+    "id": 941,
+    "name": "Tennessee",
+    "region": "North America",
+    "capital": "Nashville",
+    "ciaSlug": "tennessee",
+    "iso2": "us",
+    "adopted": "Nashville",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Crimson Red",
+        "hex": "#CC0000",
+        "pct": 78,
+        "meaning": "Crimson Red share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 12,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 10,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Tennessee (Subnational)",
+        "meaning": "Subnational flag design for Tennessee."
+      }
+    ],
+    "context": "Subnational flag entry for Tennessee in North America."
+  },
+  {
+    "id": 942,
+    "name": "Utah",
+    "region": "North America",
+    "capital": "Salt Lake City",
+    "ciaSlug": "utah",
+    "iso2": "us",
+    "adopted": "Salt Lake City",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 78,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 10,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Utah (Subnational)",
+        "meaning": "Subnational flag design for Utah."
+      }
+    ],
+    "context": "Subnational flag entry for Utah in North America."
+  },
+  {
+    "id": 943,
+    "name": "Vermont",
+    "region": "North America",
+    "capital": "Montpelier",
+    "ciaSlug": "vermont",
+    "iso2": "us",
+    "adopted": "Montpelier",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#228B22",
+        "pct": 14,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 10,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Vermont (Subnational)",
+        "meaning": "Subnational flag design for Vermont."
+      }
+    ],
+    "context": "Subnational flag entry for Vermont in North America."
+  },
+  {
+    "id": 944,
+    "name": "Virginia",
+    "region": "North America",
+    "capital": "Richmond",
+    "ciaSlug": "virginia",
+    "iso2": "us",
+    "adopted": "Richmond",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 82,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 18,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Virginia (Subnational)",
+        "meaning": "Subnational flag design for Virginia."
+      }
+    ],
+    "context": "Subnational flag entry for Virginia in North America."
+  },
+  {
+    "id": 945,
+    "name": "Washington",
+    "region": "North America",
+    "capital": "Olympia",
+    "ciaSlug": "washington",
+    "iso2": "us",
+    "adopted": "Olympia",
+    "ratio": "3:5",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Forest Green",
+        "hex": "#006B3F",
+        "pct": 84,
+        "meaning": "Forest Green share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 16,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Washington (Subnational)",
+        "meaning": "Subnational flag design for Washington."
+      }
+    ],
+    "context": "Subnational flag entry for Washington in North America."
+  },
+  {
+    "id": 946,
+    "name": "West Virginia",
+    "region": "North America",
+    "capital": "Charleston",
+    "ciaSlug": "west-virginia",
+    "iso2": "us",
+    "adopted": "Charleston",
+    "ratio": "13:25",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 80,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#002868",
+        "pct": 20,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "West Virginia (Subnational)",
+        "meaning": "Subnational flag design for West Virginia."
+      }
+    ],
+    "context": "Subnational flag entry for West Virginia in North America."
+  },
+  {
+    "id": 947,
+    "name": "Wisconsin",
+    "region": "North America",
+    "capital": "Madison",
+    "ciaSlug": "wisconsin",
+    "iso2": "us",
+    "adopted": "Madison",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Royal Blue",
+        "hex": "#0033A0",
+        "pct": 80,
+        "meaning": "Royal Blue share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 8,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Wisconsin (Subnational)",
+        "meaning": "Subnational flag design for Wisconsin."
+      }
+    ],
+    "context": "Subnational flag entry for Wisconsin in North America."
+  },
+  {
+    "id": 948,
+    "name": "Wyoming",
+    "region": "North America",
+    "capital": "Cheyenne",
+    "ciaSlug": "wyoming",
+    "iso2": "us",
+    "adopted": "Cheyenne",
+    "ratio": "7:10",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Navy Blue",
+        "hex": "#002868",
+        "pct": 76,
+        "meaning": "Navy Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 14,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BF0A30",
+        "pct": 10,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Wyoming (Subnational)",
+        "meaning": "Subnational flag design for Wyoming."
+      }
+    ],
+    "context": "Subnational flag entry for Wyoming in North America."
+  },
+  {
+    "id": 949,
+    "name": "Andalusia",
+    "region": "Europe",
+    "capital": "Seville",
+    "ciaSlug": "andalusia",
+    "iso2": "es",
+    "adopted": "Seville",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Green",
+        "hex": "#00853F",
+        "pct": 34,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#00853F",
+        "pct": 33,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Andalusia (Subnational)",
+        "meaning": "Subnational flag design for Andalusia."
+      }
+    ],
+    "context": "Subnational flag entry for Andalusia in Europe."
+  },
+  {
+    "id": 950,
+    "name": "Basque Country",
+    "region": "Europe",
+    "capital": "Vitoria-Gasteiz",
+    "ciaSlug": "basque-country",
+    "iso2": "es",
+    "adopted": "Vitoria-Gasteiz",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#D52B1E",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#009B48",
+        "pct": 30,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 20,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Basque Country (Subnational)",
+        "meaning": "Subnational flag design for Basque Country."
+      }
+    ],
+    "context": "Subnational flag entry for Basque Country in Europe."
+  },
+  {
+    "id": 951,
+    "name": "Galicia",
+    "region": "Europe",
+    "capital": "Santiago de Compostela",
+    "ciaSlug": "galicia",
+    "iso2": "es",
+    "adopted": "Santiago de Compostela",
+    "ratio": "2:3",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 74,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Sky Blue",
+        "hex": "#0095DA",
+        "pct": 26,
+        "meaning": "Sky Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Galicia (Subnational)",
+        "meaning": "Subnational flag design for Galicia."
+      }
+    ],
+    "context": "Subnational flag entry for Galicia in Europe."
+  },
+  {
+    "id": 952,
+    "name": "Corsica",
+    "region": "Europe",
+    "capital": "Ajaccio",
+    "ciaSlug": "corsica",
+    "iso2": "fr",
+    "adopted": "Ajaccio",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 84,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#111111",
+        "pct": 16,
+        "meaning": "Black share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Corsica (Subnational)",
+        "meaning": "Subnational flag design for Corsica."
+      }
+    ],
+    "context": "Subnational flag entry for Corsica in Europe."
+  },
+  {
+    "id": 953,
+    "name": "Alsace",
+    "region": "Europe",
+    "capital": "Strasbourg",
+    "ciaSlug": "alsace",
+    "iso2": "fr",
+    "adopted": "Strasbourg",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Yellow",
+        "hex": "#FFD100",
+        "pct": 50,
+        "meaning": "Yellow share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Alsace (Subnational)",
+        "meaning": "Subnational flag design for Alsace."
+      }
+    ],
+    "context": "Subnational flag entry for Alsace in Europe."
+  },
+  {
+    "id": 954,
+    "name": "Flanders",
+    "region": "Europe",
+    "capital": "Brussels",
+    "ciaSlug": "flanders",
+    "iso2": "be",
+    "adopted": "Brussels",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Flemish Yellow",
+        "hex": "#FFE600",
+        "pct": 82,
+        "meaning": "Flemish Yellow share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 18,
+        "meaning": "Black share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Flanders (Subnational)",
+        "meaning": "Subnational flag design for Flanders."
+      }
+    ],
+    "context": "Subnational flag entry for Flanders in Europe."
+  },
+  {
+    "id": 955,
+    "name": "Wallonia",
+    "region": "Europe",
+    "capital": "Namur",
+    "ciaSlug": "wallonia",
+    "iso2": "be",
+    "adopted": "Namur",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Walloon Gold",
+        "hex": "#FCD116",
+        "pct": 82,
+        "meaning": "Walloon Gold share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#CE1126",
+        "pct": 18,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Wallonia (Subnational)",
+        "meaning": "Subnational flag design for Wallonia."
+      }
+    ],
+    "context": "Subnational flag entry for Wallonia in Europe."
+  },
+  {
+    "id": 956,
+    "name": "Tyrol",
+    "region": "Europe",
+    "capital": "Innsbruck",
+    "ciaSlug": "tyrol",
+    "iso2": "at",
+    "adopted": "Innsbruck",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Tyrol (Subnational)",
+        "meaning": "Subnational flag design for Tyrol."
+      }
+    ],
+    "context": "Subnational flag entry for Tyrol in Europe."
+  },
+  {
+    "id": 957,
+    "name": "Salzburg",
+    "region": "Europe",
+    "capital": "Salzburg",
+    "ciaSlug": "salzburg",
+    "iso2": "at",
+    "adopted": "Salzburg",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 50,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Salzburg (Subnational)",
+        "meaning": "Subnational flag design for Salzburg."
+      }
+    ],
+    "context": "Subnational flag entry for Salzburg in Europe."
+  },
+  {
+    "id": 958,
+    "name": "Veneto",
+    "region": "Europe",
+    "capital": "Venice",
+    "ciaSlug": "veneto",
+    "iso2": "it",
+    "adopted": "Venice",
+    "ratio": "2:3",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Crimson",
+        "hex": "#9E1B32",
+        "pct": 74,
+        "meaning": "Crimson share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 16,
+        "meaning": "Gold share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#005EB8",
+        "pct": 10,
+        "meaning": "Blue share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Veneto (Subnational)",
+        "meaning": "Subnational flag design for Veneto."
+      }
+    ],
+    "context": "Subnational flag entry for Veneto in Europe."
+  },
+  {
+    "id": 959,
+    "name": "Sardinia",
+    "region": "Europe",
+    "capital": "Cagliari",
+    "ciaSlug": "sardinia",
+    "iso2": "it",
+    "adopted": "Cagliari",
+    "ratio": "2:3",
+    "layout": "nordic_cross",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 66,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 24,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Dark Skin",
+        "hex": "#5C4033",
+        "pct": 10,
+        "meaning": "Dark Skin share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Sardinia (Subnational)",
+        "meaning": "Subnational flag design for Sardinia."
+      }
+    ],
+    "context": "Subnational flag entry for Sardinia in Europe."
+  },
+  {
+    "id": 960,
+    "name": "Cornwall",
+    "region": "Europe",
+    "capital": "Truro",
+    "ciaSlug": "cornwall",
+    "iso2": "gb",
+    "adopted": "Truro",
+    "ratio": "3:5",
+    "layout": "nordic_cross",
+    "colors": [
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 78,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 22,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Cornwall (Subnational)",
+        "meaning": "Subnational flag design for Cornwall."
+      }
+    ],
+    "context": "Subnational flag entry for Cornwall in Europe."
+  },
+  {
+    "id": 961,
+    "name": "Isle of Man",
+    "region": "Europe",
+    "capital": "Douglas",
+    "ciaSlug": "isle-of-man",
+    "iso2": "im",
+    "adopted": "Douglas",
+    "ratio": "1:2",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Manx Red",
+        "hex": "#CF142B",
+        "pct": 78,
+        "meaning": "Manx Red share on the flag."
+      },
+      {
+        "hue": "Silver/Gold",
+        "hex": "#E5E7EB",
+        "pct": 22,
+        "meaning": "Silver/Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Isle of Man (Territory)",
+        "meaning": "Territory flag design for Isle of Man."
+      }
+    ],
+    "context": "Territory flag entry for Isle of Man in Europe."
+  },
+  {
+    "id": 962,
+    "name": "Jersey",
+    "region": "Europe",
+    "capital": "Saint Helier",
+    "ciaSlug": "jersey",
+    "iso2": "je",
+    "adopted": "Saint Helier",
+    "ratio": "3:5",
+    "layout": "saltire_quarters",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 72,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 20,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 8,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Jersey (Territory)",
+        "meaning": "Territory flag design for Jersey."
+      }
+    ],
+    "context": "Territory flag entry for Jersey in Europe."
+  },
+  {
+    "id": 963,
+    "name": "Guernsey",
+    "region": "Europe",
+    "capital": "Saint Peter Port",
+    "ciaSlug": "guernsey",
+    "iso2": "gg",
+    "adopted": "Saint Peter Port",
+    "ratio": "2:3",
+    "layout": "nordic_cross",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 68,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 22,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FCD116",
+        "pct": 10,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Guernsey (Territory)",
+        "meaning": "Territory flag design for Guernsey."
+      }
+    ],
+    "context": "Territory flag entry for Guernsey in Europe."
+  },
+  {
+    "id": 964,
+    "name": "Svalbard",
+    "region": "Europe",
+    "capital": "Longyearbyen",
+    "ciaSlug": "svalbard",
+    "iso2": "sj",
+    "adopted": "Longyearbyen",
+    "ratio": "2:3",
+    "layout": "nordic_fimbriated",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#00205B",
+        "pct": 68,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#BA0C2F",
+        "pct": 16,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 16,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Svalbard (Territory)",
+        "meaning": "Territory flag design for Svalbard."
+      }
+    ],
+    "context": "Territory flag entry for Svalbard in Europe."
+  },
+  {
+    "id": 965,
+    "name": "Zanzibar",
+    "region": "Africa",
+    "capital": "Zanzibar City",
+    "ciaSlug": "zanzibar",
+    "iso2": "tz",
+    "adopted": "Zanzibar City",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Blue",
+        "hex": "#0072CE",
+        "pct": 34,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 33,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#009E49",
+        "pct": 33,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Zanzibar (Subnational)",
+        "meaning": "Subnational flag design for Zanzibar."
+      }
+    ],
+    "context": "Subnational flag entry for Zanzibar in Africa."
+  },
+  {
+    "id": 966,
+    "name": "Somaliland",
+    "region": "Africa",
+    "capital": "Hargeisa",
+    "ciaSlug": "somaliland",
+    "iso2": "so",
+    "adopted": "Hargeisa",
+    "ratio": "1:2",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Green",
+        "hex": "#007A3D",
+        "pct": 34,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#CE1126",
+        "pct": 33,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Somaliland (Territory)",
+        "meaning": "Territory flag design for Somaliland."
+      }
+    ],
+    "context": "Territory flag entry for Somaliland in Africa."
+  },
+  {
+    "id": 967,
+    "name": "Quebec (Patriote)",
+    "region": "North America",
+    "capital": "1837",
+    "ciaSlug": "quebec-patriote",
+    "iso2": "ca",
+    "adopted": "1837",
+    "ratio": "1:2",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Green",
+        "hex": "#009B48",
+        "pct": 34,
+        "meaning": "Green share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#CE1126",
+        "pct": 33,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Quebec (Patriote) (Historical)",
+        "meaning": "Historical flag design for Quebec (Patriote)."
+      }
+    ],
+    "context": "Historical flag entry for Quebec (Patriote) in North America."
+  },
+  {
+    "id": 968,
+    "name": "Kingdom of Prussia",
+    "region": "Europe",
+    "capital": "1892",
+    "ciaSlug": "kingdom-of-prussia",
+    "iso2": "de",
+    "adopted": "1892",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 25,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 50,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 25,
+        "meaning": "Black share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Kingdom of Prussia (Historical)",
+        "meaning": "Historical flag design for Kingdom of Prussia."
+      }
+    ],
+    "context": "Historical flag entry for Kingdom of Prussia in Europe."
+  },
+  {
+    "id": 969,
+    "name": "German Empire",
+    "region": "Europe",
+    "capital": "1871",
+    "ciaSlug": "german-empire",
+    "iso2": "de",
+    "adopted": "1871",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Black",
+        "hex": "#000000",
+        "pct": 34,
+        "meaning": "Black share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 33,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "German Empire (Historical)",
+        "meaning": "Historical flag design for German Empire."
+      }
+    ],
+    "context": "Historical flag entry for German Empire in Europe."
+  },
+  {
+    "id": 970,
+    "name": "Austro-Hungarian Civil Ensign",
+    "region": "Europe",
+    "capital": "1869",
+    "ciaSlug": "austro-hungarian-civil-ensign",
+    "iso2": "at",
+    "adopted": "1869",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#D81E05",
+        "pct": 34,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 33,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Green",
+        "hex": "#00853F",
+        "pct": 33,
+        "meaning": "Green share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Austro-Hungarian Civil Ensign (Historical)",
+        "meaning": "Historical flag design for Austro-Hungarian Civil Ensign."
+      }
+    ],
+    "context": "Historical flag entry for Austro-Hungarian Civil Ensign in Europe."
+  },
+  {
+    "id": 971,
+    "name": "Gran Colombia",
+    "region": "South America",
+    "capital": "1822",
+    "ciaSlug": "gran-colombia",
+    "iso2": "co",
+    "adopted": "1822",
+    "ratio": "2:3",
+    "layout": "triband_chakra",
+    "colors": [
+      {
+        "hue": "Yellow",
+        "hex": "#FCD116",
+        "pct": 50,
+        "meaning": "Yellow share on the flag."
+      },
+      {
+        "hue": "Blue",
+        "hex": "#003893",
+        "pct": 25,
+        "meaning": "Blue share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#CE1126",
+        "pct": 25,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Gran Colombia (Historical)",
+        "meaning": "Historical flag design for Gran Colombia."
+      }
+    ],
+    "context": "Historical flag entry for Gran Colombia in South America."
+  },
+  {
+    "id": 972,
+    "name": "Soviet Union",
+    "region": "Europe",
+    "capital": "1923",
+    "ciaSlug": "soviet-union",
+    "iso2": "ru",
+    "adopted": "1923",
+    "ratio": "1:2",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "Red",
+        "hex": "#CD0000",
+        "pct": 88,
+        "meaning": "Red share on the flag."
+      },
+      {
+        "hue": "Gold",
+        "hex": "#FFD700",
+        "pct": 12,
+        "meaning": "Gold share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Soviet Union (Historical)",
+        "meaning": "Historical flag design for Soviet Union."
+      }
+    ],
+    "context": "Historical flag entry for Soviet Union in Europe."
+  },
+  {
+    "id": 973,
+    "name": "NATO",
+    "region": "Europe",
+    "capital": "1953",
+    "ciaSlug": "nato",
+    "iso2": "be",
+    "adopted": "1953",
+    "ratio": "3:4",
+    "layout": "field_disc",
+    "colors": [
+      {
+        "hue": "NATO Blue",
+        "hex": "#004990",
+        "pct": 82,
+        "meaning": "NATO Blue share on the flag."
+      },
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 18,
+        "meaning": "White share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "NATO (International)",
+        "meaning": "International flag design for NATO."
+      }
+    ],
+    "context": "International flag entry for NATO in Europe."
+  },
+  {
+    "id": 974,
+    "name": "Red Cross",
+    "region": "Europe",
+    "capital": "1864",
+    "ciaSlug": "red-cross",
+    "iso2": "ch",
+    "adopted": "1864",
+    "ratio": "1:1",
+    "layout": "nordic_cross",
+    "colors": [
+      {
+        "hue": "White",
+        "hex": "#FFFFFF",
+        "pct": 76,
+        "meaning": "White share on the flag."
+      },
+      {
+        "hue": "Red",
+        "hex": "#DA291C",
+        "pct": 24,
+        "meaning": "Red share on the flag."
+      }
+    ],
+    "symbols": [
+      {
+        "name": "Red Cross (International)",
+        "meaning": "International flag design for Red Cross."
+      }
+    ],
+    "context": "International flag entry for Red Cross in Europe."
   }
 ]
