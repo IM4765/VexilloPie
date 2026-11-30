@@ -20,31 +20,33 @@
     button,input,select { font:inherit; color:inherit; }
     button { cursor:pointer; }
 
-    /* 3D Splash & Start Overlays */
+    /* Splash & Start Overlays */
     .overlay {
-      position:fixed; inset:0; z-index:50; display:none;
+      position:fixed; inset:0; z-index:60; display:none;
       flex-direction:column; align-items:center; justify-content:center;
-      gap:18px; padding:24px; text-align:center;
+      gap:16px; padding:24px; text-align:center;
       background:radial-gradient(circle at 50% 25%,#1e2b4d 0%,#0b0e17 72%);
     }
     .overlay.open { display:flex; }
     #globeCanvas {
-      width:240px; height:240px; border-radius:50%;
+      width:220px; height:220px; border-radius:50%;
       box-shadow:0 0 40px #4da3ff33, inset 0 0 28px #000b;
     }
     .start-card {
-      width:min(460px,100%); background:#151b2b; border:1px solid var(--line);
+      width:min(440px,100%); background:#151b2b; border:1px solid var(--line);
       border-radius:22px; padding:22px; display:grid; gap:14px;
     }
 
-    /* Round Toast */
+    /* Toasts */
     .toast {
-      position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-20px);
-      z-index:40; background:#1b2438f2; border:1px solid #7df0c688; color:var(--text);
-      padding:8px 16px; border-radius:999px; font-size:.86rem; font-weight:700;
-      opacity:0; pointer-events:none; transition:.22s ease; box-shadow:0 10px 28px #0009;
+      position:fixed; top:14px; left:50%; transform:translateX(-50%) translateY(-24px);
+      z-index:70; background:#1b2438f5; border:1px solid #7df0c699; color:var(--text);
+      padding:10px 18px; border-radius:999px; font-size:.88rem; font-weight:700;
+      opacity:0; pointer-events:none; transition:.2s ease; box-shadow:0 12px 30px #000a;
+      max-width:92vw; text-align:center;
     }
     .toast.show { opacity:1; transform:translateX(-50%) translateY(0); }
+    .toast.score-toast { pointer-events:auto; border-color:#8ea4ffbb; background:#172036fa; }
 
     .app { max-width:1280px; margin:0 auto; padding:14px; display:grid; gap:12px; }
     header { display:flex; align-items:center; justify-content:space-between; gap:10px; }
@@ -68,6 +70,12 @@
     .tab-btn.active, .pill-btn.primary {
       background:var(--accent); border-color:var(--accent); color:#07130f; font-weight:800;
     }
+    .link-btn {
+      background:none; border:none; padding:0; color:inherit; text-align:left;
+      text-decoration:underline; text-decoration-color:#ffffff33; text-underline-offset:3px;
+    }
+    .link-btn:hover { text-decoration-color:var(--accent); }
+
     .badge {
       display:inline-flex; align-items:center; padding:2px 8px; border-radius:999px;
       font-size:.72rem; font-weight:700; background:#8ea4ff1f; border:1px solid #8ea4ff55; color:#dce4ff;
@@ -87,14 +95,25 @@
       display:grid; grid-template-columns:minmax(220px,300px) minmax(0,1fr);
       gap:20px; align-items:center; margin-top:12px;
     }
-    .pie-col { display:flex; flex-direction:column; align-items:center; gap:10px; }
+    .pie-col { display:flex; flex-direction:column; align-items:center; gap:10px; position:relative; }
+    .pie-stage { position:relative; display:grid; place-items:center; }
     .pie {
-      width:228px; aspect-ratio:1; border-radius:50%;
+      width:228px; aspect-ratio:1; border-radius:50%; cursor:pointer;
       box-shadow:0 0 0 10px #ffffff08, 0 14px 32px #0008;
     }
     .pie.sm { width:152px; box-shadow:0 0 0 7px #ffffff08, 0 10px 24px #0007; }
 
-    /* Colour indicator right beneath pie chart */
+    /* Large verdict mark (Green ✓ / Red ✕) over pie chart */
+    .verdict-mark {
+      position:absolute; inset:0; display:none; place-items:center;
+      font-size:5.2rem; font-weight:900; line-height:1; pointer-events:none;
+      text-shadow:0 6px 24px #000c, 0 0 28px #000a;
+      border-radius:50%; background:#070a1255;
+    }
+    .verdict-mark.show { display:grid; }
+    .verdict-mark.ok { color:#34f5a8; }
+    .verdict-mark.bad { color:#ff6b81; }
+
     .under-legend {
       display:flex; gap:6px; flex-wrap:wrap; justify-content:center;
       max-width:300px; font-size:.78rem; color:var(--muted);
@@ -108,7 +127,7 @@
     .q-title { font-size:clamp(1.15rem,2.2vw,1.6rem); letter-spacing:-.02em; margin:6px 0 4px; }
     .q-sub { color:var(--muted); font-size:.88rem; }
 
-    /* Always 2x2 pill answer grid */
+    /* 2x2 Pill Answer Grid */
     .answers-2x2 {
       display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:14px;
     }
@@ -120,13 +139,13 @@
     .ans-pill:hover { background:#ffffff16; border-color:#7889ad; }
     .ans-pill small { color:var(--muted); font-size:.72rem; }
 
-    .type-row { display:flex; gap:8px; margin-top:14px; }
+    .type-row { display:flex; gap:8px; margin-top:14px; flex-wrap:wrap; }
     .type-row input {
-      flex:1; background:#0b0f18; border:1px solid var(--line);
+      flex:1; min-width:180px; background:#0b0f18; border:1px solid var(--line);
       border-radius:999px; padding:10px 14px; outline:none;
     }
 
-    /* Compare (always 2 pie charts + details) */
+    /* Compare */
     .compare-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px; }
     .cmp-card {
       background:#ffffff06; border:1px solid var(--line); border-radius:16px;
@@ -136,7 +155,7 @@
       display:grid; grid-template-columns:1fr 1fr; gap:10px; align-items:center; justify-items:center;
       background:#0b0f18; border:1px solid var(--line); border-radius:13px; padding:12px;
     }
-    .cmp-visuals img { max-width:100%; max-height:105px; object-fit:contain; border-radius:8px; }
+    .cmp-visuals img { max-width:100%; max-height:105px; object-fit:contain; border-radius:8px; cursor:pointer; }
     .meta-grid { display:grid; grid-template-columns:1fr 1fr; gap:7px; }
     .meta-box { background:#ffffff07; border:1px solid #ffffff10; border-radius:10px; padding:8px 10px; }
     .meta-box span { display:block; font-size:.7rem; color:var(--muted); }
@@ -149,25 +168,41 @@
       padding:13px; display:flex; flex-direction:column; justify-content:space-between; gap:10px;
     }
     .atlas-card img {
-      width:100%; height:84px; object-fit:contain;
+      width:100%; height:84px; object-fit:contain; cursor:pointer;
       background:#0b0f18; border:1px solid var(--line); border-radius:10px;
     }
     .bars { display:flex; height:9px; border-radius:6px; overflow:hidden; }
 
+    /* Modals & Full-Screen Atlas Detail */
     .backdrop {
-      position:fixed; inset:0; background:#02040ab8; display:none;
-      place-items:center; padding:14px; z-index:30; overflow-y:auto;
+      position:fixed; inset:0; background:#02040ac8; display:none;
+      place-items:center; padding:14px; z-index:45; overflow-y:auto;
     }
     .backdrop.open { display:grid; }
     .sheet {
-      width:min(700px,100%); background:#161c2b; border:1px solid var(--line);
+      width:min(740px,100%); background:#161c2b; border:1px solid var(--line);
       border-radius:20px; padding:18px; display:grid; gap:14px;
     }
-    .modal-split {
-      display:grid; grid-template-columns:1fr 1fr; gap:14px; align-items:center; justify-items:center;
-      background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:14px;
+    .backdrop.fullscreen { padding:0; place-items:stretch; }
+    .backdrop.fullscreen .sheet {
+      width:100%; min-height:100vh; border-radius:0; border:none;
+      align-content:start; padding:20px; max-width:none;
     }
-    .modal-split img { max-width:100%; max-height:150px; object-fit:contain; border-radius:8px; }
+    .modal-split {
+      display:grid; grid-template-columns:1fr 1fr; gap:16px; align-items:center; justify-items:center;
+      background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:16px;
+    }
+    .modal-split img { max-width:100%; max-height:190px; object-fit:contain; border-radius:8px; }
+
+    .scorecard-box {
+      background:#0b0f18; border:1px solid var(--line); border-radius:14px; padding:12px;
+      display:grid; gap:10px;
+    }
+    .history-list { display:grid; gap:6px; max-height:180px; overflow-y:auto; font-size:.82rem; }
+    .history-row {
+      display:flex; justify-content:space-between; align-items:center; gap:8px;
+      background:#ffffff07; padding:7px 10px; border-radius:9px;
+    }
 
     @media (max-width:820px) {
       .stage { grid-template-columns:1fr; }
@@ -180,10 +215,10 @@
   </style>
 </head>
 <body>
-  <!-- 3D GLOBE SPLASH SCREEN -->
+  <!-- 3D GLOBE SPLASH -->
   <div class="overlay open" id="splashScreen">
     <div class="mark" style="width:52px;height:52px;border-radius:16px;font-size:1.1rem;">VP</div>
-    <canvas id="globeCanvas" width="240" height="240"></canvas>
+    <canvas id="globeCanvas" width="220" height="220"></canvas>
     <div>
       <h2 style="font-size:1.5rem;">VexilloPie</h2>
       <p class="q-sub">3D Globe · Flag Colour Atlas</p>
@@ -198,7 +233,7 @@
         <div class="mark">VP</div>
         <h2>VexilloPie</h2>
       </div>
-      <p class="q-sub">Unlimited rounds · Catalogued Countries, US States &amp; Subsets</p>
+      <p class="q-sub">Fair scoring · Countries, US States &amp; Subsets</p>
       <div class="row-flex" style="justify-content:center;">
         <button class="pill-btn primary" id="startPlayBtn">🎯 Play</button>
         <button class="pill-btn" id="startCompareBtn">⚖️ Compare</button>
@@ -207,6 +242,7 @@
     </div>
   </div>
 
+  <!-- TOAST (Round start toast & Dismissible 2.5s auto-advance Score Toast) -->
   <div class="toast" id="toast">Identify the flag</div>
 
   <div class="app">
@@ -217,8 +253,8 @@
       </div>
       <div class="row-flex">
         <button class="icon-btn" id="shareBtn" title="Share">📤</button>
-        <button class="icon-btn" id="settingsBtn" title="Settings">⚙️</button>
-        <button class="pill-btn primary" id="nextTopBtn" title="Next">⏭️</button>
+        <button class="icon-btn" id="menuBtn" title="Menu & Scorecard">⚙️</button>
+        <button class="pill-btn primary" id="nextTopBtn" title="Next round">⏭️</button>
       </div>
     </header>
 
@@ -238,15 +274,18 @@
         </div>
         <div class="stats">
           <span>#<strong id="roundNum">01</strong></span>
-          <span>🔥<strong id="streakNum">0</strong></span>
-          <span>✓<strong id="scoreNum">0</strong></span>
-          <span>🎯<strong id="accNum">—</strong></span>
+          <button class="link-btn" id="scorecardLinkBtn" title="Open Scorecard">
+            🔥<strong id="streakNum">0</strong> · ✓<strong id="scoreNum">0</strong> · ⭐<strong id="ptsNum">0</strong> · 🎯<strong id="accNum">—</strong>
+          </button>
         </div>
       </div>
 
       <div class="stage">
         <div class="pie-col">
-          <div class="pie" id="mainPie"></div>
+          <div class="pie-stage">
+            <div class="pie" id="mainPie" title="Inspect in Atlas"></div>
+            <div class="verdict-mark" id="verdictMark" aria-hidden="true"></div>
+          </div>
           <div class="under-legend" id="underPieLegend"></div>
         </div>
         <div>
@@ -293,19 +332,24 @@
     </section>
   </div>
 
-  <!-- DETAIL MODAL (REAL FLAG NEXT TO PIE CHART) -->
-  <div class="backdrop" id="detailModal">
+  <!-- FULL-SCREEN ATLAS DETAIL VIEW -->
+  <div class="backdrop fullscreen" id="detailModal">
     <div class="sheet">
       <div class="hud">
         <div class="row-flex">
           <h2 id="mTitle">Entry</h2>
           <span class="badge" id="mBadge">Country</span>
         </div>
-        <button class="icon-btn" id="closeDetail">✕</button>
+        <div class="row-flex">
+          <button class="pill-btn" id="prevFlagBtn">◀ Prev</button>
+          <button class="pill-btn" id="nextFlagBtn">Next ▶</button>
+          <button class="pill-btn" id="returnWhereLeftBtn" style="display:none;">↩️ Return</button>
+          <button class="icon-btn" id="closeDetail" title="Close">✕</button>
+        </div>
       </div>
       <div class="modal-split">
         <img id="mFlag" alt="" onerror="this.style.opacity='.2'" />
-        <div class="pie sm" id="mPie"></div>
+        <div class="pie sm" id="mPie" style="cursor:default;"></div>
       </div>
       <div class="under-legend" style="max-width:none;justify-content:flex-start;" id="mLegend"></div>
       <div class="meta-grid" id="mFacts"></div>
@@ -313,13 +357,26 @@
     </div>
   </div>
 
-  <!-- SETTINGS MODAL -->
-  <div class="backdrop" id="settingsModal">
+  <!-- MENU MODAL (FEEDBACK TOGGLES, FILTERS & DETAILED SCORECARD) -->
+  <div class="backdrop" id="menuModal">
     <div class="sheet">
       <div class="hud">
-        <h2>⚙️ Filter &amp; Display</h2>
-        <button class="icon-btn" id="closeSettings">✕</button>
+        <h2>⚙️ Menu &amp; Scorecard</h2>
+        <button class="icon-btn" id="closeMenu">✕</button>
       </div>
+
+      <label class="row-flex" style="justify-content:space-between;">
+        <span>📳 Haptic feedback</span>
+        <input type="checkbox" id="hapticToggle" checked />
+      </label>
+      <label class="row-flex" style="justify-content:space-between;">
+        <span>🔊 Audible feedback</span>
+        <input type="checkbox" id="audioToggle" checked />
+      </label>
+      <label class="row-flex" style="justify-content:space-between;">
+        <span>🔬 Slices &lt; 2%</span>
+        <input type="checkbox" id="microCheck" checked />
+      </label>
       <label style="display:grid;gap:6px;font-size:.85rem;color:var(--muted);">
         Subset / Type Pool
         <select id="poolFilter" style="background:#0b0f18;border:1px solid var(--line);border-radius:10px;padding:9px;">
@@ -341,16 +398,20 @@
           <option value="Island">Island</option>
         </select>
       </label>
-      <label style="display:flex;justify-content:space-between;align-items:center;font-size:.88rem;">
-        <span>Slices &lt; 2%</span>
-        <input type="checkbox" id="microCheck" checked />
-      </label>
+
+      <div class="scorecard-box">
+        <div class="hud">
+          <h3>🏆 Detailed Scorecard</h3>
+          <button class="pill-btn" id="resetScoreBtn">↺ Reset</button>
+        </div>
+        <div class="meta-grid" id="scorecardStats"></div>
+        <div class="history-list" id="scorecardHistory"></div>
+      </div>
     </div>
   </div>
 
   <script src="atlas-data.js"></script>
   <script>
-    // 3D Rotating Globe on Splash Screen
     (function initGlobe(){
       const canvas = document.getElementById('globeCanvas');
       if (!canvas) return;
@@ -366,27 +427,18 @@
         const w = canvas.width, h = canvas.height, cx = w/2, cy = h/2, R = w*0.44;
         ctx.clearRect(0,0,w,h);
         const grad = ctx.createRadialGradient(cx-R*0.35, cy-R*0.35, R*0.1, cx, cy, R);
-        grad.addColorStop(0, '#2563eb');
-        grad.addColorStop(0.7, '#172554');
-        grad.addColorStop(1, '#090d1a');
+        grad.addColorStop(0, '#2563eb'); grad.addColorStop(0.7, '#172554'); grad.addColorStop(1, '#090d1a');
         ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.fillStyle = grad; ctx.fill();
-
-        ctx.save();
-        ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.clip();
+        ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI*2); ctx.clip();
         ctx.strokeStyle = '#93c5fd28'; ctx.lineWidth = 1;
-        for (let i=-2;i<=2;i++){
-          ctx.beginPath(); ctx.ellipse(cx, cy, R, Math.abs(i)*R*0.32, 0, 0, Math.PI*2); ctx.stroke();
-        }
+        for (let i=-2;i<=2;i++){ ctx.beginPath(); ctx.ellipse(cx, cy, R, Math.abs(i)*R*0.32, 0, 0, Math.PI*2); ctx.stroke(); }
         for (let m=0;m<6;m++){
-          const lon = m*(Math.PI/3) + angle;
-          const rx = Math.abs(Math.cos(lon))*R;
+          const lon = m*(Math.PI/3) + angle, rx = Math.abs(Math.cos(lon))*R;
           ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(2,rx), R, 0, 0, Math.PI*2); ctx.stroke();
         }
         continents.forEach(c => {
           const rotLon = c.lon + angle;
-          const x3 = Math.cos(c.lat)*Math.sin(rotLon);
-          const y3 = Math.sin(c.lat);
-          const z3 = Math.cos(c.lat)*Math.cos(rotLon);
+          const x3 = Math.cos(c.lat)*Math.sin(rotLon), y3 = Math.sin(c.lat), z3 = Math.cos(c.lat)*Math.cos(rotLon);
           if (z3 > -0.15){
             ctx.beginPath();
             ctx.arc(cx + x3*R, cy - y3*R, c.r*R*(0.45+0.55*Math.max(0,z3)), 0, Math.PI*2);
@@ -571,37 +623,89 @@
     Object.keys(US_STATES).forEach(st => { if (!byName.has(st)) byName.set(st, normalize({ name:st })); });
     const entries = Array.from(byName.values());
 
+    // Audio & Haptic feedback
+    let audioCtx = null;
+    function playTone(ok){
+      if (!document.getElementById('audioToggle')?.checked) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = ok ? 'triangle' : 'sawtooth';
+        osc.frequency.setValueAtTime(ok ? 587.33 : 196, audioCtx.currentTime);
+        if (ok) osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.24);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.25);
+      } catch {}
+    }
+    function triggerFeedback(ok){
+      playTone(ok);
+      if (document.getElementById('hapticToggle')?.checked && navigator.vibrate){
+        navigator.vibrate(ok ? [35, 30, 55] : [120]);
+      }
+    }
+
     const st = {
-      mode:'choice', round:0, streak:0, solved:0, correct:0,
-      cur:null, q:null, prev:null, done:false, revealed:false,
-      cmpA:entries[0]?.name||'Romania', cmpB:entries[1]?.name||'Sweden'
+      view:'play', mode:'choice', round:0, streak:0, bestStreak:0,
+      solved:0, correct:0, points:0,
+      cur:null, q:null, prev:null, done:false, revealed:false, lastOk:null,
+      history:[],
+      cmpA:entries[0]?.name||'Romania', cmpB:entries[1]?.name||'Sweden',
+      detailIndex:0, returnTarget:null
     };
 
     const $ = id => document.getElementById(id);
     const shuf = a => [...a].sort(() => Math.random() - .5);
 
-    function showToast(msg){
+    let scoreTimer = null;
+    let scoreAdvanceFn = null;
+
+    function showRoundToast(msg){
+      clearTimeout(scoreTimer);
+      scoreAdvanceFn = null;
       const t = $('toast');
+      t.className = 'toast show';
       t.textContent = msg;
-      t.classList.add('show');
-      clearTimeout(showToast._timer);
-      showToast._timer = setTimeout(() => t.classList.remove('show'), 1800);
+      clearTimeout(showRoundToast._timer);
+      showRoundToast._timer = setTimeout(() => t.classList.remove('show'), 1600);
     }
 
-    function pool() {
+    function showScoreToast(msg, onComplete){
+      clearTimeout(showRoundToast._timer);
+      clearTimeout(scoreTimer);
+      scoreAdvanceFn = onComplete || null;
+      const t = $('toast');
+      t.className = 'toast score-toast show';
+      t.textContent = msg;
+      t.onclick = () => {
+        clearTimeout(scoreTimer);
+        t.classList.remove('show');
+        const fn = scoreAdvanceFn; scoreAdvanceFn = null;
+        if (fn) fn();
+      };
+      scoreTimer = setTimeout(() => {
+        t.classList.remove('show');
+        const fn = scoreAdvanceFn; scoreAdvanceFn = null;
+        if (fn) fn();
+      }, 2500);
+    }
+
+    function pool(){
       const f = $('poolFilter').value;
       const p = entries.filter(e => e.colors?.length && (f==='all' || e.entityType===f || (e.subsets||[]).includes(f)));
       return p.length ? p : entries;
     }
 
-    function makeQuestion(item) {
+    function makeQuestion(item){
       const sub = shuf((item.subsets||[]).filter(s => SUBSET_PROMPTS[s]))[0];
-      if (sub) {
+      if (sub){
         const tmpl = SUBSET_PROMPTS[sub];
         const title = typeof tmpl === 'function' ? tmpl(item) : tmpl;
         const dist = shuf(pool().filter(x => x.name!==item.name && !(x.subsets||[]).includes(sub))).slice(0,3);
         const opts = dist.length===3 ? dist : shuf(pool().filter(x => x.name!==item.name)).slice(0,3);
-        return { tag:`${sub}`, title, sub:`${item.entityType} · ${sub}`, opts:shuf([item,...opts]) };
+        return { tag:sub, title, sub:`${item.entityType} · ${sub}`, opts:shuf([item,...opts]) };
       }
       return {
         tag:item.entityType,
@@ -611,17 +715,17 @@
       };
     }
 
-    function curItem(isNewRound = false) {
-      if (!st.cur) {
+    function curItem(announceStart = false){
+      if (!st.cur){
         const p = pool().filter(x => x.name !== st.prev);
         st.cur = shuf(p.length ? p : pool())[0];
         st.q = makeQuestion(st.cur);
-        if (isNewRound) showToast('Identify the flag');
+        if (announceStart) showRoundToast('Identify the flag');
       }
       return st.cur;
     }
 
-    function pieCss(item) {
+    function pieCss(item){
       const cols = $('microCheck').checked ? item.colors : item.colors.filter(c => c[1] >= 2);
       const tot = cols.reduce((s, c) => s + c[1], 0) || 100;
       let acc = 0;
@@ -631,34 +735,44 @@
       }).join(',') + ')';
     }
 
-    function renderUnderPieLegend(item, showExact) {
+    function renderUnderPieLegend(item, showExact){
       $('underPieLegend').innerHTML = item.colors.map(x => {
         const shade = exactShadeName(x[0], x[2]);
-        const detail = showExact ? `${shade} · ${x[1]}% · ${x[2]}` : `${x[2]}`;
-        return `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${detail}</span>`;
+        const text = showExact ? `${shade} · ${x[1]}% · ${x[2]}` : x[2];
+        return `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${text}</span>`;
       }).join('');
     }
 
-    function renderPlay(isNewRound = false) {
-      const c = curItem(isNewRound);
+    function renderPlay(announceStart = false){
+      const c = curItem(announceStart);
       $('roundNum').textContent = String(st.round + 1).padStart(2, '0');
       $('streakNum').textContent = st.streak;
       $('scoreNum').textContent = st.correct;
+      $('ptsNum').textContent = st.points;
       $('accNum').textContent = st.solved ? Math.round((st.correct / st.solved) * 100) + '%' : '—';
+
       $('mainPie').style.background = pieCss(c);
       renderUnderPieLegend(c, st.revealed);
 
-      if (st.done) {
+      const vm = $('verdictMark');
+      vm.classList.remove('show', 'ok', 'bad');
+      if (st.done && st.lastOk !== null){
+        vm.textContent = st.lastOk ? '✓' : '✕';
+        vm.classList.add('show', st.lastOk ? 'ok' : 'bad');
+      }
+
+      if (st.done){
         $('qTag').textContent = c.entityType;
-        $('qTitle').textContent = c.name;
+        $('qTitle').innerHTML = `<button class="link-btn" id="solvedAtlasLink">${c.name}</button>`;
+        $('solvedAtlasLink').onclick = () => openDetail(c, { view: 'play' });
         $('qSub').textContent = `${c.capital} · ${c.currency} · ${c.languages}`;
-        $('answerBox').innerHTML = `<div class="type-row"><button class="pill-btn primary" id="btnNext">⏭️</button><button class="pill-btn" id="btnInspect">🔍</button></div>`;
+        $('answerBox').innerHTML = `<div class="type-row"><button class="pill-btn primary" id="btnNext">⏭️</button><button class="pill-btn" id="btnInspect">🗺️</button></div>`;
         $('btnNext').onclick = nextRound;
-        $('btnInspect').onclick = () => openDetail(c);
+        $('btnInspect').onclick = () => openDetail(c, { view: 'play' });
         return;
       }
 
-      if (st.mode === 'subset') {
+      if (st.mode === 'subset'){
         $('qTag').textContent = st.q.tag;
         $('qTitle').textContent = st.q.title;
         $('qSub').textContent = st.q.sub;
@@ -668,7 +782,7 @@
         $('qSub').textContent = `Region: ${c.region}`;
       }
 
-      if (st.mode === 'typing') {
+      if (st.mode === 'typing'){
         $('answerBox').innerHTML = `<div class="type-row"><input id="tInput" autocomplete="off" placeholder="Name…" /><button class="pill-btn primary" id="tCheck">✓</button></div>`;
         $('tCheck').onclick = () => checkAns($('tInput').value);
         $('tInput').onkeydown = e => { if (e.key === 'Enter') checkAns(e.target.value); };
@@ -681,46 +795,74 @@
       }
     }
 
-    function checkAns(val) {
+    function checkAns(val){
       if (st.done) return;
       const c = curItem();
       const ok = val.trim().toLowerCase() === c.name.toLowerCase();
-      st.solved++; st.done = true; st.revealed = true;
-      if (ok) { st.correct++; st.streak++; } else { st.streak = 0; }
+      st.solved++; st.done = true; st.revealed = true; st.lastOk = ok;
+
+      let delta = 0;
+      if (ok){
+        st.streak++;
+        st.bestStreak = Math.max(st.bestStreak, st.streak);
+        st.correct++;
+        const bonus = Math.min((st.streak - 1) * 15, 75);
+        delta = 100 + bonus;
+        st.points += delta;
+      } else {
+        st.streak = 0;
+        delta = 0;
+      }
+
+      st.history.unshift({ name: c.name, ok, pts: delta, mode: st.mode });
+      triggerFeedback(ok);
       renderPlay(false);
+
+      const summary = ok
+        ? `✓ +${delta} pts · Streak ${st.streak} · Total ${st.points}`
+        : `✕ ${c.name} · Streak reset · Total ${st.points}`;
+      showScoreToast(summary, () => {
+        if (st.done && st.view === 'play') nextRound();
+      });
     }
 
-    function nextRound() {
+    function nextRound(){
+      clearTimeout(scoreTimer);
+      scoreAdvanceFn = null;
+      $('toast').classList.remove('show');
       st.prev = st.cur?.name || null;
-      st.round++; st.cur = null; st.done = false; st.revealed = false;
+      st.round++; st.cur = null; st.done = false; st.revealed = false; st.lastOk = null;
       renderPlay(true);
     }
 
-    function applyHint(kind) {
+    function applyHint(kind){
       const c = curItem();
-      if (kind === 'fifty' && st.mode !== 'typing') {
+      if (kind === 'fifty' && st.mode !== 'typing'){
         shuf([...document.querySelectorAll('[data-a]')].filter(b => b.dataset.a !== c.name)).slice(0,2).forEach(b => b.remove());
-      } else if (kind === 'pct') {
+      } else if (kind === 'pct'){
         st.revealed = true;
         renderUnderPieLegend(c, true);
-      } else if (kind === 'letter') {
+      } else if (kind === 'letter'){
         $('qSub').textContent = `Starts with "${c.name[0]}" (${c.entityType})`;
-      } else if (kind === 'subset') {
+      } else if (kind === 'subset'){
         $('qSub').textContent = `Subsets: ${(c.subsets||[]).join(' · ')}`;
       }
     }
 
-    function renderCompare() {
+    function renderCompare(){
       const opts = entries.map(e => `<option value="${e.name}">${e.name} (${e.entityType})</option>`).join('');
       const slot = (key, name) => {
         const it = byName.get(name) || entries[0];
         return `
           <article class="cmp-card">
             <select data-cmp="${key}" style="background:#0b0f18;border:1px solid var(--line);border-radius:10px;padding:8px;">${opts}</select>
-            <div class="hud"><h3>${it.name}</h3><span class="badge ${it.entityType==='US State'?'state':it.entityType==='Maritime Signal'?'signal':''}">${it.entityType}</span></div>
+            <div class="hud">
+              <h3><button class="link-btn" data-open-cmp="${it.name}">${it.name}</button></h3>
+              <span class="badge ${it.entityType==='US State'?'state':it.entityType==='Maritime Signal'?'signal':''}">${it.entityType}</span>
+            </div>
             <div class="cmp-visuals">
-              <img src="${it.flag}" alt="${it.name}" onerror="this.style.opacity='.2'" />
-              <div class="pie sm" style="background:${pieCss(it)}"></div>
+              <img src="${it.flag}" alt="${it.name}" data-open-cmp="${it.name}" onerror="this.style.opacity='.2'" />
+              <div class="pie sm" style="background:${pieCss(it)}" data-open-cmp="${it.name}"></div>
             </div>
             <div class="under-legend" style="max-width:none;justify-content:flex-start;">
               ${it.colors.map(x => `<span class="leg-item"><i class="sw" style="background:${x[2]}"></i>${exactShadeName(x[0],x[2])} ${x[1]}% ${x[2]}</span>`).join('')}
@@ -740,9 +882,12 @@
         if (e.target.dataset.cmp === 'A') st.cmpA = e.target.value; else st.cmpB = e.target.value;
         renderCompare();
       });
+      $('compareGrid').querySelectorAll('[data-open-cmp]').forEach(el => {
+        el.onclick = () => openDetail(byName.get(el.dataset.openCmp), { view: 'compare' });
+      });
     }
 
-    function renderAtlas() {
+    function renderAtlas(){
       const q = $('atlasSearch').value.trim().toLowerCase();
       const t = $('atlasType').value;
       const list = entries.filter(e => (t==='all' || e.entityType===t) && (!q || [e.name,e.entityType,e.capital,e.currency,e.languages,...(e.subsets||[])].join(' ').toLowerCase().includes(q)));
@@ -750,17 +895,29 @@
       $('atlasGrid').innerHTML = list.map(e => `
         <article class="atlas-card">
           <div>
-            <div class="hud"><h3>${e.name}</h3><span class="badge ${e.entityType==='US State'?'state':e.entityType==='Maritime Signal'?'signal':''}">${e.entityType}</span></div>
+            <div class="hud">
+              <h3><button class="link-btn" data-open="${e.name}">${e.name}</button></h3>
+              <span class="badge ${e.entityType==='US State'?'state':e.entityType==='Maritime Signal'?'signal':''}">${e.entityType}</span>
+            </div>
             <p class="q-sub" style="margin-top:4px;">${e.capital} · ${e.currency}</p>
-            <img src="${e.flag}" alt="${e.name}" loading="lazy" onerror="this.style.opacity='.2'" />
+            <img src="${e.flag}" alt="${e.name}" loading="lazy" data-open="${e.name}" onerror="this.style.opacity='.2'" />
             <div class="bars">${e.colors.map(x => `<span style="width:${x[1]}%;background:${x[2]}"></span>`).join('')}</div>
           </div>
-          <button class="pill-btn" data-open="${e.name}">🔍</button>
+          <button class="pill-btn" data-open="${e.name}">🗺️ Open</button>
         </article>`).join('');
-      $('atlasGrid').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openDetail(byName.get(b.dataset.open)));
+      $('atlasGrid').querySelectorAll('[data-open]').forEach(b => b.onclick = () => openDetail(byName.get(b.dataset.open), { view: 'atlas' }));
     }
 
-    function openDetail(it) {
+    function openDetail(it, returnCtx = null){
+      if (!it) return;
+      st.detailIndex = Math.max(0, entries.findIndex(e => e.name === it.name));
+      st.returnTarget = returnCtx;
+      $('returnWhereLeftBtn').style.display = returnCtx ? 'inline-flex' : 'none';
+      paintDetail(entries[st.detailIndex]);
+      $('detailModal').classList.add('open');
+    }
+
+    function paintDetail(it){
       if (!it) return;
       $('mTitle').textContent = it.name;
       $('mBadge').textContent = it.entityType;
@@ -776,10 +933,22 @@
         <div class="meta-box"><span>Region</span><strong>${it.region}</strong></div>
         <div class="meta-box"><span>Subsets</span><strong>${(it.subsets||[]).join(', ')}</strong></div>`;
       $('mNote').textContent = it.note;
-      $('detailModal').classList.add('open');
     }
 
-    function switchView(v) {
+    function renderScorecard(){
+      const acc = st.solved ? Math.round((st.correct / st.solved) * 100) + '%' : '—';
+      $('scorecardStats').innerHTML = `
+        <div class="meta-box"><span>Points</span><strong>${st.points}</strong></div>
+        <div class="meta-box"><span>Accuracy</span><strong>${acc} (${st.correct}/${st.solved})</strong></div>
+        <div class="meta-box"><span>Current Streak</span><strong>${st.streak}</strong></div>
+        <div class="meta-box"><span>Best Streak</span><strong>${st.bestStreak}</strong></div>`;
+      $('scorecardHistory').innerHTML = st.history.length
+        ? st.history.slice(0, 12).map(h => `<div class="history-row"><span>${h.ok ? '✓' : '✕'} ${h.name} <small style="color:var(--muted)">(${h.mode})</small></span><strong>+${h.pts}</strong></div>`).join('')
+        : '<div class="q-sub">No rounds answered yet.</div>';
+    }
+
+    function switchView(v){
+      st.view = v;
       document.querySelectorAll('[data-view]').forEach(x => x.classList.toggle('active', x.dataset.view === v));
       $('playView').style.display = v === 'play' ? 'block' : 'none';
       $('compareView').style.display = v === 'compare' ? 'block' : 'none';
@@ -788,31 +957,48 @@
       if (v === 'atlas') renderAtlas();
     }
 
-    $('splashEnterBtn').onclick = () => {
-      $('splashScreen').classList.remove('open');
-      $('startScreen').classList.add('open');
-    };
+    $('splashEnterBtn').onclick = () => { $('splashScreen').classList.remove('open'); $('startScreen').classList.add('open'); };
     $('startPlayBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('play'); renderPlay(true); };
     $('startCompareBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('compare'); };
     $('startAtlasBtn').onclick = () => { $('startScreen').classList.remove('open'); switchView('atlas'); };
 
     document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => switchView(b.dataset.view));
     document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => {
-      st.mode = b.dataset.mode; st.cur = null; st.done = false; st.revealed = false;
+      st.mode = b.dataset.mode; st.cur = null; st.done = false; st.revealed = false; st.lastOk = null;
       document.querySelectorAll('[data-mode]').forEach(x => x.classList.toggle('active', x === b));
       renderPlay(true);
     });
     document.querySelectorAll('[data-hint]').forEach(b => b.onclick = () => applyHint(b.dataset.hint));
+
+    $('mainPie').onclick = () => openDetail(curItem(), { view: 'play' });
+    $('prevFlagBtn').onclick = () => { st.detailIndex = (st.detailIndex - 1 + entries.length) % entries.length; paintDetail(entries[st.detailIndex]); };
+    $('nextFlagBtn').onclick = () => { st.detailIndex = (st.detailIndex + 1) % entries.length; paintDetail(entries[st.detailIndex]); };
+    $('returnWhereLeftBtn').onclick = () => {
+      const target = st.returnTarget?.view || 'play';
+      $('detailModal').classList.remove('open');
+      switchView(target);
+    };
+    $('closeDetail').onclick = () => $('detailModal').classList.remove('open');
+    $('detailModal').onclick = e => { if (e.target.id === 'detailModal') $('detailModal').classList.remove('open'); };
+
     $('nextTopBtn').onclick = nextRound;
     $('randPairBtn').onclick = () => { const p = shuf(entries).slice(0,2); st.cmpA = p[0].name; st.cmpB = p[1].name; renderCompare(); };
-    $('settingsBtn').onclick = () => $('settingsModal').classList.add('open');
-    $('closeSettings').onclick = () => $('settingsModal').classList.remove('open');
-    $('closeDetail').onclick = () => $('detailModal').classList.remove('open');
-    $('poolFilter').onchange = () => { st.cur = null; st.done = false; st.revealed = false; renderPlay(true); };
+
+    function openMenu(){ renderScorecard(); $('menuModal').classList.add('open'); }
+    $('menuBtn').onclick = openMenu;
+    $('scorecardLinkBtn').onclick = openMenu;
+    $('closeMenu').onclick = () => $('menuModal').classList.remove('open');
+    $('menuModal').onclick = e => { if (e.target.id === 'menuModal') $('menuModal').classList.remove('open'); };
+
+    $('resetScoreBtn').onclick = () => {
+      st.points = 0; st.solved = 0; st.correct = 0; st.streak = 0; st.bestStreak = 0; st.history = [];
+      renderScorecard(); renderPlay(false);
+    };
+    $('poolFilter').onchange = () => { st.cur = null; st.done = false; st.revealed = false; st.lastOk = null; renderPlay(true); };
     $('microCheck').onchange = () => renderPlay(false);
     $('atlasSearch').oninput = renderAtlas;
     $('atlasType').onchange = renderAtlas;
-    $('shareBtn').onclick = () => navigator.clipboard?.writeText(`VexilloPie 🔥${st.streak} ✓${st.correct}/${st.solved}`).catch(()=>{});
+    $('shareBtn').onclick = () => navigator.clipboard?.writeText(`VexilloPie ⭐${st.points} 🔥${st.streak} ✓${st.correct}/${st.solved}`).catch(()=>{});
 
     renderPlay(true);
   </script>
