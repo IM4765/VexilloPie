@@ -107,7 +107,6 @@
       background:var(--accent); color:#05141e; font-weight:900; font-size:1rem;
       box-shadow:0 8px 24px #49c5f633;
     }
-    .mode-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .mode-grid-5 { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; }
     .mode-tile {
       background:#0c1322; border:1px solid var(--line); border-radius:14px;
@@ -331,15 +330,9 @@
       padding:max(46px, calc(env(safe-area-inset-top) + 34px)) 16px max(58px, env(safe-area-inset-bottom));
       max-width:none;
     }
-    .detail-head-row {
-      display:flex; flex-direction:column; gap:10px;
-    }
-    .detail-title-line {
-      display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;
-    }
-    .detail-name-group {
-      display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0;
-    }
+    .detail-head-row { display:flex; flex-direction:column; gap:10px; }
+    .detail-title-line { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
+    .detail-name-group { display:flex; align-items:center; gap:10px; flex-wrap:wrap; min-width:0; }
     .detail-name-group h2 { margin:0; font-size:1.35rem; line-height:1.15; }
     .detail-nav-group { display:flex; gap:6px; align-items:center; }
 
@@ -679,7 +672,7 @@
       });
     })();
 
-    const RECENT_COOLDOWN = 16;
+    const RECENT_COOLDOWN = 28;
     const DIFF_CONFIG = {
       easy:   { label:'Easy',   basePts:80,  penalty:0,  hintCost:5,  streakStep:10 },
       medium: { label:'Medium', basePts:100, penalty:15, hintCost:10, streakStep:15 },
@@ -824,7 +817,7 @@
       ['Afghanistan','Asia','Kabul','Pashto, Dari','Afghan afghani (AFN)',[['Snow White',88,'#ffffff'],['Jet Black',12,'#111111']]],
       ['Albania','Europe','Tirana','Albanian','Albanian lek (ALL)',[['Crimson Red',86,'#d81e05'],['Jet Black',14,'#111111']]],
       ['Algeria','Africa','Algiers','Arabic, Tamazight','Algerian dinar (DZD)',[['Emerald Green',46,'#006233'],['Snow White',44,'#ffffff'],['Crimson Red',10,'#d21034']]],
-      ['Andorra','Europe','Andorra la Vella','Catalan','Euro (EUR)',[['Royal Blue',34,'#10069f'],['Golden Yellow',33,'#fedd00'],['Crimson Red',33,'#d50032']]],
+      ['Andorra','Europe','Andorra la Vella','Catalan','Euro (EUR)',[['Royal Blue',33.4,'#10069f'],['Crimson Red',32.6,'#d50032'],['Golden Yellow',31.8,'#fedd00'],['Umber Brown',0.9,'#7c3f1d'],['Snow White',0.7,'#ffffff'],['Jet Black',0.6,'#111111']]],
       ['Angola','Africa','Luanda','Portuguese','Angolan kwanza (AOA)',[['Crimson Red',50,'#cc092f'],['Jet Black',42,'#000000'],['Golden Yellow',8,'#ffcb00']]],
       ['Antigua and Barbuda','Americas','Saint John\'s','English','East Caribbean dollar (XCD)',[['Crimson Red',52,'#ce1126'],['Jet Black',22,'#000000'],['Sky Blue',14,'#0072c6'],['Snow White',12,'#ffffff']]],
       ['Argentina','Americas','Buenos Aires','Spanish','Argentine peso (ARS)',[['Sky Blue',64,'#74acdf'],['Snow White',32,'#ffffff'],['Golden Yellow',4,'#f6b40e']]],
@@ -1020,29 +1013,32 @@
     ];
 
     const EXTRA_WIKI_MAP = new Map(HISTORICAL_ORGS_AND_TERRITORIES.map(x => [x[0], x[7]]));
-    const WIKI_SPECIAL_TITLES = {
+    const WIKI_SOVEREIGN_TITLES = {
       'Afghanistan': 'Flag_of_the_Taliban.svg',
-      'United States': 'Flag_of_the_United_States.svg',
-      'United Kingdom': 'Flag_of_the_United_Kingdom.svg',
-      'Netherlands': 'Flag_of_the_Netherlands.svg',
-      'Dominican Republic': 'Flag_of_the_Dominican_Republic.svg',
+      'Andorra': 'Flag_of_Andorra.svg',
+      'Argentina': 'Flag_of_Argentina.svg',
+      'Austria': 'Flag_of_Austria.svg',
       'Bahamas': 'Flag_of_the_Bahamas.svg',
-      'Gambia': 'Flag_of_the_Gambia.svg',
-      'Philippines': 'Flag_of_the_Philippines.svg',
+      'Cabo Verde': 'Flag_of_Cape_Verde.svg',
       'Congo, Democratic Republic of the': 'Flag_of_the_Democratic_Republic_of_the_Congo.svg',
       'Congo, Republic of the': 'Flag_of_the_Republic_of_the_Congo.svg',
+      'Czechia': 'Flag_of_the_Czech_Republic.svg',
+      'Dominican Republic': 'Flag_of_the_Dominican_Republic.svg',
+      'Eswatini': 'Flag_of_Eswatini.svg',
+      'Gambia': 'Flag_of_the_Gambia.svg',
       'Korea, North': 'Flag_of_North_Korea.svg',
       'Korea, South': 'Flag_of_South_Korea.svg',
-      'Vatican City': 'Flag_of_the_Vatican_City.svg',
-      'Palestine': 'Flag_of_Palestine.svg',
-      'Taiwan': 'Flag_of_the_Republic_of_China.svg',
       'Kosovo': 'Flag_of_Kosovo.svg',
-      'Cabo Verde': 'Flag_of_Cape_Verde.svg',
-      'Czechia': 'Flag_of_the_Czech_Republic.svg',
-      'Eswatini': 'Flag_of_Eswatini.svg',
       'Myanmar': 'Flag_of_Myanmar.svg',
+      'Netherlands': 'Flag_of_the_Netherlands.svg',
       'North Macedonia': 'Flag_of_North_Macedonia.svg',
-      'Timor-Leste': 'Flag_of_East_Timor.svg'
+      'Palestine': 'Flag_of_Palestine.svg',
+      'Philippines': 'Flag_of_the_Philippines.svg',
+      'Taiwan': 'Flag_of_the_Republic_of_China.svg',
+      'Timor-Leste': 'Flag_of_East_Timor.svg',
+      'United Kingdom': 'Flag_of_the_United_Kingdom.svg',
+      'United States': 'Flag_of_the_United_States.svg',
+      'Vatican City': 'Flag_of_the_Vatican_City.svg'
     };
 
     const ISO2_MAP = {
@@ -1064,7 +1060,7 @@
       'Israel':'il','Italy':'it','Jamaica':'jm','Japan':'jp','Jordan':'jo','Kazakhstan':'kz',
       'Kenya':'ke','Kiribati':'ki','Korea, North':'kp','Korea, South':'kr','Kuwait':'kw',
       'Kyrgyzstan':'kg','Laos':'la','Latvia':'lv','Lebanon':'lb','Lesotho':'ls','Liberia':'lr',
-      'Libya':'ly','Liechtenstein':'ls','Lithuania':'lt','Luxembourg':'lu','Madagascar':'mg',
+      'Libya':'ly','Liechtenstein':'li','Lithuania':'lt','Luxembourg':'lu','Madagascar':'mg',
       'Malawi':'mw','Malaysia':'my','Maldives':'mv','Mali':'ml','Malta':'mt','Marshall Islands':'mh',
       'Mauritania':'mr','Mauritius':'mu','Mexico':'mx','Micronesia':'fm','Moldova':'md',
       'Monaco':'mc','Mongolia':'mn','Montenegro':'me','Morocco':'ma','Mozambique':'mz',
@@ -1100,7 +1096,7 @@
 
     const FLAG_CACHE_PREFIX = 'vp_flag_img_v1_';
 
-    function getFlagUrls(name){
+    function getFlagUrls(name, entityType = 'Country'){
       const urls = [];
       try {
         const cached = localStorage.getItem(FLAG_CACHE_PREFIX + name);
@@ -1111,19 +1107,21 @@
       if (iso2){
         urls.push(`https://flagcdn.com/w640/${iso2}.png`);
         urls.push(`https://flagcdn.com/${iso2}.svg`);
-        urls.push(`https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/${iso2}.svg`);
       }
 
-      if (US_STATES[name]){
+      if (entityType === 'Country' || (!US_STATES[name] && !EXTRA_WIKI_MAP.has(name))){
+        const wikiFile = WIKI_SOVEREIGN_TITLES[name] || `Flag_of_${encodeURIComponent(name.replace(/\s+/g, '_'))}.svg`;
+        urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${wikiFile}`);
+      } else if (US_STATES[name]){
         const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, '-');
         urls.push(`https://raw.githubusercontent.com/CivilServiceUSA/us-states/master/images/flags/${slug}.svg`);
         urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_${encodeURIComponent(name.replace(/\s+/g, '_'))}.svg`);
       } else if (EXTRA_WIKI_MAP.has(name)){
         urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${EXTRA_WIKI_MAP.get(name)}`);
-      } else if (WIKI_SPECIAL_TITLES[name]){
-        urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/${WIKI_SPECIAL_TITLES[name]}`);
-      } else {
-        urls.push(`https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_${encodeURIComponent(name.replace(/\s+/g, '_'))}.svg`);
+      }
+
+      if (iso2){
+        urls.push(`https://raw.githubusercontent.com/hampusborgos/country-flags/main/svg/${iso2}.svg`);
       }
 
       return urls;
@@ -1152,20 +1150,13 @@
       imgEl.referrerPolicy = 'no-referrer';
       imgEl.alt = `${item.name} flag`;
       let idx = 0;
-      imgEl.onload = () => {
-        cacheFlagDataUrl(item.name, imgEl);
-      };
+      imgEl.onload = () => cacheFlagDataUrl(item.name, imgEl);
       imgEl.onerror = () => {
         idx++;
-        if (idx < urls.length){
-          imgEl.src = urls[idx];
-        } else {
-          imgEl.onerror = null;
-        }
+        if (idx < urls.length) imgEl.src = urls[idx];
+        else imgEl.onerror = null;
       };
-      if (urls.length){
-        imgEl.src = urls[0];
-      }
+      if (urls.length) imgEl.src = urls[0];
     }
 
     function exactShade(label, hex){
@@ -1236,7 +1227,6 @@
     function normalize(raw){
       if (!raw || !raw.name || /^(Subnational|Sovereign)\s+Banner\s+#/i.test(raw.name)) return null;
       const name = raw.name.trim();
-      const flagUrls = getFlagUrls(name);
       if (US_STATES[name]){
         const [cap, subs, cols] = US_STATES[name];
         const rawCols = (raw.colors&&raw.colors.length)?raw.colors:cols;
@@ -1246,11 +1236,11 @@
           capital:cap, currency:'United States dollar (USD)', languages:'English',
           subsets:subs.filter(s => !LAYOUT_TAGS.has(s)),
           colors:normCols,
-          flagUrls,
+          flagUrls:getFlagUrls(name, 'US State'),
           heraldry:buildHeraldry(name, 'US State', 'North America', normCols),
           heraldryTags:buildHeraldryTags(name, 'US State', normCols),
           meaning:buildMeaning(name, 'US State', 'North America', normCols),
-          note:`U.S. state flag of ${name} · Source: Wikimedia Commons / Flagpedia.`
+          note:`U.S. state flag of ${name} · Sources: Wikipedia Sovereign Flags & Flagpedia.`
         };
       }
       let entityType = raw.entityType || 'Country';
@@ -1275,11 +1265,11 @@
         languages:clean(raw.languages,'Official language(s)'),
         subsets:Array.from(subs),
         colors:normCols,
-        flagUrls,
+        flagUrls:getFlagUrls(name, entityType),
         heraldry:raw.heraldry || buildHeraldry(name, entityType, region, normCols),
         heraldryTags:buildHeraldryTags(name, entityType, normCols),
         meaning:raw.meaning || buildMeaning(name, entityType, region, normCols),
-        note:raw.note||`${entityType} · Source: Wikimedia Commons / Flagpedia.`
+        note:raw.note||`${entityType} · Sources: Wikipedia Sovereign Flags & Flagpedia.`
       };
     }
 
@@ -1527,7 +1517,7 @@
     }
 
     function makeTrack(){
-      return { sequence:[], seqIndex:0, recentNames:[], points:0, streak:0, bestStreak:0, missed:0, total:0, right:0 };
+      return { sequence:[], seqIndex:0, recentNames:[], recentPairs:[], points:0, streak:0, bestStreak:0, missed:0, total:0, right:0 };
     }
 
     const SPEED_DURATION = 45;
@@ -1655,48 +1645,37 @@
 
     function markSeen(tr, names){
       const arr = Array.isArray(names) ? names : [names];
+      const poolLen = filteredPool().length;
+      const maxKeep = Math.min(RECENT_COOLDOWN, Math.max(3, poolLen - 2));
       arr.forEach(n => {
         if (!n) return;
         const idx = tr.recentNames.indexOf(n);
         if (idx !== -1) tr.recentNames.splice(idx, 1);
         tr.recentNames.push(n);
+        while (tr.recentNames.length > maxKeep) tr.recentNames.shift();
       });
-      const maxKeep = Math.min(RECENT_COOLDOWN, Math.max(4, Math.floor(filteredPool().length * 0.6)));
-      while (tr.recentNames.length > maxKeep) tr.recentNames.shift();
     }
 
-    function pickNextQuestionItem(tr, extraExclude = new Set()){
-      const pool = filteredPool();
-      const cap = Math.min(RECENT_COOLDOWN, Math.max(1, pool.length - 2));
-      const blocked = new Set([...tr.recentNames.slice(-cap), ...extraExclude]);
-      const fresh = pool.filter(x => !blocked.has(x.name));
-      const candidatePool = fresh.length ? fresh : pool.filter(x => !extraExclude.has(x.name));
-      const chosen = shuf(candidatePool.length ? candidatePool : pool)[0];
-      markSeen(tr, chosen.name);
-      return chosen;
+    function buildShuffledDeck(pool, tr){
+      const recentSet = new Set(tr.recentNames);
+      const fresh = shuf(pool.filter(x => !recentSet.has(x.name)));
+      const older = shuf(pool.filter(x => recentSet.has(x.name)));
+      return [...fresh, ...older];
     }
 
     function resetSequence(announce = true){
       const tr = activeTrack();
-      const pool = shuf(filteredPool());
-      tr.recentNames = [];
-      tr.sequence = [];
-      const first = pool[0];
-      if (first){
-        tr.sequence.push(first);
-        markSeen(tr, first.name);
-      }
-      for (let i = 1; i < pool.length; i++){
-        const nextItem = pickNextQuestionItem(tr);
-        tr.sequence.push(nextItem);
-      }
+      const pool = filteredPool();
+      const deck = buildShuffledDeck(pool, tr);
+      tr.sequence = deck;
       tr.seqIndex = 0;
+      if (deck[0]) markSeen(tr, deck[0].name);
       st.solved = false;
       st.lastOk = null;
       st.revealedAll = false;
       st.hinted = new Set();
       document.querySelectorAll('[data-hint]').forEach(b => b.classList.remove('used'));
-      setupComparePair();
+      if (st.mode === 'compare') setupComparePair();
       if (st.mode === 'speed'){
         tr.points = 0;
         tr.streak = 0;
@@ -1771,12 +1750,21 @@
       return shuf([item, ...picked.slice(0, 3)]);
     }
 
+    function normalizedColorWeights(item){
+      const rawCols = (item.colors || []).filter(c => Array.isArray(c) && c[2]);
+      const minVisualSlice = 0.85;
+      const weights = rawCols.map(c => Math.max(Number(c[1]) || 0, minVisualSlice));
+      const totalWeight = weights.reduce((s, w) => s + w, 0) || 100;
+      return { rawCols, weights, totalWeight };
+    }
+
     function pieCss(item){
-      const cols = $('microToggle')?.checked ? item.colors : item.colors.filter(c => c[1] >= 2);
-      const tot = cols.reduce((s, c) => s + c[1], 0) || 100;
+      const { rawCols, weights, totalWeight } = normalizedColorWeights(item);
+      if (!rawCols.length) return '#1d4ed8';
       let acc = 0;
-      return 'conic-gradient(' + cols.map(c => {
-        const a = acc; acc += (c[1] / tot) * 100;
+      return 'conic-gradient(' + rawCols.map((c, idx) => {
+        const a = acc;
+        acc += (weights[idx] / totalWeight) * 100;
         return `${c[2]} ${a.toFixed(2)}% ${acc.toFixed(2)}%`;
       }).join(',') + ')';
     }
@@ -1939,6 +1927,11 @@
       clearTimeout(scoreTimer);
       scoreAdvanceFn = null;
       $('toast').classList.remove('show');
+      if (st.mode === 'compare'){
+        setupComparePair();
+        renderCompare();
+        return;
+      }
       const tr = activeTrack();
       tr.seqIndex++;
       if (tr.seqIndex >= tr.sequence.length){
@@ -1950,7 +1943,6 @@
         st.revealedAll = false;
         st.hinted = new Set();
         document.querySelectorAll('[data-hint]').forEach(b => b.classList.remove('used'));
-        setupComparePair();
       }
       renderPlay();
     }
@@ -1981,18 +1973,42 @@
       else if (kind === 'letter') showToast(`"${item.name[0]}"`);
     }
 
+    function pairKey(x, y){
+      return [x.name, y.name].sort().join('||');
+    }
+
     function setupComparePair(){
       const tr = st.tracks.compare;
       const pool = filteredPool();
-      const cap = Math.min(RECENT_COOLDOWN, Math.max(2, pool.length - 4));
-      const blocked = new Set(tr.recentNames.slice(-cap));
-      let candidates = pool.filter(x => !blocked.has(x.name));
-      if (candidates.length < 2) candidates = pool;
-      const shuffled = shuf(candidates);
-      const a = shuffled[0];
-      const b = shuffled.find(x => x.name !== a.name && pieCss(x) !== pieCss(a)) || shuffled.find(x => x.name !== a.name) || a;
+      const recentSet = new Set(tr.recentNames);
+      const recentPairSet = new Set(tr.recentPairs);
+
+      let candidates = shuf(pool.filter(x => !recentSet.has(x.name)));
+      if (candidates.length < 2){
+        tr.recentNames = tr.recentNames.slice(-Math.max(1, Math.floor(pool.length / 3)));
+        const trimmedSet = new Set(tr.recentNames);
+        candidates = shuf(pool.filter(x => !trimmedSet.has(x.name)));
+      }
+      if (candidates.length < 2) candidates = shuf(pool);
+
+      const a = candidates[0];
+      let b = candidates.find(x =>
+        x.name !== a.name &&
+        pieCss(x) !== pieCss(a) &&
+        !recentPairSet.has(pairKey(a, x))
+      );
+      if (!b){
+        b = shuf(pool).find(x => x.name !== a.name && !recentPairSet.has(pairKey(a, x))) ||
+            candidates.find(x => x.name !== a.name) ||
+            a;
+      }
+
       const target = Math.random() < 0.5 ? a : b;
       markSeen(tr, [a.name, b.name]);
+      tr.recentPairs.push(pairKey(a, b));
+      const maxPairs = Math.min(40, Math.max(6, Math.floor(pool.length * 0.4)));
+      while (tr.recentPairs.length > maxPairs) tr.recentPairs.shift();
+
       st.cmpPair = { a, b, target };
       st.cmpDone = false;
       st.cmpPicked = null;
@@ -2060,17 +2076,21 @@
         (sub === 'all' || e.entityType === sub || (e.subsets || []).includes(sub)) &&
         (!q || [e.name, e.entityType, e.capital, e.region, e.meaning, e.heraldry, ...(e.subsets || [])].join(' ').toLowerCase().includes(q))
       );
-      $('atlasGrid').innerHTML = list.map(e => `
-        <article class="atlas-card">
-          <div>
-            <strong style="font-size:.9rem;">${e.name}</strong>
-            <div style="color:var(--muted);font-size:.75rem;">${e.entityType} · ${e.capital}</div>
-          </div>
-          <div class="atlas-img-box" data-atlas-box="${e.name}">
-            <img data-atlas-img="${e.name}" alt="${e.name} flag" loading="lazy" />
-          </div>
-          <div class="bars">${e.colors.map(c => `<span style="width:${c[1]}%;background:${c[2]}"></span>`).join('')}</div>
-        </article>`).join('');
+      $('atlasGrid').innerHTML = list.map(e => {
+        const { rawCols, weights, totalWeight } = normalizedColorWeights(e);
+        const barHtml = rawCols.map((c, idx) => `<span style="width:${((weights[idx] / totalWeight) * 100).toFixed(2)}%;background:${c[2]}"></span>`).join('');
+        return `
+          <article class="atlas-card">
+            <div>
+              <strong style="font-size:.9rem;">${e.name}</strong>
+              <div style="color:var(--muted);font-size:.75rem;">${e.entityType} · ${e.capital}</div>
+            </div>
+            <div class="atlas-img-box" data-atlas-box="${e.name}">
+              <img data-atlas-img="${e.name}" alt="${e.name} flag" loading="lazy" />
+            </div>
+            <div class="bars">${barHtml}</div>
+          </article>`;
+      }).join('');
       $('atlasGrid').querySelectorAll('[data-atlas-box]').forEach(box => {
         const name = box.dataset.atlasBox;
         const it = byName.get(name);
@@ -2165,7 +2185,7 @@
     $('scoreModal').onclick = e => { if (e.target.id === 'scoreModal') $('scoreModal').classList.remove('open'); };
     $('resetModeScoreBtn').onclick = () => {
       const cur = activeTrack();
-      st.tracks[st.mode] = { ...makeTrack(), sequence: cur.sequence, seqIndex: cur.seqIndex, recentNames: cur.recentNames };
+      st.tracks[st.mode] = { ...makeTrack(), sequence: cur.sequence, seqIndex: cur.seqIndex, recentNames: cur.recentNames, recentPairs: cur.recentPairs };
       updateHud(); openScorecard();
     };
 
