@@ -226,7 +226,7 @@
       display:flex; align-items:center; gap:6px; min-width:0;
     }
     .c-pill-txt { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-    .dot { width:9px; height:9px; border-radius:50%; flex-shrink:0; }
+    .dot { width:10px; height:10px; border-radius:50%; flex-shrink:0; position:relative; box-shadow:inset 1px 1px 2px rgba(255,255,255,.45), inset -1.5px -1.5px 3px rgba(0,0,0,.48), 0 1px 2px rgba(0,0,0,.35); border:1px solid rgba(255,255,255,.18); }
 
     .ans-grid {
       display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:7px;
@@ -413,25 +413,33 @@
       <div style="display:grid;gap:4px;">
         <label class="field-label" for="hubCategorySelect">Subset</label>
         <select class="start-select" id="hubCategorySelect">
-          <option value="all">Current Flags</option>
-          <option value="Country">Countries</option>
-          <option value="US State">US States</option>
-          <option value="Canadian Province">Canadian Provinces</option>
-          <option value="European Region">European Regions</option>
-          <option value="Territory">Territories</option>
-          <option value="Historical Flag">Historical Flags</option>
-          <option value="Organisation">Organisations</option>
-          <option value="Maritime Flag">Maritime Signal Flags</option>
-          <option value="Cultural & Movement">Cultural &amp; Movement</option>
-          <option value="City Flag">City Flags</option>
-          <option value="Pop Culture">Pop Culture &amp; Pirates</option>
-          <option value="Europe">Europe</option>
-          <option value="Asia">Asia</option>
-          <option value="Africa">Africa</option>
-          <option value="Americas">Americas</option>
-          <option value="Oceania">Oceania</option>
-          <option value="Polar">Polar</option>
-        </select>
+<option value="all">All flags</option>
+<optgroup label="Continents">
+<option value="Africa">Africa</option>
+<option value="Americas">Americas</option>
+<option value="Asia">Asia</option>
+<option value="Europe">Europe</option>
+<option value="Oceania">Oceania</option>
+<option value="Polar">Polar</option>
+</optgroup>
+<optgroup label="Countries">
+<option value="Country">Countries</option>
+</optgroup>
+<optgroup label="Regions & Sub-National">
+<option value="Canadian Province">Canadian Provinces</option>
+<option value="City Flag">City Flags</option>
+<option value="European Region">European Regions</option>
+<option value="Territory">Territories</option>
+<option value="US State">US States</option>
+</optgroup>
+<optgroup label="Special & Other">
+<option value="Cultural & Movement">Cultural &amp; Movement</option>
+<option value="Historical Flag">Historical Flags</option>
+<option value="Maritime Flag">Maritime Signal Flags</option>
+<option value="Organisation">Organisations</option>
+<option value="Pop Culture">Pop Culture &amp; Pirates</option>
+</optgroup>
+</select>
       </div>
 
       <button class="play-now-btn" id="playNowBtn">Play</button>
@@ -486,7 +494,7 @@
         <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
           <span class="meta-tag" id="roundTag">#1</span>
           <span class="meta-tag" id="diffTag">MEDIUM</span>
-          <span class="meta-tag" id="subsetTag">CURRENT</span>
+          <span class="meta-tag" id="subsetTag">ALL</span>
           <span class="combo-tag" id="comboTag">1.0x</span>
         </div>
         <div class="hints-bar" id="hintsBar">
@@ -522,25 +530,33 @@
       <div id="atlasSection" style="display:none;">
         <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
           <select id="atlasSubsetFilter" style="background:#0b111e;border:1px solid var(--line);border-radius:9px;padding:6px 8px;font-size:.8rem;">
-            <option value="all">All Subsets</option>
-            <option value="Country">Countries</option>
-            <option value="US State">US States</option>
-            <option value="Canadian Province">Canadian Provinces</option>
-            <option value="European Region">European Regions</option>
-            <option value="Territory">Territories</option>
-            <option value="Historical Flag">Historical Flags</option>
-            <option value="Organisation">Organisations</option>
-            <option value="Maritime Flag">Maritime Signal Flags</option>
-            <option value="Cultural & Movement">Cultural &amp; Movement</option>
-            <option value="City Flag">City Flags</option>
-            <option value="Pop Culture">Pop Culture &amp; Pirates</option>
-            <option value="Europe">Europe</option>
-            <option value="Asia">Asia</option>
-            <option value="Africa">Africa</option>
-            <option value="Americas">Americas</option>
-            <option value="Oceania">Oceania</option>
-            <option value="Polar">Polar</option>
-          </select>
+<option value="all">All Subsets</option>
+<optgroup label="Continents">
+<option value="Africa">Africa</option>
+<option value="Americas">Americas</option>
+<option value="Asia">Asia</option>
+<option value="Europe">Europe</option>
+<option value="Oceania">Oceania</option>
+<option value="Polar">Polar</option>
+</optgroup>
+<optgroup label="Countries">
+<option value="Country">Countries</option>
+</optgroup>
+<optgroup label="Regions & Sub-National">
+<option value="Canadian Province">Canadian Provinces</option>
+<option value="City Flag">City Flags</option>
+<option value="European Region">European Regions</option>
+<option value="Territory">Territories</option>
+<option value="US State">US States</option>
+</optgroup>
+<optgroup label="Special & Other">
+<option value="Cultural & Movement">Cultural &amp; Movement</option>
+<option value="Historical Flag">Historical Flags</option>
+<option value="Maritime Flag">Maritime Signal Flags</option>
+<option value="Organisation">Organisations</option>
+<option value="Pop Culture">Pop Culture &amp; Pirates</option>
+</optgroup>
+</select>
           <input id="atlasSearch" placeholder="Search name, capital, meaning..." style="flex:1;min-width:120px;background:#0b111e;border:1px solid var(--line);border-radius:9px;padding:6px 10px;font-size:.8rem;" />
         </div>
         <div class="atlas-grid" id="atlasGrid"></div>
@@ -995,7 +1011,7 @@
       ctx.restore();
     }
 
-    function drawFlagArtworkToCanvas(item, c){
+    function drawFlagArtworkToCanvas(item, c, hideLabel = false){
       const w = c.width, h = c.height;
       const ctx = c.getContext('2d');
       const cols = (item.colors || []).map(x => x[2]).filter(Boolean);
@@ -1014,12 +1030,12 @@
           const sh = h / cols.length;
           cols.forEach((col, i) => { ctx.fillStyle = col; ctx.fillRect(0, i * sh, w, sh + 0.5); });
         }
-        ctx.fillStyle = 'rgba(11,15,25,0.48)';
+        if (!hideLabel) { ctx.fillStyle = 'rgba(11,15,25,0.48)';
         ctx.beginPath(); ctx.arc(w * 0.5, h * 0.42, Math.min(w, h) * 0.22, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#ffffff';
         ctx.font = `900 ${Math.round(h * 0.24)}px Inter,sans-serif`;
         ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillText(letter, w * 0.5, h * 0.43);
+        ctx.fillText(letter, w * 0.5, h * 0.43); }
       } else if (/Japan/i.test(name)){
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h);
         ctx.beginPath(); ctx.arc(w * 0.5, h * 0.45, h * 0.26, 0, Math.PI * 2);
@@ -1076,14 +1092,14 @@
         }
       }
 
-      drawStar5(ctx, w * 0.86, h * 0.18, Math.min(w, h) * 0.065, '#ffffffcc');
-      ctx.fillStyle = 'rgba(11,15,25,0.72)';
+      if (!hideLabel) drawStar5(ctx, w * 0.86, h * 0.18, Math.min(w, h) * 0.065, '#ffffffcc');
+      if (!hideLabel) {
       ctx.fillRect(w * 0.04, h * 0.76, w * 0.92, h * 0.2);
       ctx.fillStyle = '#f8fafc';
       ctx.font = `800 ${Math.max(10, Math.round(h * 0.115))}px Inter,sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(name.slice(0, 28), w * 0.5, h * 0.86);
+      ctx.fillStyle = 'rgba(11,15,25,0.72)'; ctx.fillRect(w * 0.04, h * 0.76, w * 0.92, h * 0.2); ctx.fillStyle = '#f8fafc'; ctx.font = `800 ${Math.max(10, Math.round(h * 0.115))}px Inter,sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(name.slice(0, 28), w * 0.5, h * 0.86); }
     }
 
     function getFlagDataUrl(item){
@@ -1217,10 +1233,10 @@
 
     const byName = new Map();
     (window.VEXILLOPIE_ATLAS||[]).forEach(r => { const n = normalize(r); if (n) byName.set(n.name, n); });
-    WORLD_197.forEach(([name, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType:'Country', region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
-    Object.keys(US_STATES).forEach(st => { const n = normalize({ name:st }); if (n) byName.set(n.name, n); });
-    HISTORICAL_ORGS_AND_TERRITORIES.forEach(([name, entityType, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType, region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
-    EXTRA_FLAGS.forEach(([name, entityType, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType, region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
+    ((typeof WORLD_197!=="undefined"&&Array.isArray(WORLD_197))?WORLD_197:[]).forEach(([name, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType:'Country', region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
+    Object.keys((typeof US_STATES!=="undefined"&&US_STATES)?US_STATES:{}).forEach(st => { const n = normalize({ name:st }); if (n) byName.set(n.name, n); });
+    ((typeof HISTORICAL_ORGS_AND_TERRITORIES!=="undefined"&&Array.isArray(HISTORICAL_ORGS_AND_TERRITORIES))?HISTORICAL_ORGS_AND_TERRITORIES:[]).forEach(([name, entityType, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType, region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
+    ((typeof EXTRA_FLAGS!=="undefined"&&Array.isArray(EXTRA_FLAGS))?EXTRA_FLAGS:[]).forEach(([name, entityType, region, capital, languages, currency, colors]) => { const n = normalize({ name, entityType, region, capital, languages, currency, colors }); if (n) byName.set(n.name, n); });
     const entries = Array.from(byName.values());
 
     const $ = id => document.getElementById(id);
@@ -1233,10 +1249,10 @@
       if (!canvas || !splash) return;
       const ctx = canvas.getContext('2d');
 
-      const carouselFlags = shuf(entries.filter(e => !e.isHistorical)).slice(0, 14).map(e => {
+      const _cPool = entries.filter(e => e.entityType === 'Country'); const carouselFlags = shuf(_cPool.length ? _cPool : entries).slice(0, 14).map(e => {
         const c = document.createElement('canvas');
         c.width = 180; c.height = 120;
-        drawFlagArtworkToCanvas(e, c);
+        drawFlagArtworkToCanvas(e, c, true);
         return { flagCanvas: c, entry: e };
       });
 
@@ -1264,82 +1280,81 @@
       }
 
       function drawRealGlobe(cx, cy, R){
-        const dia = R * 2;
-        if (globeCanvas.width !== dia){ globeCanvas.width = dia; globeCanvas.height = dia; }
-        gCtx.clearRect(0, 0, dia, dia);
-
-        gCtx.save();
-        gCtx.beginPath();
-        gCtx.arc(R, R, R, 0, Math.PI * 2);
-        gCtx.clip();
-
-        const ocean = gCtx.createRadialGradient(R * 0.72, R * 0.68, R * 0.1, R, R, R);
-        ocean.addColorStop(0, '#2574b8');
-        ocean.addColorStop(0.75, '#0f3f73');
-        ocean.addColorStop(1, '#071c36');
-        gCtx.fillStyle = ocean;
-        gCtx.fillRect(0, 0, dia, dia);
-
-        const shiftX = (((rot / (Math.PI * 2)) % 1) + 1) % 1 * dia;
-        gCtx.fillStyle = '#3f7d44';
-        [-dia, 0, dia].forEach(ox => {
-          const baseX = ox + shiftX;
-          gCtx.beginPath();
-          gCtx.ellipse(baseX + dia * 0.24, R * 0.78, R * 0.18, R * 0.34, -0.2, 0, Math.PI * 2);
-          gCtx.ellipse(baseX + dia * 0.54, R * 0.88, R * 0.17, R * 0.32, 0.1, 0, Math.PI * 2);
-          gCtx.ellipse(baseX + dia * 0.52, R * 0.54, R * 0.15, R * 0.16, 0, 0, Math.PI * 2);
-          gCtx.ellipse(baseX + dia * 0.74, R * 0.66, R * 0.24, R * 0.22, 0.15, 0, Math.PI * 2);
-          gCtx.ellipse(baseX + dia * 0.84, R * 1.24, R * 0.14, R * 0.12, 0, 0, Math.PI * 2);
-          gCtx.fill();
-        });
-
-        const shade = gCtx.createRadialGradient(R * 0.68, R * 0.64, R * 0.15, R, R, R);
-        shade.addColorStop(0, 'rgba(255,255,255,0.12)');
-        shade.addColorStop(0.65, 'rgba(0,0,0,0.12)');
-        shade.addColorStop(1, 'rgba(0,0,0,0.72)');
-        gCtx.fillStyle = shade;
-        gCtx.fillRect(0, 0, dia, dia);
-        gCtx.restore();
-
-        ctx.drawImage(globeCanvas, cx - R, cy - R);
-      }
-
-      function render(now){
-        if (finished) return;
-        const elapsed = now - startMs;
-        if (elapsed >= 5500){ finishSplash(); return; }
-
-        const w = window.innerWidth, h = window.innerHeight;
-        const cx = w / 2, cy = h * 0.56;
-        const R = Math.round(Math.min(w * 0.32, h * 0.21));
-        ctx.clearRect(0, 0, w, h);
-
-        const count = carouselFlags.length;
-        const radiusX = Math.min(w * 0.42, R * 1.48);
-        const radiusZ = R * 0.95;
-        const pullIn = Math.min(1, elapsed / 1200);
-
-        const items = carouselFlags.map((f, i) => {
-          const theta = (i / count) * Math.PI * 2 + rot * 0.75;
-          const x3 = Math.sin(theta) * radiusX * (0.45 + 0.55 * pullIn);
-          const z3 = Math.cos(theta) * radiusZ;
-          const y3 = Math.sin(theta * 2 + elapsed * 0.0014) * (R * 0.14);
-          const persp = 560 / (560 + radiusZ - z3);
-          return {
-            ...f, theta, x3, z3, y3, persp,
-            sx: cx + x3 * persp,
-            sy: cy + y3 * persp,
-            fw: R * 0.52 * persp,
-            fh: R * 0.34 * persp,
-            alpha: Math.max(0.32, Math.min(0.98, 0.38 + 0.58 * ((z3 + radiusZ) / (2 * radiusZ))))
-          };
-        });
-
-        items.filter(it => it.z3 < 0).forEach(it => drawRealFlagCard(it));
-        drawRealGlobe(cx, cy, R);
-        items.filter(it => it.z3 >= 0).forEach(it => drawRealFlagCard(it));
-
-        function drawRealFlagCard(it){
+    const dia = Math.ceil(R * 2);
+    const gCanvas = document.createElement(
+canvas
+);
+    gCanvas.width = dia; gCanvas.height = dia;
+    const gCtx = gCanvas.getContext(
+2d
+);
+    gCtx.save();
+    gCtx.beginPath(); gCtx.arc(R, R, R, 0, Math.PI * 2); gCtx.clip();
+    const sea = gCtx.createRadialGradient(R * 0.65, R * 0.55, R * 0.08, R, R, R);
+    sea.addColorStop(0, 
+#2b5888
+);
+    sea.addColorStop(0.65, 
+#183457
+);
+    sea.addColorStop(1, 
+#0d1d33
+);
+    gCtx.fillStyle = sea; gCtx.fillRect(0, 0, dia, dia);
+    gCtx.strokeStyle = 
+rgba(255,255,255,0.08)
+;
+    gCtx.lineWidth = Math.max(0.7, R * 0.008);
+    for (let lat = -60; lat <= 60; lat += 30) { const phi = lat * Math.PI / 180, cyLat = R - Math.sin(phi) * R * 0.92, rxLat = Math.cos(phi) * R; gCtx.beginPath(); gCtx.ellipse(R, cyLat, rxLat, rxLat * 0.16, 0, 0, Math.PI * 2); gCtx.stroke(); }
+    for (let m = 0; m < 6; m++) { const ang = rot + m * (Math.PI / 3); const xOff = Math.sin(ang) * R * 0.85; gCtx.beginPath(); gCtx.ellipse(R + xOff, R, Math.max(1, Math.abs(Math.cos(ang)) * R * 0.25), R, 0, 0, Math.PI * 2); gCtx.stroke(); }
+    const toRad = d => d * Math.PI / 180;
+    const lands = [
+      [[-126,49],[-118,34],[-105,20],[-97,18],[-83,10],[-78,24],[-82,31],[-75,38],[-65,45],[-78,52],[-95,60],[-125,60],[-142,60],[-162,64],[-148,55]],
+      [[-78,10],[-62,8],[-50,0],[-35,-6],[-38,-18],[-48,-28],[-55,-36],[-66,-54],[-74,-44],[-71,-20],[-78,-4]],
+      [[-9,38],[-9,44],[2,49],[8,54],[12,58],[26,60],[30,70],[42,66],[36,55],[28,42],[18,40],[12,44],[2,42],[-6,36]],
+      [[-17,15],[-14,28],[-6,36],[11,37],[25,32],[34,31],[43,12],[51,11],[40,-5],[35,-24],[24,-34],[18,-34],[14,-16],[9,4],[-4,5]],
+      [[36,35],[45,29],[56,24],[68,23],[77,8],[88,22],[100,14],[105,2],[108,18],[121,31],[129,35],[140,38],[144,45],[132,54],[110,68],[75,71],[45,62],[36,44]],
+      [[114,-22],[122,-17],[131,-12],[136,-15],[143,-11],[149,-20],[153,-28],[147,-38],[138,-35],[129,-32],[115,-34]]
+    ].map(ring => ring.map(([lon, lat]) => [toRad(lon), toRad(lat)]));
+    const landGrad = gCtx.createLinearGradient(0, R * 0.2, 0, dia * 0.85);
+    landGrad.addColorStop(0, 
+#52a35c
+);
+    landGrad.addColorStop(0.55, 
+#3f8547
+);
+    landGrad.addColorStop(1, 
+#295e30
+);
+    gCtx.fillStyle = landGrad;
+    gCtx.strokeStyle = 
+#6bc275
+;
+    gCtx.lineWidth = Math.max(1, R * 0.012);
+    gCtx.lineJoin = 
+;
+    gCtx.lineCap = 
+;
+    lands.forEach(pts => {
+      const proj = pts.map(([lon, lat]) => { const dLon = lon + rot, cosLat = Math.cos(lat), x3 = cosLat * Math.sin(dLon), y3 = Math.sin(lat), z3 = cosLat * Math.cos(dLon); return { x: R + x3 * R * 0.94, y: R - y3 * R * 0.94, z: z3 }; });
+      if (proj.every(p => p.z < -0.1)) return;
+      gCtx.beginPath(); proj.forEach((pt, idx) => { if (idx === 0) gCtx.moveTo(pt.x, pt.y); else gCtx.lineTo(pt.x, pt.y); }); gCtx.closePath(); gCtx.fill(); gCtx.stroke();
+    });
+    gCtx.restore();
+    const shade = gCtx.createRadialGradient(R * 0.68, R * 0.64, R * 0.15, R, R, R);
+    shade.addColorStop(0, 
+rgba(255,255,255,0.12)
+);
+    shade.addColorStop(0.65, 
+rgba(0,0,0,0.12)
+);
+    shade.addColorStop(1, 
+rgba(0,0,0,0.72)
+);
+    gCtx.fillStyle = shade; gCtx.fillRect(0, 0, dia, dia);
+    ctx.drawImage(gCanvas, cx - R, cy - R);
+  }
+  ',function drawRealFlagCard(it){
           ctx.save();
           ctx.globalAlpha = it.alpha;
           ctx.translate(it.sx, it.sy);
@@ -1553,7 +1568,7 @@
         updateSpeedTimerUi();
       }
       if (announce){
-        const label = st.subset === 'all' ? 'Current Flags' : st.subset;
+        const label = st.subset === 'all' ? 'All flags' : st.subset;
         showToast(`${DIFF_CONFIG[st.difficulty].label} · ${label}`);
       }
     }
@@ -1630,7 +1645,7 @@
       const { rawCols, weights, totalWeight } = normalizedColorWeights(item);
       if (!rawCols.length) return '#1d4ed8';
       let acc = 0;
-      return 'conic-gradient(' + rawCols.map((c, idx) => {
+      return 'radial-gradient(circle at 32% 28%, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 48%, rgba(0,0,0,.26) 100%), conic-gradient(' + rawCols.map((c, idx) => {
         const a = acc;
         acc += (weights[idx] / totalWeight) * 100;
         return `${c[2]} ${a.toFixed(2)}% ${acc.toFixed(2)}%`;
@@ -1937,7 +1952,7 @@
       }
     }
 
-    function renderAtlas(){
+    function renderAtlas(){ const _sel = $('atlasSubsetFilter'); if (typeof st !== 'undefined' && st && st.subset && _sel) { const _want = (st.subset === 'all') ? 'all' : (Array.from(_sel.options).some(o => o.value === st.subset) ? st.subset : 'all'); if (_sel.value !== _want) _sel.value = _want; }
       const q = $('atlasSearch').value.trim().toLowerCase();
       const sub = $('atlasSubsetFilter').value;
       const list = entries.filter(e =>
